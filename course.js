@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.3.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.4.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -148,4 +148,155 @@ window.COURSE = {
    { t:'Yes, breakfast is from 7 to 10.', k:'네, 아침은 7시부터 10시까지예요.', o:[["I didn't use the minibar.",0,'아직 방에 가지 않았어요.'],["What's the Wi-Fi password?",1]] },
    { t:"It's on the card in your room. Enjoy your stay!", k:'방에 있는 카드에 적혀 있어요. 편히 쉬세요!', o:[['Thank you!',1],['My room is too noisy.',0,'아직 방에 가지 않았어요.']] } ] } };
  const C = window.COURSE; C.units.splice(C.units.findIndex(u => u.no === 3), 0, unit2);
+})();
+
+// ---------- 3~5코스: 식당에서 · 길 찾기 · 쇼핑 ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o, alt) => ({ id, t, k, tiles, x, b: { pre, a, post, o }, ...(alt ? { alt } : {}) });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const units = [
+ { no: 3, title: '식당에서', sub: '자리 잡고 주문하고 계산하기', stamp: '식당', lessons: [
+  { title: '자리 잡기', words: [['table','자리, 테이블'],['wait','기다림'],['outside','밖'],['menu','메뉴'],['English','영어']], items: [
+   h('r1-1', 'A table for two, please.', '두 명 자리 부탁해요.', ['A','table','for','two,','please.'], 'chair', 'A table for', 'two', ', please.', ['hot','late'], 'A table for four, please.'),
+   h('r1-2', "We don't have a reservation.", '예약은 안 했어요.', ['We',"don't",'have','a','reservation.'], 'do', "We don't have a", 'reservation', '.', ['menu','window']),
+   h('r1-3', 'How long is the wait?', '얼마나 기다려야 해요?', ['How','long','is','the','wait?'], 'far', 'How', 'long', 'is the wait?', ['much','many']),
+   h('r1-4', 'Can we sit outside?', '밖에 앉아도 돼요?', ['Can','we','sit','outside?'], 'eat', 'Can we sit', 'outside', '?', ['tomorrow','slowly'], 'Can we sit inside?'),
+   h('r1-5', 'Could I see the menu, please?', '메뉴 좀 볼 수 있을까요?', ['Could','I','see','the','menu,','please?'], 'bill,', 'Could I see the', 'menu', ', please?', ['passport','room']),
+   h('r1-6', 'Do you have an English menu?', '영어 메뉴 있나요?', ['Do','you','have','an','English','menu?'], 'a', 'Do you have an', 'English', 'menu?', ['cheap','red']) ],
+   scene: '식당 입구에서 자리를 잡고 메뉴를 받는 대화예요.',
+   dialog: D('직원', [[0,'Hi, how many?','안녕하세요, 몇 분이세요?'],[1,"A table for two, please. We don't have a reservation.",'두 명 자리 부탁해요. 예약은 안 했어요.'],[0,"That's okay. There's a short wait.",'괜찮아요. 조금 기다리셔야 해요.'],[1,'How long is the wait?','얼마나 기다려야 해요?'],[0,'About ten minutes.','10분쯤이요.'],[1,'Can we sit outside?','밖에 앉아도 돼요?'],[0,'Sure. Here you go.','네. 이쪽이에요.'],[1,'Could I see the menu, please? Do you have an English menu?','메뉴 좀 볼 수 있을까요? 영어 메뉴 있나요?']]),
+   pattern: P('Can we ___?', '우리 ~해도 돼요?', 'r1-4', '일행이 함께 무언가를 해도 되는지 물을 때 써요. 혼자라면 Can I로 바꾸면 돼요.', [['Can we sit by the window?','창가에 앉아도 돼요?'],['Can we order now?','지금 주문해도 돼요?'],['Can we share this table?','이 테이블 같이 써도 돼요?']]) },
+  { title: '주문하기', words: [['spicy','매운'],['allergic','알레르기가 있는'],['onion','양파'],['steak','스테이크'],['without','~ 빼고']], items: [
+   h('r2-1', "I'd like the steak, please.", '스테이크로 주세요.', ["I'd",'like','the','steak,','please.'], 'want', "I'd like the", 'steak', ', please.', ['window','wait']),
+   h('r2-2', 'What do you recommend?', '뭘 추천하세요?', ['What','do','you','recommend?'], 'Where', 'What do you', 'recommend', '?', ['sleep','arrive']),
+   h('r2-3', 'Is it spicy?', '매운가요?', ['Is','it','spicy?'], 'Are', 'Is it', 'spicy', '?', ['late','open'], 'Is it sweet?'),
+   h('r2-4', "I'm allergic to peanuts.", '땅콩 알레르기가 있어요.', ["I'm",'allergic','to','peanuts.'], 'for', "I'm allergic to", 'peanuts', '.', ['tickets','windows']),
+   h('r2-5', 'Medium rare, please.', '미디엄 레어로 주세요.', ['Medium','rare,','please.'], 'Well', 'Medium', 'rare', ', please.', ['late','fast']),
+   h('r2-6', 'Could I get this without onions?', '이거 양파 빼고 받을 수 있을까요?', ['Could','I','get','this','without','onions?'], 'with', 'Could I get this', 'without', 'onions?', ['with','under']) ],
+   scene: '메뉴를 고르고 주문하는 대화예요.',
+   dialog: D('직원', [[0,'Are you ready to order?','주문하시겠어요?'],[1,'What do you recommend?','뭘 추천하세요?'],[0,'The steak and the seafood pasta are popular.','스테이크와 해산물 파스타가 인기 있어요.'],[1,"I'd like the steak, please.",'스테이크로 주세요.'],[0,'How would you like it cooked?','굽기는 어떻게 해 드릴까요?'],[1,'Medium rare, please. Is the pasta spicy?','미디엄 레어로 주세요. 파스타는 매운가요?'],[0,'A little.','조금요.'],[1,"I'm allergic to peanuts. Could I get this without onions, too?",'땅콩 알레르기가 있어요. 이건 양파도 빼고 받을 수 있을까요?']]),
+   pattern: P("I'm allergic to ___.", '~ 알레르기가 있어요', 'r2-4', '음식 알레르기는 꼭 미리 말해야 해요. to 뒤에 재료 이름만 넣으면 돼요.', [["I'm allergic to shrimp.",'새우 알레르기가 있어요.'],["I'm allergic to milk.",'우유 알레르기가 있어요.'],["I'm allergic to eggs.",'달걀 알레르기가 있어요.']]) },
+  { title: '식사 중에', words: [['fork','포크'],['delicious','맛있는'],['to go','포장'],['still','아직'],['order','주문하다']], items: [
+   h('r3-1', "Excuse me, this isn't what I ordered.", '저기요, 이건 제가 주문한 게 아니에요.', ['Excuse','me,','this',"isn't",'what','I','ordered.'], 'is', 'Excuse me, this', "isn't", 'what I ordered.', ['is','was']),
+   h('r3-2', 'Could I have some more water?', '물 좀 더 주시겠어요?', ['Could','I','have','some','more','water?'], 'less', 'Could I have some more', 'water', '?', ['tickets','rooms']),
+   h('r3-3', 'Can I get a fork, please?', '포크 하나 주실 수 있나요?', ['Can','I','get','a','fork,','please?'], 'an', 'Can I get a', 'fork', ', please?', ['taxi','gate'], 'Can I get a spoon, please?'),
+   h('r3-4', "It's delicious.", '맛있어요.', ["It's",'delicious.'], 'is', "It's", 'delicious', '.', ['delayed','noisy']),
+   h('r3-5', 'Can I take this to go?', '이거 포장해 갈 수 있나요?', ['Can','I','take','this','to','go?'], 'come', 'Can I take this to', 'go', '?', ['sleep','fly']),
+   h('r3-6', "We're still eating.", '아직 먹고 있어요.', ["We're",'still','eating.'], 'yet', "We're still", 'eating', '.', ['sleeping','flying']) ],
+   scene: '음식이 나온 뒤 필요한 것을 부탁하는 대화예요.',
+   dialog: D('직원', [[0,'Here is your pasta.','파스타 나왔습니다.'],[1,"Excuse me, this isn't what I ordered. I ordered the steak.",'저기요, 이건 제가 주문한 게 아니에요. 스테이크를 시켰어요.'],[0,"Oh, I'm sorry. I'll bring it right away.",'아, 죄송해요. 바로 가져다 드릴게요.'],[1,'Thanks. Can I get a fork, please? And could I have some more water?','고마워요. 포크 하나 주실 수 있나요? 물도 좀 더 주시겠어요?'],[0,'Of course. Can I take your plate?','물론이죠. 접시 치워 드릴까요?'],[1,"No, we're still eating. It's delicious.",'아니요, 아직 먹고 있어요. 맛있어요.'],[1,'Can I take this to go?','이거 포장해 갈 수 있나요?'],[0,"Sure, I'll bring a box.",'네, 포장 용기 가져다 드릴게요.']]),
+   pattern: P('Can I get a ___, please?', '~ 하나 주실 수 있나요?', 'r3-3', '식당에서 필요한 물건을 하나 달라고 할 때 써요. 셀 수 있는 물건 앞에는 a를 붙여요.', [['Can I get a spoon, please?','숟가락 하나 주실 수 있나요?'],['Can I get a napkin, please?','냅킨 하나 주실 수 있나요?'],['Can I get a box, please?','포장 용기 하나 주실 수 있나요?']]) },
+  { title: '계산하기', words: [['check','계산서'],['separately','따로'],['tip','팁'],['mistake','실수'],['change','잔돈']], items: [
+   h('r4-1', 'Could we get the check, please?', '계산서 주시겠어요?', ['Could','we','get','the','check,','please?'], 'menu,', 'Could we get the', 'check', ', please?', ['gate','seat']),
+   h('r4-2', 'Can we pay separately?', '따로 계산해도 돼요?', ['Can','we','pay','separately?'], 'together?', 'Can we pay', 'separately', '?', ['loudly','early'], 'Can we pay together?'),
+   h('r4-3', 'Is service included?', '봉사료 포함인가요?', ['Is','service','included?'], 'water', 'Is', 'service', 'included?', ['luggage','boarding']),
+   h('r4-4', "I think there's a mistake on the bill.", '계산서에 잘못된 게 있는 것 같아요.', ['I','think',"there's",'a','mistake','on','the','bill.'], 'in', "I think there's a", 'mistake', 'on the bill.', ['window','reservation']),
+   h('r4-5', 'Keep the change.', '잔돈은 가지세요.', ['Keep','the','change.'], 'Take', 'Keep the', 'change', '.', ['menu','fork']),
+   h('r4-6', 'Everything was great, thank you.', '다 정말 좋았어요, 고마워요.', ['Everything','was','great,','thank','you.'], 'is', 'Everything was', 'great', ', thank you.', ['delayed','noisy']) ],
+   scene: '식사를 마치고 계산하는 대화예요.',
+   dialog: D('직원', [[1,'Could we get the check, please?','계산서 주시겠어요?'],[0,'Sure. Here you are.','네. 여기 있어요.'],[1,'Can we pay separately?','따로 계산해도 돼요?'],[0,'Yes, no problem.','네, 그럼요.'],[1,'Is service included?','봉사료 포함인가요?'],[0,'No, it is not.','아니요, 포함 안 돼 있어요.'],[1,"I think there's a mistake on the bill. We had only one dessert.",'계산서에 잘못된 게 있는 것 같아요. 디저트는 하나만 먹었어요.'],[0,"You're right. Sorry about that.",'맞네요. 죄송해요.'],[1,'Everything was great, thank you.','다 정말 좋았어요, 고마워요.']]),
+   pattern: P('Can we pay ___?', '~ 계산해도 돼요?', 'r4-2', 'pay 뒤에 어떻게 낼지를 붙여요. 카드는 by card, 현금은 in cash라고 해요.', [['Can we pay by card?','카드로 계산해도 돼요?'],['Can we pay at the table?','자리에서 계산해도 돼요?'],['Can we pay in cash?','현금으로 계산해도 돼요?']]) } ],
+  play: { title: '상황극: 식당에서 주문', who: '식당 직원', lines: [
+   { t:'Hi! How many people?', k:'안녕하세요! 몇 분이세요?', o:[['A table for two, please.',1],["It's delicious.",0,'아직 음식이 안 나왔어요.']] },
+   { t:'Here is the menu. Are you ready to order?', k:'메뉴 여기 있어요. 주문하시겠어요?', o:[['Keep the change.',0,'아직 계산할 때가 아니에요.'],['What do you recommend?',1]] },
+   { t:'The steak is very popular.', k:'스테이크가 아주 인기 있어요.', o:[["I'd like the steak, please.",1],["We're still eating.",0,'아직 주문 전이에요.']] },
+   { t:'How would you like it cooked?', k:'굽기는 어떻게 해 드릴까요?', o:[['Can we sit outside?',0,'굽기를 물었어요.'],['Medium rare, please.',1]] },
+   { t:'Anything else?', k:'더 필요한 거 있으세요?', o:[["I'm allergic to peanuts.",1],['Could we get the check, please?',0,'방금 주문했어요.']] } ] } },
+ { no: 4, title: '길 찾기', sub: '묻고 따라가고 타고 가기', stamp: '길', lessons: [
+  { title: '길 묻기', words: [['station','역'],['far','먼'],['map','지도'],['lost','길을 잃은'],['beach','해변']], items: [
+   h('w1-1', 'How do I get to the station?', '역까지 어떻게 가요?', ['How','do','I','get','to','the','station?'], 'go', 'How do I get to the', 'station', '?', ['menu','towel']),
+   h('w1-2', 'Is it far from here?', '여기서 먼가요?', ['Is','it','far','from','here?'], 'long', 'Is it', 'far', 'from here?', ['spicy','late']),
+   h('w1-3', 'Can I walk there?', '거기까지 걸어갈 수 있나요?', ['Can','I','walk','there?'], 'here', 'Can I', 'walk', 'there?', ['eat','sleep']),
+   h('w1-4', 'Could you show me on the map?', '지도에서 보여 주실 수 있나요?', ['Could','you','show','me','on','the','map?'], 'in', 'Could you show me on the', 'map', '?', ['bill','seat']),
+   h('w1-5', "I'm lost.", '길을 잃었어요.', ["I'm",'lost.'], 'am', "I'm", 'lost', '.', ['spicy','full']),
+   h('w1-6', 'Which way is the beach?', '해변은 어느 쪽이에요?', ['Which','way','is','the','beach?'], 'What', 'Which way is the', 'beach', '?', ['check','fork'], 'Which way is the station?') ],
+   scene: '길을 잃어서 지나가던 사람에게 역 가는 길을 묻는 대화예요.',
+   dialog: D('행인', [[1,"Excuse me, I'm lost. How do I get to the station?",'실례합니다, 길을 잃었어요. 역까지 어떻게 가요?'],[0,'The station? Go down this street.','역이요? 이 길로 쭉 내려가세요.'],[1,'Is it far from here? Can I walk there?','여기서 먼가요? 걸어갈 수 있나요?'],[0,'Yes, about fifteen minutes.','네, 15분쯤이에요.'],[1,'Could you show me on the map?','지도에서 보여 주실 수 있나요?'],[0,"Sure. We're here, and the station is here.",'네. 우리는 여기고, 역은 여기예요.'],[1,'Thank you. Which way is the beach, too?','고마워요. 해변은 어느 쪽이에요?'],[0,"It's the other way.",'반대쪽이에요.']]),
+   pattern: P('How do I get to ___?', '~까지 어떻게 가요?', 'w1-1', '길을 물을 때 가장 많이 쓰는 문장이에요. to 뒤에 가고 싶은 곳만 넣으면 돼요.', [['How do I get to the airport?','공항까지 어떻게 가요?'],['How do I get to this hotel?','이 호텔까지 어떻게 가요?'],['How do I get to the bus stop?','버스 정류장까지 어떻게 가요?']]) },
+  { title: '방향 알아듣기', words: [['straight','쭉, 곧장'],['left','왼쪽'],['right','오른쪽'],['next to','~ 옆에'],['block','블록']], items: [
+   h('w2-1', 'Go straight and turn left?', '쭉 가서 왼쪽으로 돌라고요?', ['Go','straight','and','turn','left?'], 'right', 'Go straight and turn', 'left', '?', ['up','back'], 'Go straight and turn right?'),
+   h('w2-2', 'Is it on the right?', '오른쪽에 있어요?', ['Is','it','on','the','right?'], 'in', 'Is it on the', 'right', '?', ['menu','bill'], 'Is it on the left?'),
+   h('w2-3', 'Is it next to the bank?', '은행 옆에 있어요?', ['Is','it','next','to','the','bank?'], 'near', 'Is it next to the', 'bank', '?', ['change','check']),
+   h('w2-4', 'How many blocks?', '몇 블록 가요?', ['How','many','blocks?'], 'much', 'How', 'many', 'blocks?', ['much','long']),
+   h('w2-5', 'Sorry, could you say that again?', '죄송한데, 다시 말해 주시겠어요?', ['Sorry,','could','you','say','that','again?'], 'speak', 'Sorry, could you say that', 'again', '?', ['outside','later']),
+   h('w2-6', 'Could you speak more slowly?', '좀 더 천천히 말해 주시겠어요?', ['Could','you','speak','more','slowly?'], 'fast', 'Could you speak more', 'slowly', '?', ['loudly','early']) ],
+   scene: '길 안내를 듣고 다시 확인하는 대화예요.',
+   dialog: D('행인', [[0,'Go straight for two blocks, then turn left at the bank.','두 블록 쭉 가서 은행에서 왼쪽으로 도세요.'],[1,'Sorry, could you say that again? Could you speak more slowly?','죄송한데, 다시 말해 주시겠어요? 좀 더 천천히요.'],[0,'Sure. Go straight. Two blocks. Then turn left.','네. 쭉 가세요. 두 블록이요. 그리고 왼쪽이요.'],[1,'Go straight and turn left? How many blocks?','쭉 가서 왼쪽으로 돌라고요? 몇 블록이요?'],[0,'Two blocks.','두 블록이요.'],[1,'Is it on the right? Is it next to the bank?','오른쪽에 있어요? 은행 옆이에요?'],[0,"Yes, it's on the right, next to the bank.",'네, 오른쪽 은행 옆에 있어요.']]),
+   pattern: P('Is it next to ___?', '~ 옆에 있어요?', 'w2-3', '찾는 곳이 어디 옆인지 확인할 때 써요. 눈에 잘 띄는 건물을 넣어 물으면 찾기 쉬워요.', [['Is it next to the hotel?','호텔 옆에 있어요?'],['Is it next to the park?','공원 옆에 있어요?'],['Is it next to the convenience store?','편의점 옆에 있어요?']]) },
+  { title: '버스와 지하철', words: [['bus','버스'],['subway','지하철'],['fare','요금'],['train','기차'],['transfer','갈아타다']], items: [
+   h('w3-1', 'Which bus goes to the airport?', '어느 버스가 공항에 가요?', ['Which','bus','goes','to','the','airport?'], 'go', 'Which bus goes to the', 'airport', '?', ['fork','bill']),
+   h('w3-2', 'Where is the nearest subway station?', '제일 가까운 지하철역이 어디예요?', ['Where','is','the','nearest','subway','station?'], 'far', 'Where is the', 'nearest', 'subway station?', ['spiciest','latest']),
+   h('w3-3', 'How much is the fare?', '요금이 얼마예요?', ['How','much','is','the','fare?'], 'many', 'How much is the', 'fare', '?', ['beach','map']),
+   h('w3-4', 'Does this train stop at Central Station?', '이 기차 중앙역에 서나요?', ['Does','this','train','stop','at','Central','Station?'], 'Do', 'Does this train', 'stop', 'at Central Station?', ['eat','sleep']),
+   h('w3-5', 'Where do I change trains?', '어디서 갈아타요?', ['Where','do','I','change','trains?'], 'When', 'Where do I', 'change', 'trains?', ['eat','order']),
+   h('w3-6', 'Please tell me when we get there.', '도착하면 알려 주세요.', ['Please','tell','me','when','we','get','there.'], 'where', 'Please tell me when we', 'get', 'there.', ['eat','sleep']) ],
+   scene: '버스를 타고 기사님께 묻는 대화예요.',
+   dialog: D('버스 기사', [[1,'Excuse me, which bus goes to the airport?','실례합니다, 어느 버스가 공항에 가요?'],[0,'This one. Bus 600.','이 버스요. 600번이에요.'],[1,'How much is the fare?','요금이 얼마예요?'],[0,'Five dollars.','5달러요.'],[1,'Please tell me when we get there.','도착하면 알려 주세요.'],[0,'Okay, I will.','네, 알려 드릴게요.'],[1,'Also, where is the nearest subway station?','그리고 제일 가까운 지하철역이 어디예요?'],[0,"It's the next stop.",'다음 정류장이에요.']]),
+   pattern: P('Which bus goes to ___?', '어느 버스가 ~에 가요?', 'w3-1', '탈 버스를 고를 때 써요. bus 자리에 train을 넣으면 기차에도 쓸 수 있어요.', [['Which bus goes to the beach?','어느 버스가 해변에 가요?'],['Which bus goes downtown?','어느 버스가 시내에 가요?'],['Which train goes to the museum?','어느 기차가 박물관에 가요?']]) },
+  { title: '택시 타기', words: [['address','주소'],['take','(시간이) 걸리다'],['cost','(돈이) 들다'],['meter','미터기'],['trunk','트렁크']], items: [
+   h('w4-1', 'To this address, please.', '이 주소로 가 주세요.', ['To','this','address,','please.'], 'From', 'To this', 'address', ', please.', ['fork','menu']),
+   h('w4-2', 'How long will it take?', '얼마나 걸릴까요?', ['How','long','will','it','take?'], 'much', 'How', 'long', 'will it take?', ['much','many']),
+   h('w4-3', 'About how much will it cost?', '대략 얼마나 나올까요?', ['About','how','much','will','it','cost?'], 'long', 'About how', 'much', 'will it cost?', ['long','far']),
+   h('w4-4', 'Could you turn on the meter?', '미터기 켜 주시겠어요?', ['Could','you','turn','on','the','meter?'], 'off', 'Could you turn on the', 'meter', '?', ['beach','fork']),
+   h('w4-5', 'Please stop here.', '여기서 세워 주세요.', ['Please','stop','here.'], 'there', 'Please', 'stop', 'here.', ['eat','order']),
+   h('w4-6', 'Could you open the trunk?', '트렁크 좀 열어 주시겠어요?', ['Could','you','open','the','trunk?'], 'close', 'Could you open the', 'trunk', '?', ['menu','bill']) ],
+   scene: '택시를 타고 목적지까지 가는 대화예요.',
+   dialog: D('택시 기사', [[0,'Where to?','어디로 가세요?'],[1,'To this address, please.','이 주소로 가 주세요.'],[0,'Okay.','네.'],[1,'How long will it take? About how much will it cost?','얼마나 걸릴까요? 대략 얼마나 나올까요?'],[0,'About twenty minutes, around thirty dollars.','20분쯤, 30달러 정도요.'],[1,'Could you turn on the meter?','미터기 켜 주시겠어요?'],[0,'Sure.','네.'],[1,'Please stop here. Could you open the trunk?','여기서 세워 주세요. 트렁크 좀 열어 주시겠어요?']]),
+   pattern: P('To ___, please.', '~로 가 주세요', 'w4-1', '택시에서 가장 짧게 목적지를 말하는 방법이에요. 주소를 보여 주며 To this address라고 해도 돼요.', [['To the airport, please.','공항으로 가 주세요.'],['To Jeju Hotel, please.','제주 호텔로 가 주세요.'],['To the main gate, please.','정문으로 가 주세요.']]) } ],
+  play: { title: '상황극: 길 묻기', who: '지나가던 사람', lines: [
+   { t:'Hi, are you okay?', k:'안녕하세요, 괜찮으세요?', o:[["I'm lost. How do I get to the station?",1],['Keep the change.',0,'길을 잃은 상황이에요.']] },
+   { t:'The station? Go straight and turn right.', k:'역이요? 쭉 가서 오른쪽으로 도세요.', o:[['Could you speak more slowly?',1],["I'd like the steak, please.",0,'길 안내를 듣는 중이에요.']] },
+   { t:'Go straight. Then turn right.', k:'쭉 가세요. 그리고 오른쪽이요.', o:[['Is it far from here?',1],['Medium rare, please.',0,'길을 묻는 중이에요.']] },
+   { t:'No, about ten minutes on foot.', k:'아니요, 걸어서 10분쯤이에요.', o:[['To this address, please.',0,'택시 기사가 아니에요.'],['Is it next to the bank?',1]] },
+   { t:"Yes, it's right next to the bank.", k:'네, 은행 바로 옆이에요.', o:[['Thank you so much!',1],['Can we pay separately?',0,'길 안내를 받았어요.']] } ] } },
+ { no: 5, title: '쇼핑', sub: '고르고 사고 바꾸기', stamp: '쇼핑', lessons: [
+  { title: '둘러보기', words: [['look','보다'],['try on','입어 보다'],['fitting room','탈의실'],['size','사이즈'],['blue','파란색']], items: [
+   h('s1-1', "I'm just looking.", '그냥 둘러보는 중이에요.', ["I'm",'just','looking.'], 'only', "I'm just", 'looking', '.', ['eating','flying']),
+   h('s1-2', 'Do you have this in blue?', '이거 파란색 있나요?', ['Do','you','have','this','in','blue?'], 'on', 'Do you have this in', 'blue', '?', ['fork','meter'], 'Do you have this in black?'),
+   h('s1-3', 'Can I try this on?', '이거 입어 봐도 돼요?', ['Can','I','try','this','on?'], 'off', 'Can I', 'try', 'this on?', ['eat','order']),
+   h('s1-4', 'Where is the fitting room?', '탈의실이 어디예요?', ['Where','is','the','fitting','room?'], 'living', 'Where is the', 'fitting', 'room?', ['waiting','dining']),
+   h('s1-5', 'Do you have a smaller size?', '더 작은 사이즈 있나요?', ['Do','you','have','a','smaller','size?'], 'small', 'Do you have a', 'smaller', 'size?', ['spicier','later'], 'Do you have a bigger size?'),
+   h('s1-6', "It's a little too big.", '조금 커요.', ["It's",'a','little','too','big.'], 'small.', "It's a little too", 'big', '.', ['spicy','far'], "It's a little too small.") ],
+   scene: '옷 가게에서 옷을 둘러보고 입어 보는 대화예요.',
+   dialog: D('점원', [[0,'Hi! Can I help you?','안녕하세요! 도와드릴까요?'],[1,"I'm just looking, thanks.",'그냥 둘러보는 중이에요, 고마워요.'],[1,'Excuse me, do you have this in blue?','저기요, 이거 파란색 있나요?'],[0,'Yes, here you go.','네, 여기 있어요.'],[1,'Can I try this on? Where is the fitting room?','입어 봐도 돼요? 탈의실이 어디예요?'],[0,"It's over there.",'저쪽이에요.'],[1,"It's a little too big. Do you have a smaller size?",'조금 커요. 더 작은 사이즈 있나요?'],[0,'Let me check.','확인해 볼게요.']]),
+   pattern: P('Do you have this in ___?', '이거 ~으로 있나요?', 's1-2', '같은 물건을 다른 색이나 사이즈로 찾을 때 써요. in 뒤에 색이나 사이즈를 넣어요.', [['Do you have this in red?','이거 빨간색 있나요?'],['Do you have this in a medium?','이거 M 사이즈 있나요?'],['Do you have this in another color?','이거 다른 색 있나요?']]) },
+  { title: '가격 묻기', words: [['sale','세일'],['discount','할인'],['expensive','비싼'],['cheap','싼'],["I'll take it",'이걸로 할게요']], items: [
+   h('s2-1', 'How much is this?', '이거 얼마예요?', ['How','much','is','this?'], 'many', 'How', 'much', 'is this?', ['many','long']),
+   h('s2-2', 'Is this on sale?', '이거 세일 중이에요?', ['Is','this','on','sale?'], 'in', 'Is this on', 'sale', '?', ['board','time']),
+   h('s2-3', 'Can you give me a discount?', '좀 깎아 주실 수 있나요?', ['Can','you','give','me','a','discount?'], 'take', 'Can you give me a', 'discount', '?', ['trunk','fork']),
+   h('s2-4', "That's too expensive.", '너무 비싸요.', ["That's",'too','expensive.'], 'cheap.', "That's too", 'expensive', '.', ['delicious','straight']),
+   h('s2-5', "I'll take it.", '이걸로 할게요.', ["I'll",'take','it.'], 'make', "I'll", 'take', 'it.', ['eat','stop']),
+   h('s2-6', 'Do you have anything cheaper?', '더 싼 거 있어요?', ['Do','you','have','anything','cheaper?'], 'cheap', 'Do you have anything', 'cheaper', '?', ['spicier','later']) ],
+   scene: '시장에서 가격을 묻고 흥정하는 대화예요.',
+   dialog: D('상인', [[1,'How much is this?','이거 얼마예요?'],[0,"It's fifty dollars.",'50달러예요.'],[1,"That's too expensive. Is this on sale?",'너무 비싸요. 이거 세일 중이에요?'],[0,"Sorry, it's not.",'죄송하지만 아니에요.'],[1,'Can you give me a discount?','좀 깎아 주실 수 있나요?'],[0,'Okay, forty dollars.','좋아요, 40달러요.'],[1,"I'll take it.",'이걸로 할게요.']]),
+   pattern: P('Do you have anything ___?', '더 ~한 거 있어요?', 's2-6', '보여 준 것보다 조건이 다른 물건을 찾을 때 써요. anything 뒤에 비교하는 말을 넣어요.', [['Do you have anything smaller?','더 작은 거 있어요?'],['Do you have anything lighter?','더 가벼운 거 있어요?'],['Do you have anything for kids?','아이용 있어요?']]) },
+  { title: '계산하기', words: [['bag','봉투'],['gift wrap','선물 포장'],['tax refund','세금 환급'],['card','카드'],['receipt','영수증']], items: [
+   h('s3-1', 'Can I pay with this card?', '이 카드로 계산해도 돼요?', ['Can','I','pay','with','this','card?'], 'by', 'Can I pay with this', 'card', '?', ['fork','trunk']),
+   h('s3-2', 'Could I get a bag?', '봉투 하나 주실 수 있나요?', ['Could','I','get','a','bag?'], 'an', 'Could I get a', 'bag', '?', ['meter','beach']),
+   h('s3-3', 'Could you gift wrap it?', '선물 포장해 주실 수 있나요?', ['Could','you','gift','wrap','it?'], 'open', 'Could you gift', 'wrap', 'it?', ['eat','stop']),
+   h('s3-4', 'Can I get a tax refund?', '세금 환급 받을 수 있나요?', ['Can','I','get','a','tax','refund?'], 'an', 'Can I get a tax', 'refund', '?', ['fork','map']),
+   h('s3-5', 'Do I need my passport?', '여권이 필요한가요?', ['Do','I','need','my','passport?'], 'Does', 'Do I need my', 'passport', '?', ['fork','beach']),
+   h('s3-6', 'Could I have the receipt, please?', '영수증 주시겠어요?', ['Could','I','have','the','receipt,','please?'], 'a', 'Could I have the', 'receipt', ', please?', ['trunk','meter']) ],
+   scene: '계산대에서 계산하고 포장을 부탁하는 대화예요.',
+   dialog: D('점원', [[0,'Is that everything?','이게 다인가요?'],[1,'Yes. Can I pay with this card?','네. 이 카드로 계산해도 돼요?'],[0,'Sure.','네.'],[1,"It's a gift. Could you gift wrap it?",'선물이에요. 선물 포장해 주실 수 있나요?'],[0,'Of course.','물론이죠.'],[1,'Can I get a tax refund? Do I need my passport?','세금 환급 받을 수 있나요? 여권이 필요한가요?'],[0,'Yes, please show me your passport.','네, 여권을 보여 주세요.'],[1,'Here it is. Could I have the receipt, please?','여기요. 영수증 주시겠어요?']]),
+   pattern: P('Could you ___ it?', '그거 ~해 주실 수 있나요?', 's3-3', '물건을 어떻게 해 달라고 부탁할 때 써요. it은 지금 산 물건을 가리켜요.', [['Could you wrap it separately?','따로 포장해 주실 수 있나요?'],['Could you hold it for me?','잠깐 맡아 주실 수 있나요?'],['Could you check it again?','다시 확인해 주실 수 있나요?']]) },
+  { title: '교환과 환불', words: [['return','반품하다'],['exchange','교환하다'],['fit','맞다'],['broken','고장 난'],['refund','환불']], items: [
+   h('s4-1', "I'd like to return this.", '이거 반품하고 싶어요.', ["I'd",'like','to','return','this.'], 'turn', "I'd like to", 'return', 'this.', ['eat','open']),
+   h('s4-2', 'Can I exchange it for a different size?', '다른 사이즈로 교환할 수 있나요?', ['Can','I','exchange','it','for','a','different','size?'], 'same', 'Can I exchange it for a different', 'size', '?', ['fork','beach']),
+   h('s4-3', "It doesn't fit.", '사이즈가 안 맞아요.', ['It',"doesn't",'fit.'], 'does', "It doesn't", 'fit', '.', ['eat','fly']),
+   h('s4-4', "It's broken.", '고장 났어요.', ["It's",'broken.'], 'is', "It's", 'broken', '.', ['delicious','straight']),
+   h('s4-5', 'Here is the receipt.', '영수증 여기 있어요.', ['Here','is','the','receipt.'], 'are', 'Here is the', 'receipt', '.', ['trunk','meter']),
+   h('s4-6', 'Can I get a refund?', '환불받을 수 있나요?', ['Can','I','get','a','refund?'], 'an', 'Can I get a', 'refund', '?', ['fork','map']) ],
+   scene: '산 물건을 교환하거나 환불하는 대화예요.',
+   dialog: D('점원', [[1,"Hi, I'd like to return this.",'안녕하세요, 이거 반품하고 싶어요.'],[0,"What's the problem?",'무슨 문제가 있으세요?'],[1,"It doesn't fit.",'사이즈가 안 맞아요.'],[0,'Would you like a different size?','다른 사이즈로 드릴까요?'],[1,"Hmm, can I get a refund? Here is the receipt.",'음, 환불받을 수 있나요? 영수증 여기 있어요.'],[0,'Sure. The money will go back to your card.','네. 카드로 돌려 드릴게요.']]),
+   pattern: P("I'd like to ___ this.", '이거 ~하고 싶어요', 's4-1', "하고 싶은 일을 정중하게 말할 때 써요. I want to보다 부드럽게 들려요.", [["I'd like to exchange this.",'이거 교환하고 싶어요.'],["I'd like to try this.",'이거 해 보고 싶어요.'],["I'd like to buy this.",'이거 사고 싶어요.']]) } ],
+  play: { title: '상황극: 옷 가게에서', who: '점원', lines: [
+   { t:'Hello! Can I help you find something?', k:'안녕하세요! 찾으시는 거 있으세요?', o:[["I'm just looking, thanks.",1],['Please stop here.',0,'택시가 아니에요.']] },
+   { t:'Let me know if you need anything.', k:'필요한 거 있으면 말씀하세요.', o:[['Do you have this in blue?',1],["We're still eating.",0,'옷 가게예요.']] },
+   { t:'Yes, here it is.', k:'네, 여기 있어요.', o:[['Can I try this on?',1],['Which bus goes to the airport?',0,'옷을 받았어요.']] },
+   { t:'How is it?', k:'어떠세요?', o:[['Is it far from here?',0,'옷이 어떤지 물었어요.'],["It's a little too big. Do you have a smaller size?",1]] },
+   { t:'Here is a small. It looks great on you.', k:'S 사이즈 여기 있어요. 잘 어울리세요.', o:[["I'll take it.",1],['Could we get the check, please?',0,'식당이 아니에요.']] } ] } } ];
+ C.units = C.units.filter(u => u.lessons).concat(units).sort((a, b) => a.no - b.no);
 })();
