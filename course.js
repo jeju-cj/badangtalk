@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.7.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.8.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -609,4 +609,133 @@ window.COURSE = {
   9: { title: '비 오는 토요일', lines: [[N,"It is Saturday. It looks like it's going to rain.",'토요일이에요. 비가 올 것 같아요.'],['엄마',"Minji, we're out of milk and eggs.",'민지야, 우유랑 달걀이 다 떨어졌어.'],['민지',"I'll go to the store. Don't worry.",'제가 가게 다녀올게요. 걱정 마세요.'],['엄마',"Don't forget your umbrella!",'우산 잊지 마!'],[N,'At the store, Minji meets her friend Jisu. Jisu looks tired.','가게에서 민지는 친구 지수를 만나요. 지수는 피곤해 보여요.'],['지수',"I didn't sleep well last night. I have a headache.",'어젯밤에 잘 못 잤어. 머리가 아파.'],['민지','You should get some rest. Feel better!','좀 쉬어. 얼른 나아!']],
    qs: [{ q: '무엇이 다 떨어졌나요?', a: '우유와 달걀', o: ['빵과 쌀','커피'] }, { q: '엄마가 잊지 말라고 한 것은?', a: '우산', o: ['지갑','휴대폰'] }, { q: '지수는 왜 피곤했나요?', a: '잘 못 자서', o: ['일이 많아서','운동을 해서'] }] } };
  C.units.forEach(u => { if (G[u.no]) u.lessons.forEach((l, i) => { if (G[u.no][i]) l.grammar = G[u.no][i]; }); if (ST[u.no]) u.story = ST[u.no]; });
+})();
+
+// ---------- 2단계: 더 긴 문장, 과거와 미래 ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o, alt) => ({ id, t, k, tiles, x, b: { pre, a, post, o }, ...(alt ? { alt } : {}) });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const W = s => s.split('|').map(x => x.split('='));
+ const T = t => t.split(' ');
+ const g = (t, d, ex, q) => ({ t, d, ex, q: q.map(([s, a, o, why, k]) => ({ s, a, o, why, k })) });
+ const N = '이야기';
+ const units = [
+ { no: 10, title: '지난 일 이야기하기', sub: '주말, 여행, 어제 생긴 일, 예전과 지금', stamp: '과거', lessons: [
+  { title: '주말에 한 일', words: W('stayed home=집에 있었다|cleaned=청소했다|met up with=~와 만났다|tried=먹어 봤다·해 봤다|exhausted=녹초가 된'), items: [
+   h('pa1-1', 'I stayed home and cleaned my room on Saturday.', '토요일엔 집에 있으면서 방을 청소했어요.', T('I stayed home and cleaned my room on Saturday.'), 'clean', 'I stayed home and', 'cleaned', 'my room on Saturday.', ['clean','cleaning']),
+   h('pa1-2', 'On Sunday, I met up with some old friends.', '일요일엔 오랜 친구들을 만났어요.', T('On Sunday, I met up with some old friends.'), 'meet', 'On Sunday, I', 'met', 'up with some old friends.', ['meet','meets']),
+   h('pa1-3', 'We tried a new restaurant near the harbor.', '항구 근처 새 식당에 가 봤어요.', T('We tried a new restaurant near the harbor.'), 'try', 'We', 'tried', 'a new restaurant near the harbor.', ['try','trying']),
+   h('pa1-4', 'The food was great, but it was a little expensive.', '음식은 훌륭했는데 조금 비쌌어요.', T('The food was great, but it was a little expensive.'), 'were', 'The food was great,', 'but', 'it was a little expensive.', ['so','because']),
+   h('pa1-5', 'What did you do last weekend?', '지난 주말에 뭐 했어요?', T('What did you do last weekend?'), 'done', 'What', 'did', 'you do last weekend?', ['do','does']),
+   h('pa1-6', "I didn't do much. I was exhausted.", '별로 한 게 없어요. 녹초였거든요.', T("I didn't do much. I was exhausted."), "don't", 'I', "didn't", 'do much. I was exhausted.', ["don't","wasn't"]) ],
+  scene: '월요일 아침, 동료와 주말에 한 일을 이야기하는 대화예요.',
+  dialog: D('동료', [[0,'What did you do last weekend?','지난 주말에 뭐 했어요?'],[1,'I stayed home and cleaned my room on Saturday.','토요일엔 집에서 방 청소를 했어요.'],[0,'And on Sunday?','일요일엔요?'],[1,'On Sunday, I met up with some old friends. We tried a new restaurant near the harbor.','일요일엔 오랜 친구들을 만났어요. 항구 근처 새 식당에 가 봤어요.'],[0,'How was it?','어땠어요?'],[1,'The food was great, but it was a little expensive. How about you?','음식은 훌륭했는데 조금 비쌌어요. 당신은요?'],[0,"I didn't do much. I was exhausted.",'별로 한 게 없어요. 녹초였거든요.']]),
+  pattern: P('I ___ on Saturday.', '토요일에 ~했어요', 'pa1-1', '지난 일은 동사를 과거형으로 바꿔요. 규칙 동사는 끝에 -ed를 붙이고, go → went처럼 모양이 바뀌는 동사도 있어요.', [['I watched a movie on Saturday.','토요일에 영화를 봤어요.'],['I went hiking on Saturday.','토요일에 등산을 갔어요.'],['I visited my parents on Saturday.','토요일에 부모님 댁에 갔어요.']]),
+  grammar: g('과거형 -ed와 불규칙 동사', '지난 일은 과거형으로 말해요. clean → cleaned, try → tried처럼 -ed를 붙여요.\nmeet → met, go → went, eat → ate처럼 모양이 바뀌는 동사는 따로 외워 두어야 해요.', [['I cleaned my room.','방을 청소했어요.'],['I met my friends.','친구들을 만났어요.']],
+   [['Yesterday I ___ my parents.','visited',['visit','visiting'],'yesterday가 있으니 과거형 visited예요.'],['We ___ to the beach last Sunday.','went',['go','goed'],'go의 과거형은 went예요. goed라는 말은 없어요.'],['She ___ sushi for the first time.','tried',['tryed','tries'],'try처럼 자음+y로 끝나면 y를 i로 바꾸고 -ed를 붙여요.']]) },
+  { title: '여행 다녀온 이야기', words: W('just got back=막 돌아왔다|flight=비행편|crowded=붐비는|worth it=그럴 만한 가치가 있는|took photos=사진을 찍었다'), items: [
+   h('pa2-1', 'I just got back from a trip to Osaka.', '오사카 여행에서 막 돌아왔어요.', T('I just got back from a trip to Osaka.'), 'get', 'I just', 'got', 'back from a trip to Osaka.', ['get','gets']),
+   h('pa2-2', 'The flight was delayed for two hours.', '비행기가 두 시간이나 늦어졌어요.', T('The flight was delayed for two hours.'), 'is', 'The flight', 'was', 'delayed for two hours.', ['is','were']),
+   h('pa2-3', 'The streets were really crowded at night.', '밤에는 거리가 정말 붐볐어요.', T('The streets were really crowded at night.'), 'was', 'The streets', 'were', 'really crowded at night.', ['was','are']),
+   h('pa2-4', 'We took a lot of photos at the castle.', '성에서 사진을 정말 많이 찍었어요.', T('We took a lot of photos at the castle.'), 'take', 'We', 'took', 'a lot of photos at the castle.', ['take','taked']),
+   h('pa2-5', 'It was expensive, but it was worth it.', '비쌌지만 그럴 만한 가치가 있었어요.', T('It was expensive, but it was worth it.'), 'worthy', 'It was expensive, but it was', 'worth', 'it.', ['cheap','late']),
+   h('pa2-6', 'How long did you stay there?', '거기서 얼마나 있었어요?', T('How long did you stay there?'), 'stayed', 'How long did you', 'stay', 'there?', ['stayed','stays']) ],
+  scene: '친구에게 다녀온 여행 이야기를 들려주는 대화예요.',
+  dialog: D('친구', [[0,'Long time no see! Where have you been?','오랜만이야! 어디 갔었어?'],[1,'I just got back from a trip to Osaka.','오사카 여행에서 막 돌아왔어.'],[0,'Nice! How long did you stay there?','좋다! 거기 얼마나 있었어?'],[1,'Four days. The flight was delayed for two hours, though.','4일. 근데 비행기가 두 시간이나 늦어졌어.'],[0,'Oh no. Was it fun?','저런. 재밌었어?'],[1,'Yes! We took a lot of photos at the castle. The streets were really crowded at night.','응! 성에서 사진을 많이 찍었어. 밤엔 거리가 정말 붐볐어.'],[0,'Was it expensive?','비쌌어?'],[1,'It was expensive, but it was worth it.','비쌌지만 그럴 만했어.']]),
+  pattern: P('It was ___, but it was worth it.', '~했지만 그럴 만했어요', 'pa2-5', '좋은 점과 아쉬운 점을 한 문장에 담을 때 but으로 이어요. 여행 후기에 자주 써요.', [['It was a long walk, but it was worth it.','오래 걸었지만 그럴 만했어요.'],['It was crowded, but it was worth it.','붐볐지만 그럴 만했어요.'],['It was cold, but it was worth it.','추웠지만 그럴 만했어요.']]),
+  grammar: g('was와 were', 'be동사의 과거는 주어에 따라 달라요. I·he·she·it 뒤에는 was, you·we·they와 여러 개를 말할 때는 were예요.\n부정은 wasn\'t, weren\'t예요.', [['The flight was delayed.','비행기가 늦어졌어요.'],['The streets were crowded.','거리가 붐볐어요.']],
+   [['The hotel rooms ___ very clean.','were',['was','is'],'rooms처럼 여러 개면 were예요.'],['My suitcase ___ too heavy.','was',['were','are'],'suitcase 하나라서 was예요.'],['We ___ tired after the long flight.','were',['was','are'],'we 뒤에는 were예요.']]) },
+  { title: '어제 생긴 일', words: W('locked out=문이 잠겨 못 들어간|left=두고 왔다|lost=잃어버렸다|on my way=가는 길에|luckily=다행히'), items: [
+   h('pa3-1', 'I got locked out of my apartment last night.', '어젯밤에 문이 잠겨서 집에 못 들어갔어요.', T('I got locked out of my apartment last night.'), 'get', 'I got locked out of my apartment', 'last', 'night.', ['next','this']),
+   h('pa3-2', 'I left my keys at the office.', '열쇠를 사무실에 두고 왔어요.', T('I left my keys at the office.'), 'leave', 'I', 'left', 'my keys at the office.', ['leave','leaved']),
+   h('pa3-3', 'I lost my wallet on my way home.', '집에 오는 길에 지갑을 잃어버렸어요.', T('I lost my wallet on my way home.'), 'lose', 'I lost my wallet on my', 'way', 'home.', ['road','time']),
+   h('pa3-4', 'Luckily, someone found it and called me.', '다행히 누가 찾아서 전화를 줬어요.', T('Luckily, someone found it and called me.'), 'find', 'Luckily, someone', 'found', 'it and called me.', ['find','finded']),
+   h('pa3-5', 'I was waiting for the bus when it started to rain.', '버스를 기다리고 있는데 비가 오기 시작했어요.', T('I was waiting for the bus when it started to rain.'), 'waited', 'I was', 'waiting', 'for the bus when it started to rain.', ['wait','waited']),
+   h('pa3-6', 'What happened? Are you okay?', '무슨 일 있었어요? 괜찮아요?', T('What happened? Are you okay?'), 'happen', 'What', 'happened', '? Are you okay?', ['happen','happens']) ],
+  scene: '어제 생긴 곤란한 일을 동료에게 이야기하는 대화예요.',
+  dialog: D('동료', [[0,'You look tired. What happened? Are you okay?','피곤해 보여요. 무슨 일 있었어요? 괜찮아요?'],[1,'I got locked out of my apartment last night.','어젯밤에 문이 잠겨서 집에 못 들어갔어요.'],[0,'Oh no! How?','저런! 어쩌다요?'],[1,'I left my keys at the office.','열쇠를 사무실에 두고 왔어요.'],[0,'So what did you do?','그래서 어떻게 했어요?'],[1,'I came back here. I was waiting for the bus when it started to rain.','여기로 다시 왔죠. 버스를 기다리는데 비가 오기 시작했어요.'],[0,'What a night!','정말 험한 밤이었네요!']]),
+  pattern: P('I was ___ when it started to rain.', '~하고 있는데 비가 오기 시작했어요', 'pa3-5', '과거에 하던 일은 was + -ing, 그 사이에 끼어든 일은 과거형으로 말해요.', [['I was walking home when it started to rain.','걸어서 집에 가는데 비가 오기 시작했어요.'],['I was cooking dinner when it started to rain.','저녁을 하고 있는데 비가 오기 시작했어요.'],['I was driving to work when it started to rain.','차로 출근하는데 비가 오기 시작했어요.']]),
+  grammar: g('was -ing (과거 진행)와 when', '과거의 어느 순간에 하고 있던 일은 was/were + -ing예요.\n그 도중에 생긴 일은 when + 과거형으로 붙여요. I was cooking when you called.', [['I was waiting for the bus when it started to rain.','버스를 기다리는데 비가 오기 시작했어요.'],['They were eating when I arrived.','제가 도착했을 때 그들은 먹고 있었어요.']],
+   [['I was ___ a shower when the phone rang.','taking',['take','took'],'하고 있던 일은 was + -ing예요.'],['We were watching TV when the lights ___ out.','went',['go','going'],'끼어든 일은 과거형 went예요.'],['She ___ sleeping when I called.','was',['were','is'],'she 뒤에는 was예요.']]) },
+  { title: '예전과 지금', words: W('used to=예전엔 ~하곤 했다|anymore=더 이상|grew up=자랐다|moved=이사했다|changed=바뀌었다'), items: [
+   h('pa4-1', 'I used to live in Seoul, but now I live in Jeju.', '예전엔 서울에 살았는데 지금은 제주에 살아요.', T('I used to live in Seoul, but now I live in Jeju.'), 'use', 'I', 'used', 'to live in Seoul, but now I live in Jeju.', ['use','using']),
+   h('pa4-2', 'I grew up in a small town by the sea.', '바닷가 작은 마을에서 자랐어요.', T('I grew up in a small town by the sea.'), 'grow', 'I', 'grew', 'up in a small town by the sea.', ['grow','growed']),
+   h('pa4-3', 'We moved here about five years ago.', '5년쯤 전에 여기로 이사 왔어요.', T('We moved here about five years ago.'), 'before', 'We moved here about five years', 'ago', '.', ['before','after']),
+   h('pa4-4', "I don't drink coffee anymore.", '이제 커피는 안 마셔요.', T("I don't drink coffee anymore."), 'yet', "I don't drink coffee", 'anymore', '.', ['yet','again']),
+   h('pa4-5', 'This street has changed a lot.', '이 거리는 많이 바뀌었어요.', T('This street has changed a lot.'), 'have', 'This street', 'has', 'changed a lot.', ['have','is']),
+   h('pa4-6', 'Did you use to play any sports?', '예전에 운동한 거 있어요?', T('Did you use to play any sports?'), 'used', 'Did you', 'use', 'to play any sports?', ['used','using']) ],
+  scene: '새로 사귄 친구와 어릴 적과 지금을 이야기하는 대화예요.',
+  dialog: D('친구', [[0,'Where did you grow up?','어디서 자랐어요?'],[1,'I grew up in a small town by the sea.','바닷가 작은 마을에서 자랐어요.'],[0,'And now?','지금은요?'],[1,'I used to live in Seoul, but now I live in Jeju. We moved here about five years ago.','예전엔 서울에 살았는데 지금은 제주에 살아요. 5년쯤 전에 이사 왔어요.'],[0,'Did you use to play any sports?','예전에 운동한 거 있어요?'],[1,'I used to play soccer every weekend, but not anymore.','예전엔 주말마다 축구를 했는데 지금은 안 해요.'],[0,'Jeju has changed a lot, too.','제주도 많이 바뀌었죠.']]),
+  pattern: P('I used to ___, but now I ___.', '예전엔 ~했는데 지금은 ~해요', 'pa4-1', '예전에 자주 했지만 지금은 하지 않는 일을 말할 때 used to를 써요.', [['I used to smoke, but now I exercise.','예전엔 담배를 피웠는데 지금은 운동해요.'],['I used to work in sales, but now I teach.','예전엔 영업을 했는데 지금은 가르쳐요.'],['I used to hate vegetables, but now I love them.','예전엔 채소를 싫어했는데 지금은 정말 좋아해요.']]),
+  grammar: g('used to · ago · anymore', 'used to + 동사원형은 "예전엔 ~하곤 했다(지금은 아님)"예요. 질문과 부정에서는 use to로 써요. Did you use to ~?\n"~ 전에"는 시간 + ago, "더 이상 안"은 문장 끝의 anymore예요.', [['I used to live in Seoul.','예전엔 서울에 살았어요.'],["I don't smoke anymore.",'이제 담배를 안 피워요.']],
+   [['I used to ___ every morning.','run',['ran','running'],'used to 뒤에는 동사원형이 와요.'],['I started this job three years ___.','ago',['before','later'],'지금부터 "~ 전에"는 ago예요.'],["He doesn't live here ___.",'anymore',['yet','still'],'"이제 더 이상 안"은 anymore예요.']]) } ],
+  play: { title: '상황극: 오랜만에 만난 친구', who: '친구', lines: [
+   { t:"Hey! I haven't seen you in ages. What have you been up to?", k:'와! 정말 오랜만이다. 그동안 뭐 하고 지냈어?', o:[['I just got back from a trip to Osaka.',1],["I'll cook tonight.",0,'지금까지 뭐 했는지 물었어요.']] },
+   { t:'Cool! How was it?', k:'멋지다! 어땠어?', o:[['It was expensive, but it was worth it.',1],['I used to play soccer.',0,'여행이 어땠는지 물었어요.']] },
+   { t:'Do you still live in Seoul?', k:'아직 서울에 살아?', o:[['No, I moved to Jeju about five years ago.',1],['The flight was delayed.',0,'사는 곳을 물었어요.']] },
+   { t:'Wow. Do you still play soccer?', k:'와. 아직 축구해?', o:[["No, I don't play anymore.",1],['I left my keys at the office.',0,'축구를 아직 하는지 물었어요.']] },
+   { t:'We should catch up properly sometime.', k:'언제 제대로 얘기 좀 하자.', o:[['Sure! Let me know when you are free.',1],['What happened? Are you okay?',0,'다음에 만나자는 말이에요.']] } ] },
+  story: { title: '최악의 금요일', lines: [[N,"Last Friday was the worst day for Minji.",'지난 금요일은 민지에게 최악의 날이었어요.'],[N,'She woke up late because her alarm didn\'t go off.','알람이 울리지 않아서 늦잠을 잤어요.'],[N,'She was running to the bus stop when it started to rain.','버스 정류장으로 뛰어가는데 비가 오기 시작했어요.'],[N,'At work, she found out she had left her laptop at home.','회사에 와서야 노트북을 집에 두고 온 걸 알았어요.'],[N,'In the evening, she got locked out of her apartment.','저녁에는 문이 잠겨 집에 못 들어갔어요.'],['민지','Luckily, my neighbor had a spare key!','다행히 이웃이 여분 열쇠를 갖고 있었어요!'],[N,'She ordered pizza and went to bed early.','민지는 피자를 시켜 먹고 일찍 잤어요.']],
+   qs: [{ q: '민지는 왜 늦잠을 잤나요?', a: '알람이 울리지 않아서', o: ['밤늦게까지 일해서','몸이 아파서'] }, { q: '회사에 무엇을 두고 왔나요?', a: '노트북', o: ['지갑','휴대폰'] }, { q: '어떻게 집에 들어갔나요?', a: '이웃의 여분 열쇠로', o: ['관리인이 열어 줬다','창문으로'] }] } },
+ { no: 11, title: '계획과 앞날', sub: '이번 주 계획, 즉석 약속, 아직 모르는 일, 목표', stamp: '미래', lessons: [
+  { title: '이번 주 계획', words: W("be going to=~할 예정이다|this week=이번 주|visit=방문하다|dentist=치과|get a haircut=머리를 자르다"), items: [
+   h('fu1-1', "I'm going to visit my parents this weekend.", '이번 주말에 부모님 댁에 갈 거예요.', T("I'm going to visit my parents this weekend."), 'go', "I'm", 'going', 'to visit my parents this weekend.', ['go','went']),
+   h('fu1-2', "I'm meeting a client on Wednesday afternoon.", '수요일 오후에 거래처 사람을 만나요.', T("I'm meeting a client on Wednesday afternoon."), 'meet', "I'm", 'meeting', 'a client on Wednesday afternoon.', ['meet','met']),
+   h('fu1-3', 'I have a dentist appointment on Thursday.', '목요일에 치과 예약이 있어요.', T('I have a dentist appointment on Thursday.'), 'in', 'I have a dentist appointment', 'on', 'Thursday.', ['in','at']),
+   h('fu1-4', "I'm going to get a haircut after work.", '퇴근하고 머리 자를 거예요.', T("I'm going to get a haircut after work."), 'before', "I'm going to get a haircut", 'after', 'work.', ['before','during']),
+   h('fu1-5', 'What are you doing this weekend?', '이번 주말에 뭐 해요?', T('What are you doing this weekend?'), 'do', 'What are you', 'doing', 'this weekend?', ['do','did']),
+   h('fu1-6', "I'm not going to work late this week.", '이번 주엔 야근 안 할 거예요.', T("I'm not going to work late this week."), "don't", "I'm", 'not', 'going to work late this week.', ["don't",'no']) ],
+  scene: '월요일, 동료와 이번 주 계획을 나누는 대화예요.',
+  dialog: D('동료', [[0,'Busy week?','이번 주 바빠요?'],[1,"A little. I'm meeting a client on Wednesday afternoon.",'조금요. 수요일 오후에 거래처 사람을 만나요.'],[0,'And then?','그다음엔요?'],[1,"I have a dentist appointment on Thursday. I'm going to get a haircut after work, too.",'목요일에 치과 예약이 있어요. 퇴근하고 머리도 자를 거예요.'],[0,'What are you doing this weekend?','주말엔 뭐 해요?'],[1,"I'm going to visit my parents this weekend.",'이번 주말엔 부모님 댁에 갈 거예요.'],[0,'Sounds nice.','좋네요.'],[1,"And I'm not going to work late this week!",'그리고 이번 주엔 야근 안 할 거예요!']]),
+  pattern: P("I'm going to ___ this weekend.", '이번 주말에 ~할 거예요', 'fu1-1', '미리 정해 둔 계획은 be going to + 동사원형으로 말해요.', [["I'm going to clean the house this weekend.",'이번 주말에 집 청소를 할 거예요.'],["I'm going to go camping this weekend.",'이번 주말에 캠핑 갈 거예요.'],["I'm going to rest this weekend.",'이번 주말엔 쉴 거예요.']]),
+  grammar: g('be going to와 현재진행 (정해진 계획)', '미리 정한 계획은 be going to + 동사원형이에요. I\'m going to visit my parents.\n날짜와 상대가 정해진 약속은 현재진행형(be + -ing)으로도 말해요. I\'m meeting a client on Wednesday.', [["I'm going to visit my parents.",'부모님 댁에 갈 거예요.'],["We're having dinner with Jisu tonight.",'오늘 밤 지수랑 저녁 먹기로 했어요.']],
+   [["I'm going to ___ a new phone next month.",'buy',['bought','buying'],'be going to 뒤에는 동사원형이 와요.'],['___ you going to come to the party?','Are',['Do','Will'],'be going to 질문은 be동사를 앞으로 보내요.'],["She's ___ the manager at 3 p.m. tomorrow.",'meeting',['meet','met'],'정해진 약속은 be + -ing로 말해요.']]) },
+  { title: '그 자리에서 정하기', words: W("I'll=제가 ~할게요|promise=약속하다|right away=바로|let you know=알려 주다|probably=아마"), items: [
+   h('fu2-1', "I'll call you back in ten minutes.", '10분 뒤에 다시 전화할게요.', T("I'll call you back in ten minutes."), 'after', "I'll call you back", 'in', 'ten minutes.', ['after','on']),
+   h('fu2-2', "Don't worry. I'll take care of it.", '걱정 마세요. 제가 처리할게요.', T("Don't worry. I'll take care of it."), 'took', "Don't worry. I'll", 'take', 'care of it.', ['took','taking']),
+   h('fu2-3', "I'll send you the file right away.", '파일을 바로 보내 드릴게요.', T("I'll send you the file right away."), 'sent', "I'll", 'send', 'you the file right away.', ['sent','sending']),
+   h('fu2-4', "I'll let you know by Friday.", '금요일까지 알려 드릴게요.', T("I'll let you know by Friday."), 'until', "I'll let you know", 'by', 'Friday.', ['until','in']),
+   h('fu2-5', "I promise I won't be late again.", '다시는 안 늦는다고 약속할게요.', T("I promise I won't be late again."), "don't", 'I promise I', "won't", 'be late again.', ["don't","didn't"]),
+   h('fu2-6', "It'll probably be busy tomorrow.", '내일은 아마 바쁠 거예요.', T("It'll probably be busy tomorrow."), 'is', "It'll probably", 'be', 'busy tomorrow.', ['is','being']) ],
+  scene: '회사에서 그 자리에서 할 일을 약속하는 대화예요.',
+  dialog: D('팀장', [[0,'The client wants the report today.','거래처에서 보고서를 오늘 달래요.'],[1,"Don't worry. I'll take care of it.",'걱정 마세요. 제가 처리할게요.'],[0,'Can you send me the file first?','파일 먼저 보내 줄래요?'],[1,"Sure. I'll send you the file right away.",'네. 파일을 바로 보내 드릴게요.'],[0,'And the meeting schedule?','회의 일정은요?'],[1,"I'll let you know by Friday. It'll probably be busy tomorrow.",'금요일까지 알려 드릴게요. 내일은 아마 바쁠 거예요.'],[0,"Thanks. And please don't be late tomorrow.",'고마워요. 그리고 내일은 늦지 말아요.'],[1,"I promise I won't be late again.",'다시는 안 늦을게요, 약속해요.']]),
+  pattern: P("I'll ___ right away.", '바로 ~할게요', 'fu2-3', '말하는 그 자리에서 정한 일이나 약속은 will(\'ll)로 말해요.', [["I'll check right away.",'바로 확인할게요.'],["I'll fix it right away.",'바로 고칠게요.'],["I'll reply right away.",'바로 답장할게요.']]),
+  grammar: g('will과 be going to의 차이', 'will은 말하는 순간 정한 일, 약속, 짐작에 써요. I\'ll call you back.\n미리 정해 둔 계획은 be going to예요. 부정은 won\'t(will not)예요.\n"~까지(마감)"는 by, "~까지 계속"은 until이에요.', [["I'll send it right away.",'바로 보낼게요.'],["I won't be late.",'안 늦을게요.']],
+   [['The phone is ringing. I ___ get it.',"'ll",["'m going to",'did'],'지금 막 정한 일이라 will이에요.'],["Please finish the report ___ Friday.",'by',['until','at'],'마감은 by예요.'],["I promise I ___ tell anyone.","won't",["don't","didn't"],'앞으로의 약속은 won\'t예요.']]) },
+  { title: '아직 모르는 일', words: W("might=~할지도 모른다|not sure=잘 모르겠다|depends on=~에 달려 있다|thinking about=~할까 생각 중|weather=날씨"), items: [
+   h('fu3-1', "I might go to the beach if it's sunny.", '날이 맑으면 바다에 갈지도 몰라요.', T("I might go to the beach if it's sunny."), 'will', 'I', 'might', "go to the beach if it's sunny.", ['must','can']),
+   h('fu3-2', "I'm not sure yet. It depends on the weather.", '아직 잘 모르겠어요. 날씨에 달렸어요.', T("I'm not sure yet. It depends on the weather."), 'in', "I'm not sure yet. It depends", 'on', 'the weather.', ['in','to']),
+   h('fu3-3', "I'm thinking about changing jobs next year.", '내년에 이직할까 생각 중이에요.', T("I'm thinking about changing jobs next year."), 'change', "I'm thinking about", 'changing', 'jobs next year.', ['change','changed']),
+   h('fu3-4', "If I have time, I'll stop by the store.", '시간 나면 가게에 들를게요.', T("If I have time, I'll stop by the store."), 'will', 'If I', 'have', "time, I'll stop by the store.", ['will have','had']),
+   h('fu3-5', "We'll see how it goes.", '어떻게 되는지 봐야죠.', T("We'll see how it goes."), 'go', "We'll see how it", 'goes', '.', ['go','went']),
+   h('fu3-6', "Maybe we can meet next week instead.", '대신 다음 주에 만나도 되고요.', T('Maybe we can meet next week instead.'), 'also', 'Maybe we can meet next week', 'instead', '.', ['also','again']) ],
+  scene: '주말 계획이 아직 정해지지 않은 친구와의 대화예요.',
+  dialog: D('친구', [[0,'Are you free on Saturday?','토요일에 시간 있어?'],[1,"I'm not sure yet. It depends on the weather.",'아직 잘 모르겠어. 날씨에 달렸어.'],[0,'Why?','왜?'],[1,"I might go to the beach if it's sunny.",'맑으면 바다에 갈지도 몰라.'],[0,'I see. Maybe we can meet next week instead.','그렇구나. 대신 다음 주에 만나도 되고.'],[1,"Sounds good. We'll see how it goes.",'좋아. 어떻게 되는지 보자.'],[0,'By the way, how is work?','그건 그렇고, 일은 어때?'],[1,"Busy. I'm thinking about changing jobs next year.",'바빠. 내년에 이직할까 생각 중이야.']]),
+  pattern: P("I might ___ if it's sunny.", '맑으면 ~할지도 몰라요', 'fu3-1', '아직 확실하지 않은 일은 might + 동사원형으로 말해요. 조건은 if로 붙여요.', [["I might go hiking if it's sunny.",'맑으면 등산 갈지도 몰라요.'],["I might ride my bike if it's sunny.",'맑으면 자전거 탈지도 몰라요.'],["I might have a picnic if it's sunny.",'맑으면 소풍 갈지도 몰라요.']]),
+  grammar: g('might · if 뒤의 현재형', '확실하지 않은 앞일은 might + 동사원형이에요. I might go.\nif로 조건을 말할 때는 앞일이라도 if 쪽은 현재형을 써요. If it rains, I\'ll stay home. (If it will rain ×)', [["I might be late.",'늦을지도 몰라요.'],["If it rains, I'll stay home.",'비가 오면 집에 있을게요.']],
+   [['If it ___ tomorrow, we will cancel the trip.','rains',['will rain','rained'],'if 쪽은 앞일이라도 현재형이에요.'],["I'm not sure. I ___ come to the party.",'might',['must','should'],'확실하지 않을 때는 might예요.'],["I'm thinking about ___ a car.",'buying',['buy','bought'],'about 뒤에는 -ing가 와요.']]) },
+  { title: '목표와 꿈', words: W("goal=목표|by the end of=~ 말까지|save money=돈을 모으다|someday=언젠가|be able to=~할 수 있다"), items: [
+   h('fu4-1', 'My goal is to pass the English test this year.', '올해 목표는 영어 시험에 합격하는 거예요.', T('My goal is to pass the English test this year.'), 'passing', 'My goal is to', 'pass', 'the English test this year.', ['passed','passing']),
+   h('fu4-2', "I want to save money for a trip to Europe.", '유럽 여행을 위해 돈을 모으고 싶어요.', T('I want to save money for a trip to Europe.'), 'saving', 'I want to save money', 'for', 'a trip to Europe.', ['to','by']),
+   h('fu4-3', 'By the end of this year, I hope to run a marathon.', '올해 말까지 마라톤을 뛰어 보고 싶어요.', T('By the end of this year, I hope to run a marathon.'), 'until', 'By the', 'end', 'of this year, I hope to run a marathon.', ['last','finish']),
+   h('fu4-4', 'Someday I want to open my own cafe.', '언젠가 제 카페를 열고 싶어요.', T('Someday I want to open my own cafe.'), 'self', 'Someday I want to open my', 'own', 'cafe.', ['self','alone']),
+   h('fu4-5', 'I hope I will be able to speak English well.', '영어를 잘할 수 있게 되면 좋겠어요.', T('I hope I will be able to speak English well.'), 'can', 'I hope I will be', 'able', 'to speak English well.', ['can','could']),
+   h('fu4-6', "What do you want to do in five years?", '5년 뒤에는 뭘 하고 싶어요?', T('What do you want to do in five years?'), 'after', 'What do you want to do', 'in', 'five years?', ['after','on']) ],
+  scene: '새해를 맞아 친구와 목표를 이야기하는 대화예요.',
+  dialog: D('친구', [[0,'Happy New Year! Do you have any goals?','새해 복 많이 받아! 목표 있어?'],[1,'My goal is to pass the English test this year.','올해 목표는 영어 시험에 합격하는 거야.'],[0,'Great! Anything else?','좋다! 또 있어?'],[1,'I want to save money for a trip to Europe.','유럽 여행 가려고 돈을 모으고 싶어.'],[0,'What do you want to do in five years?','5년 뒤에는 뭘 하고 싶어?'],[1,'Someday I want to open my own cafe.','언젠가 내 카페를 열고 싶어.'],[0,"I'll be your first customer!",'내가 첫 손님 할게!']]),
+  pattern: P('My goal is to ___ this year.', '올해 목표는 ~하는 거예요', 'fu4-1', '목표나 꿈은 to + 동사원형으로 말해요. want to, hope to도 같은 모양이에요.', [['My goal is to lose five kilos this year.','올해 목표는 5킬로 빼는 거예요.'],['My goal is to read 20 books this year.','올해 목표는 책 20권 읽기예요.'],['My goal is to get a promotion this year.','올해 목표는 승진하는 거예요.']]),
+  grammar: g('to + 동사원형 · will be able to', 'goal is to, want to, hope to 뒤에는 동사원형이 와요.\n앞으로 "~할 수 있게 되다"는 will can이 아니라 will be able to예요.\n지금부터 "~ 뒤에"는 in + 기간이에요. in five years.', [['I want to open a cafe.','카페를 열고 싶어요.'],["I'll be able to help you next week.",'다음 주엔 도와줄 수 있을 거예요.']],
+   [['I hope ___ visit Japan next year.','to',['for','will'],'hope 뒤에는 to + 동사원형이에요.'],['Next year, I will ___ able to drive.','be',['can','being'],'"할 수 있게 될 것"은 will be able to예요.'],["The train leaves ___ ten minutes.",'in',['after','for'],'지금부터 "~ 뒤에"는 in이에요.']]) } ],
+  play: { title: '상황극: 주말 약속 잡기', who: '친구', lines: [
+   { t:'What are you doing this weekend?', k:'이번 주말에 뭐 해?', o:[["I'm going to visit my parents on Saturday.",1],['I grew up in a small town.',0,'이번 주말 계획을 물었어요.']] },
+   { t:'How about Sunday? Want to go hiking?', k:'일요일은? 등산 갈래?', o:[["I'm not sure yet. It depends on the weather.",1],['It was so much fun.',0,'앞으로의 계획을 묻고 있어요. 과거형은 맞지 않아요.']] },
+   { t:'Okay. Can you let me know by Friday?', k:'알았어. 금요일까지 알려 줄래?', o:[["Sure, I'll let you know by Friday.",1],["I used to play soccer.",0,'금요일까지 알려 달라고 했어요.']] },
+   { t:'By the way, any goals this year?', k:'그건 그렇고, 올해 목표 있어?', o:[['My goal is to pass the English test.',1],['I left my keys at the office.',0,'올해 목표를 물었어요.']] },
+   { t:'Good luck! Talk to you later.', k:'잘되길 바라! 나중에 얘기해.', o:[["Thanks! I'll call you on Friday.",1],['We moved here five years ago.',0,'인사하고 끝내는 장면이에요.']] } ] },
+  story: { title: '민지의 새해 계획', lines: [[N,"It's the first day of the new year.",'새해 첫날이에요.'],[N,'Minji is writing her plans in a notebook.','민지는 공책에 계획을 쓰고 있어요.'],['민지',"First, I'm going to study English for thirty minutes every day.",'첫째, 매일 30분씩 영어 공부를 할 거야.'],['민지','I want to save money for a trip to London in October.','10월에 런던 여행 가려고 돈을 모으고 싶어.'],['민지',"I might take a cooking class if I have time.",'시간이 나면 요리 수업을 들을지도 몰라.'],[N,'Her friend Jisu calls and asks about her plans.','친구 지수가 전화해서 계획을 물어요.'],['민지',"I'll tell you everything at lunch tomorrow!",'내일 점심 때 다 말해 줄게!']],
+   qs: [{ q: '민지는 매일 영어를 얼마나 공부할 계획인가요?', a: '30분', o: ['한 시간','10분'] }, { q: '민지는 어디로 여행 가려고 하나요?', a: '런던', o: ['파리','도쿄'] }, { q: '시간이 나면 무엇을 할지도 모르나요?', a: '요리 수업 듣기', o: ['운동하기','악기 배우기'] }] } } ];
+ units.forEach(u => { u.group = '2단계'; C.units.push(u); });
+ C.footNote = '여행 코스 다섯 개, 일상 코스 네 개, 그리고 더 긴 문장으로 과거와 미래를 말하는 2단계 코스가 있어요. 레슨마다 문법 노트와 직접 써 보기가 있고, 코스를 다 걸으면 이야기와 확인 퀴즈가 기다려요.';
 })();
