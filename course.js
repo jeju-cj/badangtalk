@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.2.1', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.2.2', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
