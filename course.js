@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.6.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.7.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -500,4 +500,113 @@ window.COURSE = {
  C.units.forEach(u => { u.group = u.no === 0 ? '글자' : '여행'; });
  units.forEach(u => { u.group = '일상'; C.units.push(u); });
  C.footNote = '여행 코스 다섯 개와 일상 코스 네 개가 있어요. 레슨은 대화 듣기 → 따라 말하기 → 떠올려 말하기 순서로 이어지고, 코스를 다 걸으면 확인 퀴즈로 스탬프를 받아요. 지금 걷는 코스 말고는 접혀 있어서 누르면 펼쳐져요.';
+})();
+
+// ---------- 문법 노트 · 문법 연습 · 코스 이야기 ----------
+(() => {
+ const C = window.COURSE;
+ const g = (t, d, ex, q) => ({ t, d, ex, q: q.map(([s, a, o, why, k]) => ({ s, a, o, why, k })) });
+ const G = {
+ 1: [
+  g('Can I ~? / Could I ~?', '무언가를 해도 되는지, 받을 수 있는지 물을 때 써요. Could I가 Can I보다 공손해요.\n뒤에는 언제나 동사원형이 와요. Could I gets(X), Could I get(O).', [['Could I get a window seat?','창가 자리로 주실 수 있나요?'],['Can I check this bag?','이 가방 부쳐도 될까요?']],
+   [['Could I ___ a window seat?','get',['gets','getting'],'Could I 뒤에는 동사원형 get이 와요.'],['___ I check this bag?','Can',['Am','Does'],'해도 되는지 물을 때는 Can I로 시작해요.'],['I have one bag ___ check.','to',['for','at'],'"부칠 가방"처럼 명사 뒤에서 꾸밀 때 to + 동사원형을 써요.']]),
+  g('need to ~ (~해야 한다)', 'need to 뒤에 동사원형을 붙이면 "~해야 한다"가 돼요.\n물을 때는 Do I need to ~?, 아니라고 할 때는 You don\'t need to ~.', [['Do I need to take off my shoes?','신발을 벗어야 하나요?'],["You don't need to take them off.",'벗지 않아도 돼요.']],
+   [['Do I need ___ take off my jacket?','to',['for','at'],'need 다음 동작은 to + 동사원형이에요.'],['Do I ___ to show my ticket?','need',['needs','needing'],'Do I 뒤에는 동사원형 need가 와요.'],["You don't ___ to take them off.",'need',['needs','needed'],"don't 뒤에는 동사원형을 써요."]]),
+  g('be동사로 상태 말하기', '상태를 말할 때는 be동사(am, is, are) 뒤에 상태를 나타내는 말을 붙여요.\n물을 때는 be동사를 맨 앞으로 보내요. The flight is delayed → Is the flight delayed?', [['The flight is delayed.','비행기가 지연됐어요.'],['Is the flight on time?','비행기가 제시간인가요?']],
+   [['___ the flight on time?','Is',['Does','Do'],'상태를 물을 때는 be동사 Is를 앞으로 보내요.'],['The flight ___ delayed.','is',['does','are'],'The flight는 하나라서 is를 써요.'],['Which group ___ I in?','am',['is','are'],'I와 짝이 되는 be동사는 am이에요.']]),
+  g('a / an / some', '하나, 둘 셀 수 있는 물건 하나는 a, 모음 소리로 시작하면 an을 붙여요.\n물, 커피처럼 셀 수 없는 것이나 조금 달라고 할 때는 some을 써요.', [['Can I get a blanket?','담요 하나 주실 수 있나요?'],['Could I have some water, please?','물 좀 주시겠어요?']],
+   [['Could I have ___ water, please?','some',['a','an'],'물은 셀 수 없어서 some을 써요.'],['Can I get ___ blanket?','a',['some','an'],'담요는 하나 셀 수 있으니 a를 붙여요.'],['Could I have ___ extra pillow?','an',['a','some'],'extra처럼 모음 소리로 시작하면 an을 써요.']]) ],
+ 2: [
+  g('현재진행형으로 계획 말하기', 'I\'m staying처럼 be동사 + -ing는 지금 하는 일뿐 아니라 이미 정해 둔 계획도 말해요.\nincluded는 "포함된"이라는 상태라서 be동사 뒤에 써요.', [["I'm staying for three nights.",'3박 묵을 거예요.'],['Is breakfast included?','아침 식사 포함인가요?']],
+   [['I ___ staying for three nights.','am',['is','are'],'I와 짝이 되는 be동사는 am이에요.'],['Is breakfast ___?','included',['include','including'],'"포함된" 상태라서 included를 써요.'],['I ___ a reservation.','have',['has','having'],'I 뒤에는 have를 써요. has는 he, she, it과 써요.']]),
+  g("doesn't / don't (~가 안 돼요)", '물건 하나(it)가 주어면 doesn\'t, 여러 개면 don\'t를 써요.\n둘 다 뒤에는 동사원형이 와요. The TV doesn\'t work.', [["The air conditioner doesn't work.",'에어컨이 안 돼요.'],["The lights don't work.",'불이 안 켜져요.']],
+   [['The air conditioner ___ work.',"doesn't",["don't","isn't"],'에어컨 하나가 주어라서 doesn\'t를 써요.'],['The lights ___ work.',"don't",["doesn't","isn't"],'lights는 여러 개라서 don\'t를 써요.'],["There's no hot ___.",'water',['waters','a water'],'물은 셀 수 없어서 s도 a도 붙이지 않아요.']]),
+  g('Could you ~? (해 주시겠어요?)', 'Could I는 "내가 해도 될까요", Could you는 "당신이 해 주시겠어요"예요.\n부탁할 때 Could you 뒤에 동사원형을 붙여요.', [['Could you call a taxi for me?','택시 좀 불러 주시겠어요?'],['Could you give me a map?','지도 좀 주시겠어요?']],
+   [['___ you call a taxi for me?','Could',['Do','Are'],'상대에게 부탁할 때는 Could you로 시작해요.'],['Could you ___ me a map?','give',['gives','giving'],'Could you 뒤에는 동사원형이 와요.'],['Is it within walking ___?','distance',['distant','far'],'walking distance가 "걸어갈 수 있는 거리"라는 한 덩어리 표현이에요.']]),
+  g("과거형 didn't + 동사원형", '지난 일을 아니라고 할 때는 didn\'t 뒤에 동사원형을 써요.\nI didn\'t used(X), I didn\'t use(O).', [["I didn't use the minibar.",'미니바는 안 썼어요.'],["I didn't order this.",'이건 안 시켰어요.']],
+   [["I didn't ___ the minibar.",'use',['used','using'],"didn't 뒤에는 동사원형을 써요."],['I ___ use the minibar.',"didn't",["don't","wasn't"],'지난 일이라서 didn\'t를 써요.'],['Can I pay ___ credit card?','by',['in','at'],'결제 수단은 by card처럼 by로 말해요.']]) ],
+ 3: [
+  g('How long / How many / How much', '시간이 얼마나 걸리는지는 How long, 셀 수 있는 수는 How many, 값이나 셀 수 없는 양은 How much로 물어요.', [['How long is the wait?','얼마나 기다려야 해요?'],['How many people?','몇 분이세요?']],
+   [['How ___ is the wait?','long',['many','much'],'기다리는 시간의 길이는 How long이에요.'],['How ___ people?','many',['long','much'],'사람 수처럼 셀 수 있는 것은 How many예요.'],["We don't have ___ reservation.",'a',['an','the'],'reservation은 자음 소리로 시작해서 a를 붙여요.']]),
+  g("I'd like = I would like", "I'd like는 I want보다 공손한 말이에요. 주문할 때 가장 많이 써요.\n물건은 I'd like + 명사, 동작은 I'd like to + 동사원형이에요.", [["I'd like the steak, please.",'스테이크로 주세요.'],["I'd like to order now.",'지금 주문할게요.']],
+   [["I'd ___ the steak, please.",'like',['likes','liking'],"I'd 다음에는 like를 써요."],["I'd like ___ order now.",'to',['for','at'],"동작이 오면 I'd like to + 동사원형이에요."],["I'm allergic ___ peanuts.",'to',['with','for'],'allergic 뒤에는 to가 짝이에요.']]),
+  g('지금 하는 중: be동사 + -ing', '지금 하고 있는 일은 be동사 + -ing로 말해요. We\'re eating.\nisn\'t는 is not을 줄인 말이에요.', [["We're still eating.",'아직 먹고 있어요.'],["This isn't what I ordered.",'이건 제가 시킨 게 아니에요.']],
+   [['This ___ what I ordered.',"isn't",["doesn't","aren't"],'This는 하나라서 is not, 줄이면 isn\'t예요.'],["We're still ___.",'eating',['eat','ate'],'지금 하는 중이라 be동사 + -ing를 써요.'],['Can I take this ___ go?','to',['for','at'],'to go가 "포장"이라는 굳어진 표현이에요.']]),
+  g('-ly 부사와 There is', '동사를 꾸밀 때는 형용사에 -ly를 붙여요. separate → separately.\n"~이 있다"는 There is(There\'s)로 말해요.', [['Can we pay separately?','따로 계산해도 돼요?'],["I think there's a mistake.",'잘못된 게 있는 것 같아요.']],
+   [['Can we pay ___?','separately',['separate','separation'],'pay를 꾸미니까 부사 separately를 써요.'],["I think ___ a mistake on the bill.","there's",["it's","they're"],'"~이 있다"는 There is예요.'],['Everything ___ great.','was',['were','are'],'Everything은 하나로 취급하고, 지난 일이라 was예요.']]) ],
+ 4: [
+  g('get to + 장소 (~에 도착하다)', 'get to는 "~에 가다, 도착하다"예요. How do I get to ~?는 길을 물을 때 가장 많이 써요.\n"여기서 먼가요"는 far from here예요.', [['How do I get to the station?','역까지 어떻게 가요?'],['Is it far from here?','여기서 먼가요?']],
+   [['How do I get ___ the station?','to',['at','in'],'get to + 장소로 말해요.'],['Is it far ___ here?','from',['to','at'],'"여기서부터 먼"은 far from이에요.'],["I'm ___.",'lost',['lose','losing'],'be동사 + lost가 "길을 잃은 상태"예요.']]),
+  g('위치를 나타내는 말', '왼쪽·오른쪽에 있다는 on the left, on the right예요.\n"~ 옆에"는 next to, "~ 앞에"는 in front of예요.', [["It's on the right.",'오른쪽에 있어요.'],["It's next to the bank.",'은행 옆에 있어요.']],
+   [['Turn ___ at the bank.','left',['lefts','to left'],'Turn left처럼 방향은 그대로 붙여요.'],["It's ___ the right.",'on',['in','at'],'왼쪽·오른쪽은 on the left, on the right예요.'],["It's next ___ the bank.",'to',['of','at'],'"~ 옆에"는 next to예요.']]),
+  g('3인칭 단수 -s', '주어가 버스 한 대, 기차 한 대처럼 하나일 때는 동사에 -s를 붙여요. The bus goes.\n물을 때는 Does를 앞에 쓰고 동사는 원형으로 돌아가요.', [['Which bus goes to the airport?','어느 버스가 공항에 가요?'],['Does this train stop at Central Station?','이 기차 중앙역에 서나요?']],
+   [['Which bus ___ to the airport?','goes',['go','going'],'버스 한 대가 주어라서 goes예요.'],['___ this train stop at Central Station?','Does',['Do','Is'],'this train은 하나라서 Does로 물어요.'],['Where do I change ___?','trains',['train','a train'],'갈아탈 때는 기차가 두 대라서 change trains예요.']]),
+  g('will (미래)', '앞으로 일어날 일은 will + 동사원형으로 말해요.\nHow long will it take?는 "얼마나 걸릴까요?"예요.', [['How long will it take?','얼마나 걸릴까요?'],['It will take about twenty minutes.','20분쯤 걸릴 거예요.']],
+   [['How long will it ___?','take',['takes','took'],'will 뒤에는 동사원형이 와요.'],['It ___ take about twenty minutes.','will',['is','does'],'앞으로 걸릴 시간이라 will을 써요.'],['Please ___ here.','stop',['stops','stopping'],'부탁하는 명령문은 동사원형으로 시작해요.']]) ],
+ 5: [
+  g('비교급과 too', '"더 작은"은 small에 -er을 붙여 smaller예요.\n"너무 ~해서 곤란하다"는 too + 형용사예요. It\'s too big.', [['Do you have a smaller size?','더 작은 사이즈 있나요?'],["It's a little too big.",'조금 커요.']],
+   [['Do you have a ___ size?','smaller',['small','smallest'],'"더 작은"이라서 비교급 smaller예요.'],["It's a little ___ big.",'too',['to','very much'],'"너무 커서 안 맞는다"는 too big이에요.'],['Can I try this ___?','on',['in','at'],'try on이 "입어 보다"예요.']]),
+  g('How much와 비교급 -er', '값은 How much로 물어요.\ncheap처럼 짧은 말은 -er을 붙여 비교급을 만들어요. cheap → cheaper.', [['How much is this?','이거 얼마예요?'],['Do you have anything cheaper?','더 싼 거 있어요?']],
+   [['How ___ is this?','much',['many','long'],'값은 How much예요.'],['Do you have anything ___?','cheaper',['cheap','more cheap'],'짧은 형용사는 -er을 붙여요.'],["I'll ___ it.",'take',['takes','taking'],"I'll 뒤에는 동사원형이 와요. take가 '사다'라는 뜻이에요."]]),
+  g('with와 by', 'this card처럼 특정한 물건으로 낼 때는 with, card 일반을 말할 때는 by card예요.\nCould you ~ it?처럼 it은 방금 산 물건을 가리켜요.', [['Can I pay with this card?','이 카드로 계산해도 돼요?'],['Could you gift wrap it?','선물 포장해 주실 수 있나요?']],
+   [['Can I pay ___ this card?','with',['by','on'],'this card처럼 특정 물건 앞에는 with를 써요.'],['Do I need ___ passport?','my',['me','I'],'"내 여권"은 my passport예요.'],['Could you gift ___ it?','wrap',['wraps','wrapping'],'Could you 뒤에는 동사원형이 와요.']]),
+  g("I'd like to ~와 exchange for", "I'd like to + 동사원형은 하고 싶은 일을 공손하게 말해요.\n다른 것으로 바꿀 때는 exchange A for B예요.", [["I'd like to return this.",'이거 반품하고 싶어요.'],['Can I exchange it for a different size?','다른 사이즈로 교환할 수 있나요?']],
+   [["It doesn't ___.",'fit',['fits','fitting'],"doesn't 뒤에는 동사원형이 와요."],["I'd like ___ return this.",'to',['for','at'],"I'd like 뒤 동작은 to + 동사원형이에요."],['Can I exchange it ___ a different size?','for',['to','with'],'바꿀 대상 앞에는 for를 써요.']]) ],
+ 6: [
+  g('be동사로 나 소개하기', 'I am(I\'m), you are, he/she is처럼 주어에 따라 be동사가 달라져요.\n출신은 I\'m from ~, 일하는 분야는 I work in ~이에요.', [["I'm from Jeju.",'제주에서 왔어요.'],['I work in sales.','영업 일을 해요.']],
+   [['___ are you from?','Where',['What','Who'],'출신 장소는 Where로 물어요.'],['I ___ from Jeju.','am',['is','are'],'I와 짝이 되는 be동사는 am이에요.'],['I work ___ sales.','in',['on','at'],'일하는 분야는 in으로 말해요.']]),
+  g('현재완료 have been', "I've been busy처럼 have + 과거분사는 과거부터 지금까지 이어진 상태를 말해요.\n지난 주말처럼 끝난 일은 was로 말해요.", [["I've been really busy.",'요즘 정말 바빴어요.'],['How was your weekend?','주말 어땠어요?']],
+   [["I've ___ really busy.",'been',['be','was'],"have 뒤에는 과거분사 been이 와요."],['How ___ your weekend?','was',['is','were'],'지난 주말이라서 was를 써요.'],['Long time no ___.','see',['seen','saw'],'굳어진 인사라서 그대로 외워요.']]),
+  g('like + -ing와 been to', '좋아하는 활동은 like 뒤에 -ing를 붙여요. I like hiking.\n가 본 경험은 I\'ve been to + 장소예요.', [['I like hiking on weekends.','주말에 등산하는 걸 좋아해요.'],["I've been to Japan twice.",'일본에 두 번 가 봤어요.']],
+   [['I like ___ on weekends.','hiking',['hike','hiked'],'like 뒤 활동은 -ing로 써요.'],["I've been ___ Japan twice.",'to',['in','at'],'가 본 경험은 been to예요.'],['I have a ___ sister.','younger',['young','youngest'],'"여동생"은 younger sister예요.']]),
+  g("Let's와 when", "Let's + 동사원형은 '같이 ~하자'예요.\nwhen 뒤에는 앞으로의 일이라도 현재형을 써요. when you get home(O), when you will get home(X).", [["Let's keep in touch.",'계속 연락해요.'],['Text me when you get home.','집에 도착하면 문자 줘요.']],
+   [["Let's ___ in touch.",'keep',['keeps','keeping'],"Let's 뒤에는 동사원형이 와요."],['It was nice ___ to you.','talking',['talk','talked'],'nice 뒤에서 "~해서"는 -ing로 이어요.'],['Text me when you ___ home.','get',['will get','got'],'when 뒤에는 미래라도 현재형을 써요.']]) ],
+ 7: [
+  g('How about ~?와 요일', 'How about 뒤에는 명사나 -ing가 와요. How about having lunch?\n요일 앞에는 on을 쓰고, this나 next가 붙으면 on을 빼요.', [['How about twelve thirty?','12시 반 어때요?'],['Are you free on Saturday?','토요일에 시간 있어요?']],
+   [['How about ___ lunch?','having',['have','to have'],'How about 뒤 동작은 -ing예요.'],['Are you free ___ Saturday?','on',['in','at'],'요일 앞에는 on을 써요.'],["Let's meet in front ___ the station.",'of',['to','at'],'"~ 앞에"는 in front of예요.']]),
+  g('late와 in + 시간', 'late는 "늦은", lately는 "최근에"라는 전혀 다른 말이에요.\n"지금부터 10분 뒤"는 in ten minutes예요.', [["I'm running a little late.",'조금 늦을 것 같아요.'],["I'll be there in ten minutes.",'10분 안에 도착해요.']],
+   [["I'm running a little ___.",'late',['lately','later'],'늦는다는 말은 late예요.'],["I'll be there ___ ten minutes.",'in',['after','on'],'지금부터 얼마 뒤는 in을 써요.'],['Sorry to keep you ___.','waiting',['wait','waited'],'keep + 사람 + -ing가 "계속 ~하게 하다"예요.']]),
+  g('would love to와 already', "I'd love to는 초대를 기쁘게 받아들일 때 써요.\nalready는 '이미'라는 뜻으로 보통 동사 앞에 와요.", [["I'd love to.",'좋아요, 꼭 갈게요.'],['I already have plans.','이미 약속이 있어요.']],
+   [["I'd love ___.",'to',['for','at'],"I'd love to로 끝내도 '가고 싶다'는 뜻이 돼요."],['I already ___ plans.','have',['has','having'],'I 뒤에는 have를 써요.'],['Can I ___ a friend?','bring',['brings','brought'],'Can I 뒤에는 동사원형이 와요.']]),
+  g('Thanks for + 명사/-ing', '고마운 이유는 for 뒤에 붙여요. 동작이면 -ing로 써요.\nThanks for inviting me. Thanks for the food.', [['Thanks for inviting me.','초대해 줘서 고마워요.'],['I had a great time.','정말 즐거웠어요.']],
+   [['Thanks for ___ me.','inviting',['invite','invited'],'for 뒤 동작은 -ing예요.'],['Help ___.','yourself',['you','your'],'Help yourself가 "마음껏 드세요"예요.'],['I ___ a great time.','had',['have','has'],'끝난 모임이라 과거형 had를 써요.']]) ],
+ 8: [
+  g('Shall we ~?와 Let me ~', 'Shall we ~?는 "같이 ~할까요?"라고 정중하게 제안해요.\nLet me ~는 "제가 ~할게요"예요. 둘 다 뒤에 동사원형이 와요.', [['Shall we get started?','시작할까요?'],['Let me share my screen.','화면 공유할게요.']],
+   [['___ we get started?','Shall',['Do','Are'],'함께 하자고 제안할 때는 Shall we예요.'],['Let me ___ my screen.','share',['shares','sharing'],'Let me 뒤에는 동사원형이 와요.'],['I agree ___ you.','with',['to','for'],'사람에게 동의할 때는 agree with예요.']]),
+  g('by와 until', 'by는 "그때까지 끝내는 마감", until은 "그때까지 계속"이에요.\n보고서 마감은 by Friday, 회의가 계속되는 건 until 5예요.', [["I'll get it done by Friday.",'금요일까지 끝낼게요.'],["I'll be here until five.",'5시까지 여기 있을게요.']],
+   [["I'll get it done ___ Friday.",'by',['until','in'],'마감은 by예요.'],['Could you send ___ the file?','me',['I','my'],'동사 뒤에서 "나에게"는 me예요.'],["I'll check and get back ___ you.",'to',['for','at'],'get back to + 사람이 "다시 연락하다"예요.']]),
+  g('전화와 메일 표현', '통화를 바꿔 달라고 할 때는 May I speak to ~?예요.\nlook forward to 뒤에는 -ing가 와요. 메일 끝인사로 자주 써요.', [['May I speak to Mr. Lee?','이 선생님과 통화할 수 있을까요?'],['I look forward to hearing from you.','답장 기다리겠습니다.']],
+   [['May I speak ___ Mr. Lee?','to',['at','for'],'통화할 상대 앞에는 to를 써요.'],["He's ___ a meeting.",'in',['on','at'],'"회의 중"은 in a meeting이에요.'],['I look forward to ___ from you.','hearing',['hear','heard'],'look forward to 뒤에는 -ing가 와요.']]),
+  g('현재진행형으로 일정 말하기', "I'm taking a day off tomorrow처럼 be동사 + -ing로 이미 정한 일정을 말해요.\n'~로 바쁘다'는 swamped with예요.", [["I'm taking a day off tomorrow.",'내일 하루 쉬어요.'],["I'm swamped with work.",'일이 너무 많아요.']],
+   [["I'm ___ a day off tomorrow.",'taking',['take','took'],'정해진 일정은 be동사 + -ing예요.'],['Great job ___ the presentation.','on',['in','at'],'Great job on + 한 일로 칭찬해요.'],["I'm swamped ___ work.",'with',['by','of'],'swamped with가 짝이에요.']]) ],
+ 9: [
+  g('be going to (곧 일어날 일)', '하늘이 흐린 것처럼 근거가 있는 예측은 be going to + 동사원형으로 말해요.\nWhat\'s the weather like?는 날씨를 묻는 기본 문장이에요.', [["It looks like it's going to rain.",'비가 올 것 같아요.'],["What's the weather like tomorrow?",'내일 날씨 어때요?']],
+   [["It's going ___ rain.",'to',['for','at'],'be going to + 동사원형이에요.'],["Don't ___ your umbrella.",'forget',['forgets','forgot'],"Don't 뒤에는 동사원형이 와요."],["What's the weather ___ tomorrow?",'like',['as','how'],'날씨는 What\'s the weather like?로 물어요.']]),
+  g('빈도부사와 현재완료 경험', 'usually(보통), often(자주), sometimes(가끔)는 동사 앞에 와요.\n본 적 있는지는 Have you seen ~?으로 물어요.', [['I usually watch movies.','보통 영화를 봐요.'],['Have you seen that drama?','그 드라마 봤어요?']],
+   [['I ___ watch movies.','usually',['usual','use'],'동사 앞에서 "보통"은 usually예요.'],['Have you ___ that drama?','seen',['saw','see'],'Have 뒤에는 과거분사 seen이 와요.'],['I ___ to the beach last weekend.','went',['go','gone'],'지난 주말 일이라 과거형 went예요.']]),
+  g('have a + 증상, feel + 상태', '아픈 증상은 have a headache, have a cold처럼 have a로 말해요.\n몸 상태는 feel well, feel tired처럼 feel 뒤에 붙여요.', [['I have a headache.','머리가 아파요.'],["I don't feel well.",'몸이 안 좋아요.']],
+   [['I have ___ headache.','a',['an','the'],'증상 앞에는 a를 붙여요.'],["I'm so ___ today.",'tired',['tire','tiring'],'"내가 피곤한" 상태는 tired예요.'],["I didn't sleep well ___ night.",'last',['next','this'],'어젯밤은 last night이에요.']]),
+  g('두 단어 동사 (구동사)', 'pick up(사 오다), take out(내다 버리다)처럼 동사 + 짧은 말이 한 덩어리로 뜻을 만들어요.\nbe out of ~는 "~이 다 떨어졌다"예요.', [["We're out of milk.",'우유가 다 떨어졌어요.'],['Could you take out the trash?','쓰레기 좀 버려 줄래요?']],
+   [["We're out ___ milk.",'of',['from','off'],'be out of가 한 덩어리예요.'],['Can you pick ___ some bread?','up',['on','in'],'pick up이 "사 오다, 가져오다"예요.'],['Could you take ___ the trash?','out',['off','in'],'take out이 "밖에 내다"예요.']]) ] };
+ const N = '이야기';
+ const ST = {
+  1: { title: '민지의 첫 출장', lines: [[N,"Minji is at the airport. It's her first business trip.",'민지는 공항에 있어요. 첫 해외 출장이에요.'],['직원','Good morning. Where are you flying today?','좋은 아침이에요. 오늘 어디로 가세요?'],['민지','To Singapore. Here is my passport.','싱가포르요. 여기 제 여권이요.'],['직원','Do you have any bags to check?','부칠 짐 있으세요?'],['민지','Just one. Could I get an aisle seat?','하나요. 통로 자리로 주실 수 있나요?'],['직원','Sure. Boarding starts at 9:40 at gate 23.','네. 탑승은 9시 40분, 23번 탑승구예요.'],[N,'Her flight is delayed for thirty minutes, so she buys a coffee.','비행기가 30분 지연돼서 민지는 커피를 사요.']],
+   qs: [{ q: '민지는 어디로 가나요?', a: '싱가포르', o: ['도쿄','방콕'] }, { q: '민지는 어떤 자리를 부탁했나요?', a: '통로 자리', o: ['창가 자리','맨 앞자리'] }, { q: '비행기는 얼마나 지연됐나요?', a: '30분', o: ['10분','한 시간'] }] },
+  2: { title: '늦은 밤 체크인', lines: [[N,'It is 11 p.m. Minji arrives at her hotel.','밤 11시예요. 민지가 호텔에 도착해요.'],['직원','Good evening. Can I help you?','안녕하세요. 도와드릴까요?'],['민지',"Hi, I have a reservation. It's under Kim.",'안녕하세요, 예약했어요. 김으로요.'],['직원',"Welcome. You're in room 1204. Breakfast is from 6 to 10.",'어서 오세요. 1204호예요. 아침은 6시부터 10시까지예요.'],[N,'In the room, there is no hot water. Minji calls the front desk.','방에서 뜨거운 물이 안 나와요. 민지는 프런트에 전화해요.'],['민지',"Hi, this is room 1204. There's no hot water.",'안녕하세요, 1204호예요. 뜨거운 물이 안 나와요.'],['직원',"I'm sorry. Someone will be there in ten minutes.",'죄송해요. 10분 안에 사람이 갈 거예요.']],
+   qs: [{ q: '민지의 방 번호는?', a: '1204호', o: ['1024호','1402호'] }, { q: '방에 무슨 문제가 있었나요?', a: '뜨거운 물이 안 나왔다', o: ['에어컨이 안 됐다','방이 시끄러웠다'] }, { q: '아침 식사는 몇 시까지인가요?', a: '10시', o: ['9시','11시'] }] },
+  3: { title: '지수의 생일 저녁', lines: [[N,"It's Jisu's birthday. Minji and Jisu go to an Italian restaurant.",'지수의 생일이에요. 민지와 지수는 이탈리아 식당에 가요.'],['직원','A table for two?','두 분이세요?'],['민지','Yes, please. Can we sit by the window?','네. 창가에 앉아도 될까요?'],['직원','Of course. What would you like?','물론이죠. 뭘 드릴까요?'],['지수',"I'd like the seafood pasta. I'm allergic to nuts.",'해산물 파스타 주세요. 견과류 알레르기가 있어요.'],['민지',"And I'd like the steak, medium, please.",'저는 스테이크, 미디엄으로 주세요.'],[N,'After dinner, Minji pays the bill and says, "Happy birthday!"','저녁을 먹고 민지가 계산하며 "생일 축하해!"라고 말해요.']],
+   qs: [{ q: '누구의 생일인가요?', a: '지수', o: ['민지','직원'] }, { q: '지수는 무슨 알레르기가 있나요?', a: '견과류', o: ['새우','우유'] }, { q: '누가 계산했나요?', a: '민지', o: ['지수','둘이 나눠서'] }] },
+  4: { title: '버스를 잘못 탄 날', lines: [[N,'Minji wants to go to the museum, but she is lost.','민지는 박물관에 가고 싶은데 길을 잃었어요.'],['민지','Excuse me, how do I get to the museum?','실례합니다, 박물관에 어떻게 가요?'],['행인','Take bus 12. The stop is next to the bank.','12번 버스를 타세요. 정류장은 은행 옆이에요.'],['민지','How long does it take?','얼마나 걸려요?'],['행인','About twenty minutes.','20분쯤이요.'],[N,'Minji takes bus 21 by mistake. She gets off and takes a taxi.','민지는 실수로 21번 버스를 타요. 내려서 택시를 타요.'],['민지','To the museum, please.','박물관으로 가 주세요.']],
+   qs: [{ q: '민지는 어디에 가려고 했나요?', a: '박물관', o: ['공항','해변'] }, { q: '원래 타야 했던 버스는?', a: '12번', o: ['21번','2번'] }, { q: '결국 무엇을 타고 갔나요?', a: '택시', o: ['지하철','자전거'] }] },
+  5: { title: '엄마 선물 사기', lines: [[N,"Minji is shopping for her mom's gift.",'민지는 엄마 선물을 사고 있어요.'],['점원','Hi, can I help you?','도와드릴까요?'],['민지',"I'm looking for a scarf for my mom.",'엄마께 드릴 스카프를 찾고 있어요.'],['점원',"This one is popular. It's forty dollars.",'이게 인기 있어요. 40달러예요.'],['민지','Do you have it in blue? And could you gift wrap it?','파란색 있나요? 선물 포장도 해 주실 수 있나요?'],['점원',"Yes, here's a blue one. I'll wrap it for you.",'네, 파란색 여기요. 포장해 드릴게요.'],[N,'Minji pays with her card and gets a tax refund at the airport.','민지는 카드로 계산하고 공항에서 세금을 환급받아요.']],
+   qs: [{ q: '누구에게 줄 선물인가요?', a: '엄마', o: ['지수','동료'] }, { q: '스카프는 무슨 색으로 샀나요?', a: '파란색', o: ['빨간색','검은색'] }, { q: '스카프 가격은?', a: '40달러', o: ['14달러','50달러'] }] },
+  6: { title: '새 동료 알렉스', lines: [[N,"A new coworker, Alex, joins Minji's team today.",'오늘 새 동료 알렉스가 민지의 팀에 왔어요.'],['알렉스',"Hi, I'm Alex. I'm from Canada.",'안녕하세요, 알렉스예요. 캐나다에서 왔어요.'],['민지',"Nice to meet you. I'm Minji. I work in sales.",'반가워요. 민지예요. 영업 일을 해요.'],['알렉스','Nice to meet you, too. Do you live near here?','저도 반가워요. 이 근처 사세요?'],['민지','Yes, I live in Jeju. I like hiking on weekends.','네, 제주에 살아요. 주말엔 등산을 좋아해요.'],['알렉스',"Me too! Let's go hiking together sometime.",'저도요! 언제 같이 등산 가요.'],[N,'They exchange numbers after lunch.','둘은 점심 후에 전화번호를 주고받아요.']],
+   qs: [{ q: '알렉스는 어디서 왔나요?', a: '캐나다', o: ['호주','미국'] }, { q: '둘이 같이 하기로 한 것은?', a: '등산', o: ['영화 보기','요리'] }, { q: '언제 번호를 주고받았나요?', a: '점심 후에', o: ['아침에','퇴근할 때'] }] },
+  7: { title: '바뀐 영화 약속', lines: [['지수','Are you free this Friday? Do you want to see a movie?','이번 금요일에 시간 있어? 영화 볼래?'],['민지','Sure! What time works for you?','좋아! 몇 시가 괜찮아?'],['지수',"How about seven? Let's meet in front of the theater.",'7시 어때? 극장 앞에서 만나자.'],[N,'On Friday, something comes up at work.','금요일에 회사에서 일이 생겨요.'],['민지',"Sorry, I'm running late. I'll be there in twenty minutes.",'미안, 늦을 것 같아. 20분 안에 갈게.'],['지수',"No problem. I'll buy the popcorn.",'괜찮아. 팝콘은 내가 살게.'],[N,"They watch the nine o'clock movie instead.",'둘은 대신 9시 영화를 봐요.']],
+   qs: [{ q: '둘은 무엇을 하기로 했나요?', a: '영화 보기', o: ['저녁 먹기','등산'] }, { q: '민지는 몇 분 늦는다고 했나요?', a: '20분', o: ['10분','한 시간'] }, { q: '결국 몇 시 영화를 봤나요?', a: '9시', o: ['7시','8시'] }] },
+  8: { title: '바쁜 월요일', lines: [[N,'It is Monday morning. Minji has a meeting at nine.','월요일 아침이에요. 민지는 9시에 회의가 있어요.'],['팀장','Shall we get started? Minji, can you share your screen?','시작할까요? 민지 씨, 화면 공유해 줄래요?'],['민지',"Sure. These are last month's sales numbers.",'네. 지난달 매출 숫자예요.'],['팀장','Great job. Can you send me the report by Wednesday?','잘했어요. 보고서를 수요일까지 보내 줄래요?'],['민지',"Of course. I'll get it done by Wednesday.",'물론이죠. 수요일까지 끝낼게요.'],[N,"After the meeting, a client calls, but Minji is busy. She says she'll call back later.",'회의 후 거래처에서 전화가 왔지만 민지는 바빠서 나중에 다시 전화하겠다고 해요.']],
+   qs: [{ q: '회의는 몇 시였나요?', a: '9시', o: ['10시','8시'] }, { q: '보고서 마감은 언제인가요?', a: '수요일', o: ['월요일','금요일'] }, { q: '거래처 전화에 민지는 어떻게 했나요?', a: '나중에 다시 전화하겠다고 했다', o: ['바로 회의를 잡았다','메일로 답했다'] }] },
+  9: { title: '비 오는 토요일', lines: [[N,"It is Saturday. It looks like it's going to rain.",'토요일이에요. 비가 올 것 같아요.'],['엄마',"Minji, we're out of milk and eggs.",'민지야, 우유랑 달걀이 다 떨어졌어.'],['민지',"I'll go to the store. Don't worry.",'제가 가게 다녀올게요. 걱정 마세요.'],['엄마',"Don't forget your umbrella!",'우산 잊지 마!'],[N,'At the store, Minji meets her friend Jisu. Jisu looks tired.','가게에서 민지는 친구 지수를 만나요. 지수는 피곤해 보여요.'],['지수',"I didn't sleep well last night. I have a headache.",'어젯밤에 잘 못 잤어. 머리가 아파.'],['민지','You should get some rest. Feel better!','좀 쉬어. 얼른 나아!']],
+   qs: [{ q: '무엇이 다 떨어졌나요?', a: '우유와 달걀', o: ['빵과 쌀','커피'] }, { q: '엄마가 잊지 말라고 한 것은?', a: '우산', o: ['지갑','휴대폰'] }, { q: '지수는 왜 피곤했나요?', a: '잘 못 자서', o: ['일이 많아서','운동을 해서'] }] } };
+ C.units.forEach(u => { if (G[u.no]) u.lessons.forEach((l, i) => { if (G[u.no][i]) l.grammar = G[u.no][i]; }); if (ST[u.no]) u.story = ST[u.no]; });
 })();
