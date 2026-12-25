@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.5.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.6.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -299,4 +299,205 @@ window.COURSE = {
    { t:'How is it?', k:'어떠세요?', o:[['Is it far from here?',0,'옷이 어떤지 물었어요.'],["It's a little too big. Do you have a smaller size?",1]] },
    { t:'Here is a small. It looks great on you.', k:'S 사이즈 여기 있어요. 잘 어울리세요.', o:[["I'll take it.",1],['Could we get the check, please?',0,'식당이 아니에요.']] } ] } } ];
  C.units = C.units.filter(u => u.lessons).concat(units).sort((a, b) => a.no - b.no);
+})();
+
+// ---------- 일상 코스 6~9 ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o, alt) => ({ id, t, k, tiles, x, b: { pre, a, post, o }, ...(alt ? { alt } : {}) });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const W = s => s.split('|').map(x => x.split('='));
+ const units = [
+ { no: 6, title: '인사와 자기소개', sub: '처음 만나고 안부 묻기', stamp: '인사', lessons: [
+  { title: '처음 만났을 때', words: W('meet=만나다|name=이름|from=~ 출신|work=일하다|sales=영업'), items: [
+   h('g1-1', 'Nice to meet you.', '만나서 반가워요.', ['Nice','to','meet','you.'], 'see', 'Nice to', 'meet', 'you.', ['eat','pay']),
+   h('g1-2', 'My name is Minji.', '제 이름은 민지예요.', ['My','name','is','Minji.'], 'Your', 'My', 'name', 'is Minji.', ['fork','size'], 'My name is Jisu.'),
+   h('g1-3', 'Where are you from?', '어디서 왔어요?', ['Where','are','you','from?'], 'to', 'Where are you', 'from', '?', ['with','on']),
+   h('g1-4', "I'm from Jeju, Korea.", '한국 제주에서 왔어요.', ["I'm",'from','Jeju,','Korea.'], 'to', "I'm from", 'Jeju', ', Korea.', ['blue','late'], "I'm from Seoul, Korea."),
+   h('g1-5', 'What do you do?', '무슨 일 하세요?', ['What','do','you','do?'], 'does', 'What do you', 'do', '?', ['eat','go']),
+   h('g1-6', 'I work in sales.', '영업 일을 해요.', ['I','work','in','sales.'], 'on', 'I work in', 'sales', '.', ['spicy','fork']) ],
+   scene: '모임에서 처음 만난 사람과 인사하는 대화예요.',
+   dialog: D('새 친구', [[0,"Hi, I'm Alex. Nice to meet you.",'안녕하세요, 저는 알렉스예요. 만나서 반가워요.'],[1,'Nice to meet you, too. My name is Minji.','저도 만나서 반가워요. 제 이름은 민지예요.'],[0,'Where are you from?','어디서 왔어요?'],[1,"I'm from Jeju, Korea. What do you do?",'한국 제주에서 왔어요. 무슨 일 하세요?'],[0,"I'm a teacher. How about you?",'저는 선생님이에요. 당신은요?'],[1,'I work in sales.','영업 일을 해요.']]),
+   pattern: P("I'm from ___.", '~에서 왔어요', 'g1-4', '어디 출신인지 말할 때 써요. 나라, 도시, 동네 무엇이든 넣을 수 있어요.', [["I'm from Busan.",'부산에서 왔어요.'],["I'm from Korea.",'한국에서 왔어요.'],["I'm from a small town.",'작은 마을에서 왔어요.']]) },
+  { title: '안부 묻기', words: W('well=잘|weekend=주말|busy=바쁜|family=가족|long time=오랜만'), items: [
+   h('g2-1', 'How are you doing?', '어떻게 지내요?', ['How','are','you','doing?'], 'is', 'How are you', 'doing', '?', ['eating','paying']),
+   h('g2-2', "I'm doing well, thanks.", '잘 지내요, 고마워요.', ["I'm",'doing','well,','thanks.'], 'good', "I'm doing", 'well', ', thanks.', ['late','spicy']),
+   h('g2-3', 'Long time no see.', '오랜만이에요.', ['Long','time','no','see.'], 'not', 'Long time no', 'see', '.', ['eat','pay']),
+   h('g2-4', 'How was your weekend?', '주말 어땠어요?', ['How','was','your','weekend?'], 'were', 'How was your', 'weekend', '?', ['fork','refund'], 'How was your trip?'),
+   h('g2-5', "I've been really busy.", '요즘 정말 바빴어요.', ["I've",'been','really','busy.'], 'very', "I've been really", 'busy', '.', ['spicy','broken']),
+   h('g2-6', 'Say hi to your family.', '가족분들께 안부 전해 주세요.', ['Say','hi','to','your','family.'], 'for', 'Say hi to your', 'family', '.', ['fork','trunk']) ],
+   scene: '오랜만에 만난 친구와 안부를 나누는 대화예요.',
+   dialog: D('친구', [[1,'Hey, long time no see! How are you doing?','야, 오랜만이야! 어떻게 지내?'],[0,"I'm doing well, thanks. And you?",'잘 지내, 고마워. 너는?'],[1,"I've been really busy. How was your weekend?",'요즘 정말 바빴어. 주말 어땠어?'],[0,'Great! I went camping with my family.','좋았어! 가족이랑 캠핑 갔어.'],[1,'Sounds fun. Say hi to your family.','재밌었겠다. 가족분들께 안부 전해 줘.']]),
+   pattern: P('How was your ___?', '~ 어땠어요?', 'g2-4', '지난 일이 어땠는지 물을 때 써요. 대화를 시작하기 좋은 질문이에요.', [['How was your day?','오늘 하루 어땠어요?'],['How was your trip?','여행 어땠어요?'],['How was your vacation?','휴가 어땠어요?']]) },
+  { title: '나에 대해 말하기', words: W('live=살다|younger sister=여동생|hiking=등산|hobby=취미|twice=두 번'), items: [
+   h('g3-1', 'I live in Jeju.', '제주에 살아요.', ['I','live','in','Jeju.'], 'on', 'I live in', 'Jeju', '.', ['fork','sale']),
+   h('g3-2', 'I have a younger sister.', '여동생이 한 명 있어요.', ['I','have','a','younger','sister.'], 'older', 'I have a younger', 'sister', '.', ['fork','bag'], 'I have an older brother.'),
+   h('g3-3', 'I like hiking on weekends.', '주말에 등산하는 걸 좋아해요.', ['I','like','hiking','on','weekends.'], 'in', 'I like', 'hiking', 'on weekends.', ['refund','meter']),
+   h('g3-4', "I'm learning English.", '영어를 배우고 있어요.', ["I'm",'learning','English.'], 'teaching', "I'm", 'learning', 'English.', ['eating','paying']),
+   h('g3-5', 'My hobby is taking photos.', '제 취미는 사진 찍기예요.', ['My','hobby','is','taking','photos.'], 'making', 'My hobby is taking', 'photos', '.', ['refunds','trunks']),
+   h('g3-6', "I've been to Japan twice.", '일본에 두 번 가 봤어요.', ["I've",'been','to','Japan','twice.'], 'went', "I've been to Japan", 'twice', '.', ['spicy','broken'], "I've been to Japan once.") ],
+   scene: '새로 사귄 친구에게 나를 소개하는 대화예요.',
+   dialog: D('새 친구', [[0,'So, tell me about yourself.','그럼 당신 얘기 좀 해 줘요.'],[1,'I live in Jeju. I have a younger sister.','제주에 살아요. 여동생이 한 명 있어요.'],[0,'What do you like to do?','뭐 하는 걸 좋아해요?'],[1,'I like hiking on weekends. My hobby is taking photos.','주말에 등산하는 걸 좋아해요. 제 취미는 사진 찍기예요.'],[0,'Do you travel a lot?','여행 많이 해요?'],[1,"I've been to Japan twice. I'm learning English for my next trip.",'일본에 두 번 가 봤어요. 다음 여행을 위해 영어를 배우고 있어요.']]),
+   pattern: P('I like ___ on weekends.', '주말에 ~하는 걸 좋아해요', 'g3-3', 'like 뒤에 -ing를 붙여 좋아하는 활동을 말해요.', [['I like reading on weekends.','주말에 책 읽는 걸 좋아해요.'],['I like cooking on weekends.','주말에 요리하는 걸 좋아해요.'],['I like going to the beach on weekends.','주말에 바다 가는 걸 좋아해요.']]) },
+  { title: '연락처와 작별', words: W('number=번호|keep in touch=연락하다|take care=잘 지내요|text=문자하다|next time=다음에'), items: [
+   h('g4-1', 'Can I have your number?', '전화번호 알려 줄 수 있어요?', ['Can','I','have','your','number?'], 'my', 'Can I have your', 'number', '?', ['fork','trunk']),
+   h('g4-2', "Let's keep in touch.", '계속 연락해요.', ["Let's",'keep','in','touch.'], 'on', "Let's keep in", 'touch', '.', ['sale','time']),
+   h('g4-3', 'It was nice talking to you.', '이야기 나눠서 즐거웠어요.', ['It','was','nice','talking','to','you.'], 'is', 'It was nice', 'talking', 'to you.', ['paying','eating']),
+   h('g4-4', 'See you next time.', '다음에 봐요.', ['See','you','next','time.'], 'last', 'See you next', 'time', '.', ['fork','bill'], 'See you tomorrow.'),
+   h('g4-5', 'Take care.', '잘 지내요.', ['Take','care.'], 'Make', 'Take', 'care', '.', ['change','sale']),
+   h('g4-6', 'Text me when you get home.', '집에 도착하면 문자 줘요.', ['Text','me','when','you','get','home.'], 'where', 'Text me when you get', 'home', '.', ['fork','sale']) ],
+   scene: '헤어지기 전에 연락처를 주고받는 대화예요.',
+   dialog: D('새 친구', [[1,'It was nice talking to you.','이야기 나눠서 즐거웠어요.'],[0,'Me too! Can I have your number?','저도요! 전화번호 알려 줄 수 있어요?'],[1,"Sure. Let's keep in touch.",'그럼요. 계속 연락해요.'],[0,'See you next time.','다음에 봐요.'],[1,'Take care. Text me when you get home.','잘 가요. 집에 도착하면 문자 줘요.']]),
+   pattern: P("Let's ___.", '~해요 (같이 하자고 할 때)', 'g4-2', "함께 무언가를 하자고 할 때 Let's를 앞에 붙여요.", [["Let's grab coffee sometime.",'언제 커피 한잔해요.'],["Let's meet again.",'또 만나요.'],["Let's take a picture together.",'같이 사진 찍어요.']]) } ],
+  play: { title: '상황극: 파티에서 첫 만남', who: '새 친구', lines: [
+   { t:"Hi! I'm Sam. Nice to meet you.", k:'안녕하세요! 저는 샘이에요. 만나서 반가워요.', o:[['Nice to meet you, too. My name is Minji.',1],['Take care.',0,'지금 막 만났어요.']] },
+   { t:'Where are you from?', k:'어디서 왔어요?', o:[["I'm from Jeju, Korea.",1],['I work in sales.',0,'어디서 왔는지 물었어요.']] },
+   { t:'Oh, nice! What do you do?', k:'오, 좋네요! 무슨 일 하세요?', o:[['I have a younger sister.',0,'하는 일을 물었어요.'],['I work in sales.',1]] },
+   { t:'What do you do on weekends?', k:'주말에는 뭐 해요?', o:[['I like hiking on weekends.',1],['Can I have your number?',0,'주말 이야기를 물었어요.']] },
+   { t:'It was great to meet you!', k:'만나서 정말 좋았어요!', o:[["Let's keep in touch.",1],['Long time no see.',0,'오늘 처음 만났어요.']] } ] } },
+ { no: 7, title: '약속 잡기', sub: '시간 정하고 바꾸고 모이기', stamp: '약속', lessons: [
+  { title: '시간 정하기', words: W('free=시간 있는|grab lunch=점심 먹다|work=괜찮다, 맞다|in front of=~ 앞에|then=그때'), items: [
+   h('p1-1', 'Are you free this Saturday?', '이번 토요일에 시간 있어요?', ['Are','you','free','this','Saturday?'], 'last', 'Are you free this', 'Saturday', '?', ['fork','refund'], 'Are you free this Friday?'),
+   h('p1-2', 'Do you want to grab lunch?', '점심 같이 먹을래요?', ['Do','you','want','to','grab','lunch?'], 'take', 'Do you want to grab', 'lunch', '?', ['trunk','meter']),
+   h('p1-3', 'What time works for you?', '몇 시가 괜찮아요?', ['What','time','works','for','you?'], 'to', 'What time', 'works', 'for you?', ['eats','sleeps']),
+   h('p1-4', 'How about twelve thirty?', '12시 반 어때요?', ['How','about','twelve','thirty?'], 'What', 'How', 'about', 'twelve thirty?', ['much','many'], "How about one o'clock?"),
+   h('p1-5', "Let's meet in front of the station.", '역 앞에서 만나요.', ["Let's",'meet','in','front','of','the','station.'], 'back', "Let's meet in front of the", 'station', '.', ['fork','refund']),
+   h('p1-6', 'Sounds good. See you then.', '좋아요. 그때 봐요.', ['Sounds','good.','See','you','then.'], 'when', 'Sounds good. See you', 'then', '.', ['spicy','broken']) ],
+   scene: '친구와 메시지로 점심 약속을 잡는 대화예요.',
+   dialog: D('친구', [[1,'Are you free this Saturday? Do you want to grab lunch?','이번 토요일에 시간 있어? 점심 같이 먹을래?'],[0,'Sure! What time works for you?','좋아! 몇 시가 괜찮아?'],[1,'How about twelve thirty?','12시 반 어때?'],[0,'Perfect. Where should we meet?','좋아. 어디서 만날까?'],[1,"Let's meet in front of the station.",'역 앞에서 만나자.'],[0,'Sounds good. See you then.','좋아. 그때 봐.']]),
+   pattern: P('How about ___?', '~ 어때요?', 'p1-4', '시간, 장소, 메뉴를 제안할 때 써요. 뒤에 제안하고 싶은 것만 넣으면 돼요.', [['How about Sunday?','일요일 어때요?'],['How about this place?','여기 어때요?'],['How about seven?','7시 어때요?']]) },
+  { title: '약속 바꾸기', words: W('reschedule=일정을 바꾸다|late=늦은|minute=분|instead=대신|wait=기다리다'), items: [
+   h('p2-1', 'Something came up.', '일이 좀 생겼어요.', ['Something','came','up.'], 'down.', 'Something came', 'up', '.', ['down','in']),
+   h('p2-2', 'Can we reschedule?', '일정 다시 잡을 수 있을까요?', ['Can','we','reschedule?'], 'pay', 'Can we', 'reschedule', '?', ['refund','board']),
+   h('p2-3', "I'm running a little late.", '조금 늦을 것 같아요.', ["I'm",'running','a','little','late.'], 'early.', "I'm running a little", 'late', '.', ['spicy','broken']),
+   h('p2-4', "I'll be there in ten minutes.", '10분 안에 도착해요.', ["I'll",'be','there','in','ten','minutes.'], 'on', "I'll be there in ten", 'minutes', '.', ['forks','refunds'], "I'll be there in five minutes."),
+   h('p2-5', 'Sorry to keep you waiting.', '기다리게 해서 미안해요.', ['Sorry','to','keep','you','waiting.'], 'make', 'Sorry to keep you', 'waiting', '.', ['paying','eating']),
+   h('p2-6', 'Is next week okay instead?', '대신 다음 주는 괜찮아요?', ['Is','next','week','okay','instead?'], 'last', 'Is next', 'week', 'okay instead?', ['fork','bill']) ],
+   scene: '약속 시간에 늦거나 날짜를 바꾸는 대화예요.',
+   dialog: D('친구', [[1,"Hey, I'm running a little late. I'll be there in ten minutes.",'야, 조금 늦을 것 같아. 10분 안에 도착해.'],[0,'No problem.','괜찮아.'],[1,'Sorry to keep you waiting.','기다리게 해서 미안해.'],[0,"It's okay. By the way, are we still on for Friday?",'괜찮아. 그런데 금요일 약속 그대로지?'],[1,'Actually, something came up. Can we reschedule? Is next week okay instead?','사실 일이 좀 생겼어. 다시 잡을 수 있을까? 대신 다음 주 괜찮아?'],[0,'Sure, next week works.','그럼, 다음 주 괜찮아.']]),
+   pattern: P("I'll be there in ___.", '~ 안에 도착해요', 'p2-4', 'in 뒤에 걸리는 시간을 넣어요. 늦을 때 꼭 필요한 말이에요.', [["I'll be there in five minutes.",'5분 안에 도착해요.'],["I'll be there in half an hour.",'30분 안에 도착해요.'],["I'll be there in a few minutes.",'몇 분 안에 도착해요.']]) },
+  { title: '수락과 거절', words: W('plans=약속, 계획|already=이미|bring=데려가다, 가져가다|schedule=일정|maybe=아마'), items: [
+   h('p3-1', "I'd love to.", '좋아요, 꼭 갈게요.', ["I'd",'love','to.'], 'like', "I'd", 'love', 'to.', ['pay','eat']),
+   h('p3-2', 'Sorry, I already have plans.', '미안해요, 이미 약속이 있어요.', ['Sorry,','I','already','have','plans.'], 'yet', 'Sorry, I already have', 'plans', '.', ['forks','refunds']),
+   h('p3-3', 'Maybe next time.', '다음에 해요.', ['Maybe','next','time.'], 'last', 'Maybe next', 'time', '.', ['fork','bill']),
+   h('p3-4', 'Can I bring a friend?', '친구 데려가도 돼요?', ['Can','I','bring','a','friend?'], 'take', 'Can I bring a', 'friend', '?', ['refund','meter']),
+   h('p3-5', 'Count me in.', '저도 낄게요.', ['Count','me','in.'], 'out.', 'Count me', 'in', '.', ['on','at']),
+   h('p3-6', 'Let me check my schedule.', '일정 좀 확인해 볼게요.', ['Let','me','check','my','schedule.'], 'your', 'Let me check my', 'schedule', '.', ['fork','trunk']) ],
+   scene: '초대를 받고 수락하거나 거절하는 대화예요.',
+   dialog: D('친구', [[0,"We're having a barbecue on Sunday. Do you want to come?",'일요일에 바비큐 할 건데 올래?'],[1,"I'd love to! Can I bring a friend?",'꼭 갈게! 친구 데려가도 돼?'],[0,'Of course. How about dinner on Friday, too?','물론이지. 금요일 저녁도 어때?'],[1,'Let me check my schedule. Sorry, I already have plans. Maybe next time.','일정 좀 볼게. 미안, 이미 약속이 있어. 다음에 하자.'],[0,'No worries.','괜찮아.'],[1,'But count me in for Sunday!','그래도 일요일은 꼭 낄게!']]),
+   pattern: P('Can I bring ___?', '~ 데려가도(가져가도) 돼요?', 'p3-4', 'bring은 사람을 데려갈 때도, 물건을 가져갈 때도 써요.', [['Can I bring my kids?','아이들 데려가도 돼요?'],['Can I bring some snacks?','간식 좀 가져가도 돼요?'],['Can I bring my dog?','강아지 데려가도 돼요?']]) },
+  { title: '모임에서', words: W('invite=초대하다|for you=당신 거|help yourself=마음껏 드세요|toast=건배|get going=가 보다'), items: [
+   h('p4-1', 'Thanks for inviting me.', '초대해 줘서 고마워요.', ['Thanks','for','inviting','me.'], 'to', 'Thanks for', 'inviting', 'me.', ['paying','refunding']),
+   h('p4-2', 'This is for you.', '이거 선물이에요.', ['This','is','for','you.'], 'to', 'This is', 'for', 'you.', ['on','at']),
+   h('p4-3', 'Help yourself.', '마음껏 드세요.', ['Help','yourself.'], 'myself.', 'Help', 'yourself', '.', ['myself','himself']),
+   h('p4-4', "Let's make a toast.", '건배해요.', ["Let's",'make','a','toast.'], 'take', "Let's make a", 'toast', '.', ['refund','meter']),
+   h('p4-5', 'I had a great time.', '정말 즐거웠어요.', ['I','had','a','great','time.'], 'have', 'I had a great', 'time', '.', ['fork','refund']),
+   h('p4-6', 'I should get going.', '이제 가 봐야겠어요.', ['I','should','get','going.'], 'coming.', 'I should get', 'going', '.', ['eating','paying']) ],
+   scene: '친구 집 모임에 가서 나누는 대화예요.',
+   dialog: D('친구', [[1,'Thanks for inviting me. This is for you.','초대해 줘서 고마워. 이거 선물이야.'],[0,"Oh, thank you! Come in. Help yourself.",'와, 고마워! 들어와. 마음껏 먹어.'],[1,"Everything looks delicious. Let's make a toast!",'다 맛있어 보인다. 건배하자!'],[0,'Cheers!','건배!'],[1,'I had a great time. I should get going.','정말 즐거웠어. 이제 가 봐야겠다.'],[0,'Thanks for coming!','와 줘서 고마워!']]),
+   pattern: P('Thanks for ___.', '~해 줘서 고마워요', 'p4-1', 'for 뒤에 고마운 일을 넣어요. 동작이면 -ing를 붙여요.', [['Thanks for coming.','와 줘서 고마워요.'],['Thanks for the food.','음식 고마워요.'],['Thanks for your help.','도와줘서 고마워요.']]) } ],
+  play: { title: '상황극: 친구와 약속 잡기', who: '친구', lines: [
+   { t:'Hey! Long time no see.', k:'야! 오랜만이야.', o:[['Hey! Are you free this Saturday?',1],['Help yourself.',0,'약속을 잡아 볼까요?']] },
+   { t:'Yes, I am. What do you want to do?', k:'응, 시간 있어. 뭐 하고 싶어?', o:[['Do you want to grab lunch?',1],['I should get going.',0,'아직 만나기 전이에요.']] },
+   { t:'Sure! What time?', k:'좋아! 몇 시?', o:[['Count me in.',0,'시간을 정해 볼까요?'],['How about twelve thirty?',1]] },
+   { t:'Okay. Where should we meet?', k:'좋아. 어디서 만날까?', o:[["Let's meet in front of the station.",1],['Something came up.',0,'만날 곳을 물었어요.']] },
+   { t:'Great. See you then!', k:'좋아. 그때 봐!', o:[['See you then!',1],['Sorry to keep you waiting.',0,'아직 만나기 전이에요.']] } ] } },
+ { no: 8, title: '회사에서', sub: '회의, 부탁, 전화와 메일', stamp: '회사', lessons: [
+  { title: '회의', words: W('get started=시작하다|share=공유하다|screen=화면|agree=동의하다|wrap up=마무리하다'), items: [
+   h('o1-1', 'Shall we get started?', '시작할까요?', ['Shall','we','get','started?'], 'start', 'Shall we get', 'started', '?', ['paid','lost']),
+   h('o1-2', 'Let me share my screen.', '화면 공유할게요.', ['Let','me','share','my','screen.'], 'your', 'Let me share my', 'screen', '.', ['fork','trunk']),
+   h('o1-3', 'Could you go over that again?', '다시 한번 설명해 주시겠어요?', ['Could','you','go','over','that','again?'], 'under', 'Could you go over that', 'again', '?', ['outside','early']),
+   h('o1-4', 'I agree with you.', '동의해요.', ['I','agree','with','you.'], 'to', 'I', 'agree', 'with you.', ['eat','pay']),
+   h('o1-5', 'I have a question.', '질문이 있어요.', ['I','have','a','question.'], 'an', 'I have a', 'question', '.', ['fork','trunk']),
+   h('o1-6', "Let's wrap up for today.", '오늘은 여기까지 해요.', ["Let's",'wrap','up','for','today.'], 'down', "Let's wrap", 'up', 'for today.', ['down','in']) ],
+   scene: '화상 회의에서 쓰는 말이에요.',
+   dialog: D('동료', [[1,'Good morning, everyone. Shall we get started?','다들 좋은 아침이에요. 시작할까요?'],[0,'Yes, please.','네, 시작하죠.'],[1,"Let me share my screen. These are this month's sales numbers.",'화면 공유할게요. 이번 달 매출 숫자예요.'],[0,'Sorry, could you go over that again?','죄송한데, 다시 한번 설명해 주시겠어요?'],[0,'I have a question. What about next month?','질문이 있어요. 다음 달은요?'],[1,"Good point. Let's talk about it next time. Let's wrap up for today.",'좋은 지적이에요. 다음에 얘기해요. 오늘은 여기까지 해요.']]),
+   pattern: P('Let me ___.', '제가 ~할게요', 'o1-2', '내가 하겠다고 부드럽게 말할 때 써요. 회의에서 아주 자주 들려요.', [['Let me check.','확인해 볼게요.'],['Let me explain.','설명할게요.'],['Let me think about it.','생각해 볼게요.']]) },
+  { title: '일 부탁하기', words: W('file=파일|deadline=마감|by=~까지|take a look=한번 보다|get back to=다시 연락하다'), items: [
+   h('o2-1', 'Could you send me the file?', '파일 보내 주시겠어요?', ['Could','you','send','me','the','file?'], 'take', 'Could you send me the', 'file', '?', ['fork','trunk']),
+   h('o2-2', 'When is the deadline?', '마감이 언제예요?', ['When','is','the','deadline?'], 'Where', 'When is the', 'deadline', '?', ['fork','beach']),
+   h('o2-3', "I'll get it done by Friday.", '금요일까지 끝낼게요.', ["I'll",'get','it','done','by','Friday.'], 'until', "I'll get it done by", 'Friday', '.', ['fork','refund'], "I'll get it done by Monday."),
+   h('o2-4', 'Can you take a look at this?', '이것 좀 봐 주실래요?', ['Can','you','take','a','look','at','this?'], 'see', 'Can you take a', 'look', 'at this?', ['fork','refund']),
+   h('o2-5', "I'll check and get back to you.", '확인하고 다시 연락드릴게요.', ["I'll",'check','and','get','back','to','you.'], 'front', "I'll check and get", 'back', 'to you.', ['front','down']),
+   h('o2-6', 'Thanks for your help.', '도와줘서 고마워요.', ['Thanks','for','your','help.'], 'to', 'Thanks for your', 'help', '.', ['fork','refund']) ],
+   scene: '동료에게 일을 부탁하고 일정을 맞추는 대화예요.',
+   dialog: D('동료', [[0,'Can you take a look at this report?','이 보고서 좀 봐 주실래요?'],[1,'Sure. When is the deadline?','그럼요. 마감이 언제예요?'],[0,'Next Monday.','다음 주 월요일이요.'],[1,"I'll get it done by Friday. Could you send me the file?",'금요일까지 끝낼게요. 파일 보내 주시겠어요?'],[0,'I just sent it. Thanks for your help.','방금 보냈어요. 도와줘서 고마워요.'],[1,"No problem. I'll check and get back to you.",'별말씀을요. 확인하고 다시 연락드릴게요.']]),
+   pattern: P("I'll get it done by ___.", '~까지 끝낼게요', 'o2-3', 'by는 그때까지라는 뜻이에요. 마감을 약속할 때 써요.', [["I'll get it done by tomorrow.",'내일까지 끝낼게요.'],["I'll get it done by the end of the day.",'오늘 안에 끝낼게요.'],["I'll get it done by next week.",'다음 주까지 끝낼게요.']]) },
+  { title: '전화와 메일', words: W('speak to=통화하다|meeting=회의|message=메시지|attached=첨부된|look forward to=기다리다, 기대하다'), items: [
+   h('o3-1', 'May I speak to Mr. Lee?', '이 선생님과 통화할 수 있을까요?', ['May','I','speak','to','Mr.','Lee?'], 'with', 'May I', 'speak', 'to Mr. Lee?', ['eat','pay']),
+   h('o3-2', "He's in a meeting right now.", '지금 회의 중이세요.', ["He's",'in','a','meeting','right','now.'], 'on', "He's in a", 'meeting', 'right now.', ['fork','refund']),
+   h('o3-3', 'Can I leave a message?', '메시지 남겨도 될까요?', ['Can','I','leave','a','message?'], 'take', 'Can I leave a', 'message', '?', ['fork','trunk']),
+   h('o3-4', "I'll call you back later.", '나중에 다시 전화할게요.', ["I'll",'call','you','back','later.'], 'front', "I'll call you back", 'later', '.', ['spicy','broken']),
+   h('o3-5', 'Please find the attached file.', '첨부 파일 확인해 주세요.', ['Please','find','the','attached','file.'], 'attach', 'Please find the', 'attached', 'file.', ['spicy','broken']),
+   h('o3-6', 'I look forward to hearing from you.', '답장 기다리겠습니다.', ['I','look','forward','to','hearing','from','you.'], 'back', 'I look forward to', 'hearing', 'from you.', ['paying','eating']) ],
+   scene: '거래처에 전화하고 메일을 보내는 대화예요.',
+   dialog: D('안내 직원', [[1,'Hello, this is Minji from Jeju. May I speak to Mr. Lee?','안녕하세요, 제주의 민지예요. 이 선생님과 통화할 수 있을까요?'],[0,"I'm sorry, he's in a meeting right now.",'죄송해요, 지금 회의 중이세요.'],[1,'Can I leave a message?','메시지 남겨도 될까요?'],[0,'Of course.','물론이죠.'],[1,"Please tell him I sent an email. Please find the attached file. I'll call him back later.",'메일 보냈다고 전해 주세요. 첨부 파일 확인 부탁드려요. 나중에 다시 전화할게요.'],[0,'Sure, I will.','네, 전해 드릴게요.']]),
+   pattern: P("I'll call you back ___.", '~에 다시 전화할게요', 'o3-4', 'back은 다시라는 뜻이에요. 뒤에 언제 할지를 붙여요.', [["I'll call you back in an hour.",'한 시간 뒤에 다시 전화할게요.'],["I'll call you back after lunch.",'점심 먹고 다시 전화할게요.'],["I'll call you back tomorrow morning.",'내일 아침에 다시 전화할게요.']]) },
+  { title: '회사 생활', words: W('work from home=재택근무하다|day off=쉬는 날|presentation=발표|swamped=일이 많은|weekend=주말'), items: [
+   h('o4-1', 'Do you want to grab a coffee?', '커피 한잔할래요?', ['Do','you','want','to','grab','a','coffee?'], 'take', 'Do you want to grab a', 'coffee', '?', ['fork','refund']),
+   h('o4-2', "I'm working from home today.", '오늘 재택근무해요.', ["I'm",'working','from','home','today.'], 'at', "I'm working from", 'home', 'today.', ['fork','beach']),
+   h('o4-3', "I'm taking a day off tomorrow.", '내일 하루 쉬어요.', ["I'm",'taking','a','day','off','tomorrow.'], 'on', "I'm taking a day", 'off', 'tomorrow.', ['on','in']),
+   h('o4-4', 'Great job on the presentation.', '발표 정말 잘했어요.', ['Great','job','on','the','presentation.'], 'in', 'Great job on the', 'presentation', '.', ['fork','trunk']),
+   h('o4-5', "I'm swamped with work.", '일이 너무 많아요.', ["I'm",'swamped','with','work.'], 'by', "I'm swamped with", 'work', '.', ['forks','beach']),
+   h('o4-6', 'Have a good weekend!', '주말 잘 보내요!', ['Have','a','good','weekend!'], 'bad', 'Have a good', 'weekend', '!', ['fork','refund']) ],
+   scene: '동료와 쉬는 시간에 나누는 대화예요.',
+   dialog: D('동료', [[0,'Great job on the presentation.','발표 정말 잘했어요.'],[1,'Thanks! Do you want to grab a coffee?','고마워요! 커피 한잔할래요?'],[0,"I'd love to, but I'm swamped with work.",'그러고 싶은데 일이 너무 많아요.'],[1,"I see. I'm taking a day off tomorrow.",'그렇군요. 저는 내일 하루 쉬어요.'],[0,'Lucky you! Have a good weekend!','좋겠다! 주말 잘 보내요!'],[1,'You too!','당신도요!']]),
+   pattern: P('Great job on ___.', '~ 정말 잘했어요', 'o4-4', '동료를 칭찬할 때 써요. on 뒤에 잘한 일을 넣어요.', [['Great job on the report.','보고서 정말 잘했어요.'],['Great job on the project.','프로젝트 정말 잘했어요.'],['Great job today.','오늘 정말 잘했어요.']]) } ],
+  play: { title: '상황극: 회의 시작 전', who: '동료', lines: [
+   { t:'Good morning! How was your weekend?', k:'좋은 아침이에요! 주말 어땠어요?', o:[['It was great, thanks.',1],['Please find the attached file.',0,'주말 안부를 물었어요.']] },
+   { t:'Are you ready for the meeting?', k:'회의 준비됐어요?', o:[['Yes. Shall we get started?',1],['I should get going.',0,'회의를 시작할 때예요.']] },
+   { t:'Sure. Can you show us the numbers?', k:'네. 숫자 좀 보여 줄래요?', o:[['Let me share my screen.',1],["I'm taking a day off tomorrow.",0,'숫자를 보여 달래요.']] },
+   { t:'When do you need my report?', k:'제 보고서는 언제 필요해요?', o:[['Count me in.',0,'보고서 마감을 물었어요.'],['By Friday, please.',1]] },
+   { t:"Okay. I'll get it done by Friday.", k:'알겠어요. 금요일까지 끝낼게요.', o:[['Thanks for your help.',1],['Long time no see.',0,'고마움을 전해 볼까요?']] } ] } },
+ { no: 9, title: '일상 이야기', sub: '날씨, 취미, 기분, 집안일', stamp: '일상', lessons: [
+  { title: '날씨', words: W('hot=더운|rain=비|umbrella=우산|wind=바람|sunny=맑은'), items: [
+   h('t1-1', "It's really hot today.", '오늘 정말 덥네요.', ["It's",'really','hot','today.'], 'cold', "It's really", 'hot', 'today.', ['spicy','broken'], "It's really cold today."),
+   h('t1-2', "It looks like it's going to rain.", '비가 올 것 같아요.', ['It','looks','like',"it's",'going','to','rain.'], 'snow.', "It looks like it's going to", 'rain', '.', ['eat','pay']),
+   h('t1-3', "Don't forget your umbrella.", '우산 잊지 마세요.', ["Don't",'forget','your','umbrella.'], 'remember', "Don't forget your", 'umbrella', '.', ['refund','meter']),
+   h('t1-4', 'The wind is so strong.', '바람이 정말 세요.', ['The','wind','is','so','strong.'], 'weak.', 'The wind is so', 'strong', '.', ['spicy','delicious']),
+   h('t1-5', "What's the weather like tomorrow?", '내일 날씨 어때요?', ["What's",'the','weather','like','tomorrow?'], 'how', "What's the", 'weather', 'like tomorrow?', ['fork','refund']),
+   h('t1-6', "I hope it's sunny this weekend.", '이번 주말엔 맑으면 좋겠어요.', ['I','hope',"it's",'sunny','this','weekend.'], 'rainy', "I hope it's", 'sunny', 'this weekend.', ['spicy','broken']) ],
+   scene: '아침에 동료와 날씨 이야기를 하는 대화예요.',
+   dialog: D('동료', [[0,"Morning! It's really hot today.",'좋은 아침! 오늘 정말 덥네요.'],[1,"Yes, but it looks like it's going to rain.",'네, 그런데 비가 올 것 같아요.'],[0,"Really? What's the weather like tomorrow?",'정말요? 내일 날씨는 어때요?'],[1,'More rain, and the wind is so strong in Jeju.','비가 더 오고, 제주는 바람이 정말 세요.'],[0,"I hope it's sunny this weekend.",'이번 주말엔 맑으면 좋겠어요.'],[1,"Me too. Don't forget your umbrella!",'저도요. 우산 잊지 마세요!']]),
+   pattern: P("It's really ___ today.", '오늘 정말 ~네요', 't1-1', '날씨 이야기는 가장 쉬운 대화 시작이에요. 날씨를 나타내는 말만 바꿔 넣어요.', [["It's really cold today.",'오늘 정말 춥네요.'],["It's really windy today.",'오늘 바람이 정말 많이 부네요.'],["It's really humid today.",'오늘 정말 습하네요.']]) },
+  { title: '취미와 주말', words: W('free time=여가 시간|usually=보통|movie=영화|fun=재미|together=함께'), items: [
+   h('t2-1', 'What do you do in your free time?', '쉬는 시간에 뭐 해요?', ['What','do','you','do','in','your','free','time?'], 'busy', 'What do you do in your', 'free', 'time?', ['spicy','broken']),
+   h('t2-2', 'I usually watch movies.', '보통 영화를 봐요.', ['I','usually','watch','movies.'], 'see', 'I usually watch', 'movies', '.', ['forks','refunds']),
+   h('t2-3', 'I went to the beach last weekend.', '지난 주말에 바다에 갔어요.', ['I','went','to','the','beach','last','weekend.'], 'next', 'I went to the beach', 'last', 'weekend.', ['next','every'], 'I went to the mountains last weekend.'),
+   h('t2-4', 'Have you seen that drama?', '그 드라마 봤어요?', ['Have','you','seen','that','drama?'], 'saw', 'Have you', 'seen', 'that drama?', ['eaten','paid']),
+   h('t2-5', 'It was so much fun.', '정말 재미있었어요.', ['It','was','so','much','fun.'], 'many', 'It was so much', 'fun', '.', ['fork','refund']),
+   h('t2-6', 'We should go together sometime.', '언제 같이 가요.', ['We','should','go','together','sometime.'], 'alone', 'We should go', 'together', 'sometime.', ['spicy','broken']) ],
+   scene: '친구와 취미와 주말 이야기를 하는 대화예요.',
+   dialog: D('친구', [[0,'What do you do in your free time?','쉬는 시간에 뭐 해?'],[1,'I usually watch movies. Have you seen that new drama?','보통 영화 봐. 그 새 드라마 봤어?'],[0,'Not yet. What did you do last weekend?','아직. 지난 주말엔 뭐 했어?'],[1,'I went to the beach last weekend. It was so much fun.','지난 주말에 바다에 갔어. 정말 재밌었어.'],[0,'I love the beach!','나 바다 정말 좋아해!'],[1,'We should go together sometime.','언제 같이 가자.']]),
+   pattern: P('Have you seen ___?', '~ 봤어요?', 't2-4', '본 적 있는지 물을 때 써요. 영화, 드라마, 사진 무엇이든 넣어요.', [['Have you seen this movie?','이 영화 봤어요?'],['Have you seen the new show?','새 프로그램 봤어요?'],['Have you seen my photos?','제 사진 봤어요?']]) },
+  { title: '몸과 기분', words: W('feel well=몸이 괜찮다|headache=두통|sleep=자다|tired=피곤한|mood=기분'), items: [
+   h('t3-1', "I don't feel well.", '몸이 좀 안 좋아요.', ['I',"don't",'feel','well.'], 'good', "I don't", 'feel', 'well.', ['eat','pay']),
+   h('t3-2', 'I have a headache.', '머리가 아파요.', ['I','have','a','headache.'], 'an', 'I have a', 'headache', '.', ['fork','refund'], 'I have a cold.'),
+   h('t3-3', "I didn't sleep well last night.", '어젯밤에 잘 못 잤어요.', ['I',"didn't",'sleep','well','last','night.'], 'next', "I didn't sleep well last", 'night', '.', ['fork','beach']),
+   h('t3-4', "I'm so tired today.", '오늘 너무 피곤해요.', ["I'm",'so','tired','today.'], 'tire', "I'm so", 'tired', 'today.', ['spicy','delicious']),
+   h('t3-5', "I'm in a good mood.", '기분이 좋아요.', ["I'm",'in','a','good','mood.'], 'bad', "I'm in a good", 'mood', '.', ['fork','refund']),
+   h('t3-6', 'You should get some rest.', '좀 쉬는 게 좋겠어요.', ['You','should','get','some','rest.'], 'any', 'You should get some', 'rest', '.', ['fork','refund']) ],
+   scene: '몸 상태와 기분을 이야기하는 대화예요.',
+   dialog: D('동료', [[0,'Are you okay? You look tired.','괜찮아요? 피곤해 보여요.'],[1,"I'm so tired today. I didn't sleep well last night.",'오늘 너무 피곤해요. 어젯밤에 잘 못 잤어요.'],[0,'Oh no.','저런.'],[1,"And I don't feel well. I have a headache.",'그리고 몸이 좀 안 좋아요. 머리가 아파요.'],[0,'You should get some rest.','좀 쉬는 게 좋겠어요.'],[1,"Thanks. But I'm in a good mood. It's Friday!",'고마워요. 그래도 기분은 좋아요. 금요일이잖아요!']]),
+   pattern: P('I have a ___.', '~가 있어요 (아픈 곳을 말할 때)', 't3-2', '몸이 아플 때 have a 뒤에 증상을 넣어요. 약국이나 병원에서도 그대로 써요.', [['I have a cold.','감기에 걸렸어요.'],['I have a fever.','열이 있어요.'],['I have a stomachache.','배가 아파요.']]) },
+  { title: '장보기와 집안일', words: W('out of=~이 다 떨어진|pick up=사 오다|dishes=설거지|trash=쓰레기|dinner=저녁'), items: [
+   h('t4-1', "We're out of milk.", '우유가 다 떨어졌어요.', ["We're",'out','of','milk.'], 'in', "We're out of", 'milk', '.', ['fork','beach'], "We're out of eggs."),
+   h('t4-2', 'Can you pick up some bread?', '빵 좀 사 올래요?', ['Can','you','pick','up','some','bread?'], 'down', 'Can you pick up some', 'bread', '?', ['trunk','meter']),
+   h('t4-3', "I'll do the dishes.", '설거지는 제가 할게요.', ["I'll",'do','the','dishes.'], 'make', "I'll do the", 'dishes', '.', ['beaches','meters']),
+   h('t4-4', 'Could you take out the trash?', '쓰레기 좀 버려 줄래요?', ['Could','you','take','out','the','trash?'], 'in', 'Could you take out the', 'trash', '?', ['beach','refund']),
+   h('t4-5', 'What should we have for dinner?', '저녁 뭐 먹을까요?', ['What','should','we','have','for','dinner?'], 'to', 'What should we have for', 'dinner', '?', ['fork','refund'], 'What should we have for lunch?'),
+   h('t4-6', "I'll cook tonight.", '오늘 저녁은 제가 요리할게요.', ["I'll",'cook','tonight.'], 'eat', "I'll", 'cook', 'tonight.', ['pay','board']) ],
+   scene: '집에서 가족과 장보기와 집안일을 나누는 대화예요.',
+   dialog: D('가족', [[0,'What should we have for dinner?','저녁 뭐 먹을까?'],[1,"I'll cook tonight. But we're out of milk.",'오늘은 내가 요리할게. 그런데 우유가 다 떨어졌어.'],[0,"I'll go to the store.",'내가 가게 다녀올게.'],[1,'Thanks. Can you pick up some bread, too?','고마워. 빵도 좀 사 올래?'],[0,'Sure. Could you take out the trash?','그래. 쓰레기 좀 버려 줄래?'],[1,"Okay. And I'll do the dishes after dinner.",'알았어. 저녁 먹고 설거지도 내가 할게.']]),
+   pattern: P("We're out of ___.", '~이 다 떨어졌어요', 't4-1', 'out of는 다 써서 없다는 뜻이에요. 집에서도 가게에서도 자주 써요.', [["We're out of coffee.",'커피가 다 떨어졌어요.'],["We're out of toilet paper.",'휴지가 다 떨어졌어요.'],["We're out of rice.",'쌀이 다 떨어졌어요.']]) } ],
+  play: { title: '상황극: 주말 이야기', who: '친구', lines: [
+   { t:'Hey! How was your weekend?', k:'안녕! 주말 어땠어?', o:[['It was so much fun. I went to the beach.',1],["We're out of milk.",0,'주말 이야기를 물었어요.']] },
+   { t:'Nice! Was the weather good?', k:'좋다! 날씨 좋았어?', o:[['Yes, but the wind was so strong.',1],["I'll do the dishes.",0,'날씨를 물었어요.']] },
+   { t:'What do you usually do in your free time?', k:'쉬는 시간엔 보통 뭐 해?', o:[['I have a headache.',0,'취미를 물었어요.'],['I usually watch movies.',1]] },
+   { t:'Me too! Have you seen the new drama?', k:'나도! 새 드라마 봤어?', o:[['Not yet. We should watch it together sometime.',1],["I'll call you back later.",0,'드라마 이야기를 하고 있어요.']] },
+   { t:'Sounds good!', k:'좋아!', o:[['See you then!',1],['Please find the attached file.',0,'친구와 대화 중이에요.']] } ] } } ];
+ C.units.forEach(u => { u.group = u.no === 0 ? '글자' : '여행'; });
+ units.forEach(u => { u.group = '일상'; C.units.push(u); });
+ C.footNote = '여행 코스 다섯 개와 일상 코스 네 개가 있어요. 레슨은 대화 듣기 → 따라 말하기 → 떠올려 말하기 순서로 이어지고, 코스를 다 걸으면 확인 퀴즈로 스탬프를 받아요. 지금 걷는 코스 말고는 접혀 있어서 누르면 펼쳐져요.';
 })();
