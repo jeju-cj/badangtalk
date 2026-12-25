@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.8.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.9.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -738,4 +738,132 @@ window.COURSE = {
    qs: [{ q: '민지는 매일 영어를 얼마나 공부할 계획인가요?', a: '30분', o: ['한 시간','10분'] }, { q: '민지는 어디로 여행 가려고 하나요?', a: '런던', o: ['파리','도쿄'] }, { q: '시간이 나면 무엇을 할지도 모르나요?', a: '요리 수업 듣기', o: ['운동하기','악기 배우기'] }] } } ];
  units.forEach(u => { u.group = '2단계'; C.units.push(u); });
  C.footNote = '여행 코스 다섯 개, 일상 코스 네 개, 그리고 더 긴 문장으로 과거와 미래를 말하는 2단계 코스가 있어요. 레슨마다 문법 노트와 직접 써 보기가 있고, 코스를 다 걸으면 이야기와 확인 퀴즈가 기다려요.';
+})();
+
+// ---------- 2단계: 경험과 의견, 부탁과 문제 해결 ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o, alt) => ({ id, t, k, tiles, x, b: { pre, a, post, o }, ...(alt ? { alt } : {}) });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const W = s => s.split('|').map(x => x.split('='));
+ const T = t => t.split(' ');
+ const g = (t, d, ex, q) => ({ t, d, ex, q: q.map(([s, a, o, why, k]) => ({ s, a, o, why, k })) });
+ const N = '이야기';
+ const units = [
+ { no: 12, title: '경험과 의견', sub: '해 본 일, 비교, 내 생각, 추천', stamp: '의견', lessons: [
+  { title: '해 본 적 있어요?', words: W('ever=한 번이라도|never=한 번도 ~않다|twice=두 번|been to=~에 가 본 적 있다|so far=지금까지'), items: [
+   h('ex1-1', 'Have you ever been to Japan?', '일본에 가 본 적 있어요?', T('Have you ever been to Japan?'), 'went', 'Have you ever', 'been', 'to Japan?', ['went','go']),
+   h('ex1-2', "I've been there twice, once for work.", '두 번 가 봤어요. 한 번은 출장이었어요.', T("I've been there twice, once for work."), 'two', "I've been there", 'twice', ', once for work.', ['two','second']),
+   h('ex1-3', "I've never tried skydiving.", '스카이다이빙은 한 번도 안 해 봤어요.', T("I've never tried skydiving."), 'ever', "I've", 'never', 'tried skydiving.', ['ever','yet']),
+   h('ex1-4', "I've wanted to visit Iceland for years.", '몇 년째 아이슬란드에 가 보고 싶었어요.', T("I've wanted to visit Iceland for years."), 'since', "I've wanted to visit Iceland", 'for', 'years.', ['since','during']),
+   h('ex1-5', 'What was the best trip you have taken so far?', '지금까지 다녀온 여행 중 최고는 뭐였어요?', T('What was the best trip you have taken so far?'), 'took', 'What was the best trip you have', 'taken', 'so far?', ['took','take']),
+   h('ex1-6', "I haven't finished the book yet.", '그 책은 아직 다 못 읽었어요.', T("I haven't finished the book yet."), 'already', "I haven't finished the book", 'yet', '.', ['already','ever']) ],
+  scene: '점심시간에 동료와 해 본 일과 안 해 본 일을 이야기하는 대화예요.',
+  dialog: D('동료', [[0,'Have you ever been to Japan?','일본에 가 본 적 있어요?'],[1,"I've been there twice, once for work.",'두 번 가 봤어요. 한 번은 출장이었어요.'],[0,'What was the best trip you have taken so far?','지금까지 다녀온 여행 중 최고는 뭐였어요?'],[1,"Probably Hokkaido. But I've wanted to visit Iceland for years.",'아마 홋카이도요. 그런데 몇 년째 아이슬란드에 가 보고 싶었어요.'],[0,'Me too! I want to try skydiving there.','저도요! 거기서 스카이다이빙을 해 보고 싶어요.'],[1,"Wow. I've never tried skydiving.",'와. 저는 스카이다이빙은 한 번도 안 해 봤어요.']]),
+  pattern: P('Have you ever ___?', '~해 본 적 있어요?', 'ex1-1', '경험을 물을 때는 Have you ever + 과거분사예요. 대답은 Yes, I have. / No, I haven\'t.', [['Have you ever eaten raw fish?','회 먹어 본 적 있어요?'],['Have you ever climbed Hallasan?','한라산 올라가 본 적 있어요?'],['Have you ever lost your passport?','여권 잃어버린 적 있어요?']]),
+  grammar: g('현재완료 have + 과거분사', '지금까지의 경험은 have/has + 과거분사로 말해요. I\'ve been there twice.\n한 번도 없으면 never, 질문은 Have you ever ~?, 아직 안 한 일은 haven\'t ~ yet이에요.\nfor는 기간(for years), since는 시작 시점(since 2020)이에요.', [["I've been to Osaka twice.",'오사카에 두 번 가 봤어요.'],["She hasn't called yet.",'그녀는 아직 전화 안 했어요.']],
+   [['Have you ever ___ sushi?','eaten',['ate','eat'],'have 뒤에는 과거분사 eaten이에요.'],["I've lived here ___ 2020.",'since',['for','from'],'시작 시점 앞에는 since예요.'],["He ___ been to Europe.","has never",["have never","never has"],'he 뒤에는 has, never는 has와 과거분사 사이에 와요.']]) },
+  { title: '비교하기', words: W('cheaper=더 싼|more convenient=더 편리한|than=~보다|the most=가장|as ~ as=~만큼'), items: [
+   h('ex2-1', 'The bus is cheaper than the taxi.', '버스가 택시보다 싸요.', T('The bus is cheaper than the taxi.'), 'then', 'The bus is cheaper', 'than', 'the taxi.', ['then','that']),
+   h('ex2-2', 'But the subway is more convenient.', '그래도 지하철이 더 편해요.', T('But the subway is more convenient.'), 'most', 'But the subway is', 'more', 'convenient.', ['most','much']),
+   h('ex2-3', 'This is the most beautiful beach in Jeju.', '여기가 제주에서 가장 예쁜 해변이에요.', T('This is the most beautiful beach in Jeju.'), 'more', 'This is the', 'most', 'beautiful beach in Jeju.', ['more','much']),
+   h('ex2-4', "It's not as crowded as it used to be.", '예전만큼 붐비지는 않아요.', T("It's not as crowded as it used to be."), 'than', "It's not as crowded", 'as', 'it used to be.', ['than','like']),
+   h('ex2-5', 'Which one is better for beginners?', '초보자한테는 어느 쪽이 더 나아요?', T('Which one is better for beginners?'), 'good', 'Which one is', 'better', 'for beginners?', ['good','best']),
+   h('ex2-6', 'The second one is a little bigger.', '두 번째 것이 조금 더 커요.', T('The second one is a little bigger.'), 'big', 'The second one is a little', 'bigger', '.', ['big','biggest']) ],
+  scene: '처음 제주에 온 친구에게 교통과 해변을 비교해 알려 주는 대화예요.',
+  dialog: D('친구', [[0,'Should I take a taxi or the bus to the beach?','해변까지 택시 탈까, 버스 탈까?'],[1,'The bus is cheaper than the taxi.','버스가 택시보다 싸.'],[0,'Is it slow?','느려?'],[1,'A little. But it goes right to Hyeopjae. This is the most beautiful beach in Jeju.','조금. 그래도 협재까지 바로 가. 거기가 제주에서 가장 예쁜 해변이야.'],[0,'Is it crowded?','붐벼?'],[1,"It's not as crowded as it used to be.",'예전만큼 붐비지는 않아.'],[0,'Which surf school is better for beginners?','초보자한테는 어느 서핑 학교가 나아?'],[1,'The second one. Their boards are a little bigger.','두 번째. 보드가 조금 더 커.']]),
+  pattern: P('___ is cheaper than ___.', '~가 ~보다 싸요', 'ex2-1', '짧은 형용사는 -er + than, 긴 형용사는 more + 형용사 + than으로 비교해요.', [['This hotel is cheaper than that one.','이 호텔이 저 호텔보다 싸요.'],['Lunch is cheaper than dinner here.','여기는 점심이 저녁보다 싸요.'],['The train is cheaper than the plane.','기차가 비행기보다 싸요.']]),
+  grammar: g('비교급 · 최상급 · as ~ as', '짧은 형용사는 cheap → cheaper → the cheapest, 긴 형용사는 more convenient → the most convenient예요.\ngood → better → the best는 따로 외워요. "~만큼"은 as + 형용사 + as예요.', [['The bus is cheaper than the taxi.','버스가 택시보다 싸요.'],['This is the best cafe in town.','여기가 동네 최고의 카페예요.']],
+   [['Today is ___ than yesterday.','colder',['more cold','coldest'],'짧은 형용사는 -er를 붙여요.'],['This is the ___ expensive hotel here.','most',['more','much'],'"가장"은 the most예요.'],['My English is not as good ___ yours.','as',['than','like'],'as ~ as가 짝이에요.']]) },
+  { title: '내 생각 말하기', words: W('I think=제 생각엔|in my opinion=제 의견으로는|agree=동의하다|because=왜냐하면|on the other hand=반면에'), items: [
+   h('ex3-1', 'I think working from home is more efficient.', '재택근무가 더 효율적인 것 같아요.', T('I think working from home is more efficient.'), 'work', 'I think', 'working', 'from home is more efficient.', ['work','worked']),
+   h('ex3-2', "I agree with you, but it's not for everyone.", '동의해요. 그래도 모두에게 맞지는 않아요.', T("I agree with you, but it's not for everyone."), 'to', 'I agree', 'with', "you, but it's not for everyone.", ['to','for']),
+   h('ex3-3', "In my opinion, the meeting was too long.", '제 생각엔 회의가 너무 길었어요.', T('In my opinion, the meeting was too long.'), 'On', '', 'In', 'my opinion, the meeting was too long.', ['On','At']),
+   h('ex3-4', "I don't think that's a good idea.", '그건 좋은 생각이 아닌 것 같아요.', T("I don't think that's a good idea."), "think not", 'I', "don't", "think that's a good idea.", ['not','no']),
+   h('ex3-5', 'It saves time because I don\'t have to commute.', '출퇴근을 안 해도 되니까 시간이 절약돼요.', T("It saves time because I don't have to commute."), 'so', 'It saves time', 'because', "I don't have to commute.", ['so','but']),
+   h('ex3-6', 'On the other hand, I miss my coworkers.', '반면에 동료들이 보고 싶어요.', T('On the other hand, I miss my coworkers.'), 'In', 'On the other', 'hand', ', I miss my coworkers.', ['side','way']) ],
+  scene: '동료와 재택근무에 대한 생각을 나누는 대화예요.',
+  dialog: D('동료', [[0,'What do you think about working from home?','재택근무 어떻게 생각해요?'],[1,'I think working from home is more efficient.','재택근무가 더 효율적인 것 같아요.'],[0,'Why?','왜요?'],[1,"It saves time because I don't have to commute.",'출퇴근을 안 해도 되니까 시간이 절약돼요.'],[0,"Hmm, I don't think that's always true.",'음, 그게 항상 맞는 것 같지는 않아요.'],[1,'You may be right. On the other hand, I miss my coworkers.','맞을 수도 있어요. 반면에 동료들이 보고 싶어요.'],[0,"So maybe two days a week is best.",'그럼 일주일에 이틀이 제일 좋겠네요.'],[1,"I agree with you, but it's not for everyone.",'동의해요. 그래도 모두에게 맞지는 않아요.']]),
+  pattern: P('I think ___ because ___.', '~라고 생각해요, 왜냐하면 ~', 'ex3-1', '의견은 I think로 시작하고 이유는 because로 붙여요. 시험의 말하기·쓰기에서도 가장 기본이 되는 틀이에요.', [['I think Jeju is the best place to live because the air is clean.','공기가 맑아서 제주가 살기 제일 좋은 곳 같아요.'],['I think reading is important because it builds vocabulary.','어휘가 늘어서 독서가 중요하다고 생각해요.'],['I think we should leave early because traffic will be bad.','차가 막힐 테니 일찍 출발해야 할 것 같아요.']]),
+  grammar: g('I think · I don\'t think · because와 so', '"~가 아닌 것 같아요"는 I think ... not보다 I don\'t think ~가 자연스러워요.\nbecause 뒤에는 이유, so 뒤에는 결과가 와요. 동의는 agree with + 사람이에요.', [["I don't think it will rain.",'비가 올 것 같지 않아요.'],["I was tired, so I went to bed early.",'피곤해서 일찍 잤어요.']],
+   [["I ___ think he is right.","don't",['not','no'],'부정의 생각은 I don\'t think예요.'],['I stayed home ___ it was raining.','because',['so','but'],'이유 앞에는 because예요.'],['I completely agree ___ you.','with',['to','for'],'사람에게 동의할 때는 agree with예요.']]) },
+  { title: '추천하기', words: W("should=~하는 게 좋다|recommend=추천하다|If I were you=내가 너라면|worth=~할 가치가 있는|definitely=꼭"), items: [
+   h('ex4-1', 'You should definitely try the black pork.', '흑돼지는 꼭 드셔 보세요.', T('You should definitely try the black pork.'), 'must to', 'You should definitely', 'try', 'the black pork.', ['to try','trying']),
+   h('ex4-2', "I'd recommend going early in the morning.", '아침 일찍 가는 걸 추천해요.', T("I'd recommend going early in the morning."), 'go', "I'd recommend", 'going', 'early in the morning.', ['go','to go']),
+   h('ex4-3', "If I were you, I'd book a table in advance.", '저라면 미리 자리를 예약하겠어요.', T("If I were you, I'd book a table in advance."), 'was', 'If I', 'were', "you, I'd book a table in advance.", ['am','be']),
+   h('ex4-4', 'The sunrise at Seongsan is worth seeing.', '성산 일출은 볼 만해요.', T('The sunrise at Seongsan is worth seeing.'), 'see', 'The sunrise at Seongsan is worth', 'seeing', '.', ['see','to see']),
+   h('ex4-5', "You shouldn't drive there on weekends.", '주말에는 거기 차로 안 가는 게 좋아요.', T("You shouldn't drive there on weekends."), "don't", 'You', "shouldn't", 'drive there on weekends.', ["don't",'not']),
+   h('ex4-6', 'Do you have any recommendations?', '추천할 만한 거 있어요?', T('Do you have any recommendations?'), 'recommend', 'Do you have any', 'recommendations', '?', ['recommend','recommended']) ],
+  scene: '제주에 놀러 온 외국인 손님에게 갈 곳을 추천하는 대화예요.',
+  dialog: D('손님', [[0,"It's my first time in Jeju. Do you have any recommendations?",'제주는 처음이에요. 추천할 만한 거 있어요?'],[1,'You should definitely try the black pork.','흑돼지는 꼭 드셔 보세요.'],[0,'Is the restaurant busy?','식당이 붐비나요?'],[1,"Very. If I were you, I'd book a table in advance.",'정말 붐벼요. 저라면 미리 자리를 예약하겠어요.'],[0,'What about sightseeing?','관광은요?'],[1,"The sunrise at Seongsan is worth seeing. I'd recommend going early in the morning.",'성산 일출은 볼 만해요. 아침 일찍 가는 걸 추천해요.'],[0,'Can I drive there?','차로 가도 돼요?'],[1,"Yes, but you shouldn't drive there on weekends. The traffic is terrible.",'네, 그런데 주말엔 차로 안 가는 게 좋아요. 정말 막혀요.']]),
+  pattern: P("I'd recommend ___.", '~하는 걸 추천해요', 'ex4-2', 'recommend 뒤에 동작이 오면 -ing 모양이에요. 장소나 음식이면 명사를 그대로 넣어요.', [["I'd recommend taking the coastal road.",'해안 도로로 가는 걸 추천해요.'],["I'd recommend the seafood stew.",'해물탕을 추천해요.'],["I'd recommend bringing a jacket.",'겉옷을 챙기는 걸 추천해요.']]),
+  grammar: g('should · recommend -ing · If I were you', 'should + 동사원형은 "~하는 게 좋아요"예요. 부정은 shouldn\'t.\nrecommend와 worth 뒤의 동작은 -ing예요. worth seeing.\n"내가 너라면"은 If I were you, I\'d ~로 말해요. was가 아니라 were예요.', [['You should rest.','쉬는 게 좋아요.'],["If I were you, I'd take the bus.",'저라면 버스를 타겠어요.']],
+   [['You should ___ a jacket.','bring',['to bring','brought'],'should 뒤에는 동사원형이에요.'],['This museum is worth ___.','visiting',['visit','to visit'],'worth 뒤에는 -ing예요.'],["If I ___ you, I'd call her.",'were',['am','was'],'If I were you가 정해진 모양이에요.']]) } ],
+  play: { title: '상황극: 여행 상담', who: '친구', lines: [
+   { t:'Have you ever been to Osaka?', k:'오사카 가 본 적 있어?', o:[["Yes, I've been there twice.",1],['I think working from home is efficient.',0,'가 본 적 있는지 물었어요.']] },
+   { t:'Is Osaka better than Tokyo for food?', k:'음식은 오사카가 도쿄보다 나아?', o:[['I think Osaka is better because the street food is amazing.',1],["I haven't finished the book yet.",0,'두 도시를 비교해 달라고 했어요.']] },
+   { t:'Any restaurants you recommend?', k:'추천하는 식당 있어?', o:[['You should definitely try the okonomiyaki near the station.',1],['The bus is cheaper than the taxi.',0,'식당 추천을 물었어요.']] },
+   { t:'Should I go in July?', k:'7월에 갈까?', o:[["If I were you, I'd go in October. July is too hot.",1],["I've never tried skydiving.",0,'언제 가면 좋을지 물었어요.']] },
+   { t:'Thanks! That really helps.', k:'고마워! 정말 도움 됐어.', o:[['No problem. Have a great trip!',1],["I don't think that's a good idea.",0,'고맙다는 말에 답할 차례예요.']] } ] },
+  story: { title: '두 카페 이야기', lines: [[N,'Minji and Alex were looking for a place to work on Saturday.','민지와 알렉스는 토요일에 일할 곳을 찾고 있었어요.'],['알렉스','Have you ever been to the new cafe by the harbor?','항구 옆 새 카페에 가 본 적 있어?'],['민지',"I've been there once. It's bigger than our usual place, but it's much louder.",'한 번 가 봤어. 우리가 늘 가는 곳보다 넓지만 훨씬 시끄러워.'],['알렉스','In my opinion, the usual place is the best for working.','내 생각엔 늘 가는 곳이 일하기엔 제일 좋아.'],['민지','I agree, but their coffee is not as good as before.','동의해. 그런데 커피가 예전만 못해.'],[N,'In the end, they went to the library because it was quiet and free.','결국 둘은 조용하고 무료라서 도서관에 갔어요.'],['알렉스',"If I were you, I'd bring a thermos next time!",'내가 너라면 다음엔 보온병을 챙기겠어!']],
+   qs: [{ q: '새 카페는 어떤 곳이었나요?', a: '더 넓지만 훨씬 시끄럽다', o: ['작고 조용하다','비싸고 멀다'] }, { q: '늘 가는 카페의 아쉬운 점은?', a: '커피가 예전만 못하다', o: ['너무 붐빈다','문을 일찍 닫는다'] }, { q: '두 사람은 결국 어디로 갔나요?', a: '도서관', o: ['새 카페','민지네 집'] }] } },
+ { no: 13, title: '부탁과 문제 해결', sub: '정중한 부탁, 문제 설명, 불만과 사과, 해결책', stamp: '해결', lessons: [
+  { title: '정중하게 부탁하기', words: W("Would you mind=~해 주시겠어요(괜찮으시면)|I was wondering if=혹시 ~할 수 있을까 해서요|possibly=혹시|favor=부탁|in advance=미리"), items: [
+   h('rq1-1', 'Would you mind closing the window?', '창문 좀 닫아 주시겠어요?', T('Would you mind closing the window?'), 'close', 'Would you mind', 'closing', 'the window?', ['close','to close']),
+   h('rq1-2', 'Could you possibly send it by tomorrow?', '혹시 내일까지 보내 주실 수 있을까요?', T('Could you possibly send it by tomorrow?'), 'until', 'Could you possibly send it', 'by', 'tomorrow?', ['until','on']),
+   h('rq1-3', 'I was wondering if you could help me.', '혹시 좀 도와주실 수 있을까 해서요.', T('I was wondering if you could help me.'), 'that', 'I was wondering', 'if', 'you could help me.', ['that','what']),
+   h('rq1-4', 'Can I ask you a favor?', '부탁 하나 해도 될까요?', T('Can I ask you a favor?'), 'do', 'Can I', 'ask', 'you a favor?', ['do','make']),
+   h('rq1-5', 'Would it be okay if I left a little early today?', '오늘 조금 일찍 가도 괜찮을까요?', T('Would it be okay if I left a little early today?'), 'leave', 'Would it be okay if I', 'left', 'a little early today?', ['leave','leaving']),
+   h('rq1-6', 'Thank you in advance for your help.', '도와주셔서 미리 감사드려요.', T('Thank you in advance for your help.'), 'at', 'Thank you', 'in', 'advance for your help.', ['at','on']) ],
+  scene: '바쁜 날, 팀장님과 동료에게 정중하게 부탁하는 대화예요.',
+  dialog: D('팀장', [[1,'Can I ask you a favor?','부탁 하나 해도 될까요?'],[0,'Sure, what is it?','그럼요, 뭔데요?'],[1,'Would it be okay if I left a little early today? I have a doctor\'s appointment.','오늘 조금 일찍 가도 괜찮을까요? 병원 예약이 있어서요.'],[0,"That's fine. But could you possibly send the report by tomorrow?",'괜찮아요. 그런데 혹시 보고서를 내일까지 보내 줄 수 있어요?'],[1,"Of course. I was wondering if Jisu could help me with the charts.",'물론이죠. 혹시 지수 씨가 차트를 도와줄 수 있을까 해서요.'],[0,"I'll ask her.",'제가 물어볼게요.'],[1,'Thank you in advance for your help.','도와주셔서 미리 감사드려요.']]),
+  pattern: P('Would you mind ___?', '~해 주시겠어요?', 'rq1-1', 'Would you mind 뒤에는 -ing가 와요. 직역하면 "~하는 게 싫으세요?"라서, 들어줄 때는 No, not at all.(전혀요)이라고 답해요.', [['Would you mind waiting a moment?','잠깐 기다려 주시겠어요?'],['Would you mind speaking more slowly?','조금 천천히 말씀해 주시겠어요?'],['Would you mind checking this for me?','이것 좀 확인해 주시겠어요?']]),
+  grammar: g('정중함의 단계: Can → Could → Would you mind', 'Can you ~?보다 Could you ~?, 그보다 Would you mind -ing?가 더 정중해요.\nI was wondering if ~는 아주 부드러운 부탁이에요. Would it be okay if I + 과거형?도 정중한 허락 구하기예요.', [['Could you help me?','도와주실 수 있나요?'],['Would you mind opening the door?','문 좀 열어 주시겠어요?']],
+   [['Would you mind ___ the music down?','turning',['turn','to turn'],'Would you mind 뒤에는 -ing예요.'],['Would it be okay if I ___ your pen?','used',['use','using'],'Would it be okay if I 뒤에는 과거형이 자연스러워요.'],['I was wondering ___ you could join us.','if',['that','what'],'I was wondering if가 정해진 모양이에요.']]) },
+  { title: '문제 설명하기', words: W("stopped working=작동을 멈췄다|already=이미|restart=다시 켜다|still=아직도|since=~이후로"), items: [
+   h('rq2-1', 'My laptop stopped working this morning.', '오늘 아침에 노트북이 멈췄어요.', T('My laptop stopped working this morning.'), 'to work', 'My laptop stopped', 'working', 'this morning.', ['to work','work']),
+   h('rq2-2', "I've already tried restarting it twice.", '이미 두 번이나 다시 켜 봤어요.', T("I've already tried restarting it twice."), 'yet', "I've", 'already', 'tried restarting it twice.', ['yet','still']),
+   h('rq2-3', "The screen is still black.", '화면이 아직도 까매요.', T('The screen is still black.'), 'yet', 'The screen is', 'still', 'black.', ['yet','already']),
+   h('rq2-4', "It's been making a strange noise since yesterday.", '어제부터 이상한 소리가 나요.', T("It's been making a strange noise since yesterday."), 'for', "It's been making a strange noise", 'since', 'yesterday.', ['for','from']),
+   h('rq2-5', "I can't log in to my email.", '메일에 로그인이 안 돼요.', T("I can't log in to my email."), 'on', "I can't log", 'in', 'to my email.', ['on','at']),
+   h('rq2-6', 'It says my password is wrong.', '비밀번호가 틀렸다고 나와요.', T('It says my password is wrong.'), 'tells', 'It', 'says', 'my password is wrong.', ['tells','speaks']) ],
+  scene: '회사 전산팀에 노트북 문제를 설명하는 대화예요.',
+  dialog: D('전산팀', [[0,'IT help desk. How can I help you?','전산팀입니다. 무엇을 도와드릴까요?'],[1,'My laptop stopped working this morning.','오늘 아침에 노트북이 멈췄어요.'],[0,'Have you tried restarting it?','다시 켜 보셨어요?'],[1,"I've already tried restarting it twice. The screen is still black.",'이미 두 번이나 다시 켜 봤어요. 화면이 아직도 까매요.'],[0,'Anything else?','다른 건요?'],[1,"It's been making a strange noise since yesterday.",'어제부터 이상한 소리가 나요.'],[0,"Okay, please bring it to our office. I'll check it.",'알겠어요, 저희 사무실로 가져오세요. 확인해 드릴게요.']]),
+  pattern: P('___ stopped working.', '~가 작동을 멈췄어요', 'rq2-1', 'stop -ing는 "하던 것을 멈추다"예요. 기계가 고장 났을 때 가장 많이 쓰는 표현이에요.', [['The printer stopped working.','프린터가 멈췄어요.'],['My phone stopped working.','휴대폰이 안 돼요.'],['The air conditioner stopped working.','에어컨이 멈췄어요.']]),
+  grammar: g('stop -ing · already와 still · 현재완료 진행', 'stop working은 "작동을 멈추다", stop to work는 "일하려고 멈추다"로 뜻이 달라요.\nalready는 "벌써·이미", still은 "아직도"예요.\n과거부터 지금까지 계속되는 일은 have been -ing예요. It\'s been raining since morning.', [['It stopped raining.','비가 그쳤어요.'],["I've been waiting for an hour.",'한 시간째 기다리고 있어요.']],
+   [['The baby finally stopped ___.','crying',['to cry','cry'],'하던 것을 멈추면 stop -ing예요.'],["I've ___ sent the email.",'already',['still','yet'],'"이미 했다"는 already예요.'],["We've been waiting ___ two hours.",'for',['since','from'],'기간 앞에는 for예요.']]) },
+  { title: '불만과 사과', words: W("I'm afraid=죄송하지만·유감이지만|ordered=주문했다|refund=환불|apologize=사과하다|inconvenience=불편"), items: [
+   h('rq3-1', "I'm afraid this isn't what I ordered.", '죄송한데 이건 제가 주문한 게 아니에요.', T("I'm afraid this isn't what I ordered."), 'that', "I'm afraid this isn't", 'what', 'I ordered.', ['that','which']),
+   h('rq3-2', 'I ordered a large one, but this is a small.', '큰 걸 주문했는데 이건 작은 거예요.', T('I ordered a large one, but this is a small.'), 'so', 'I ordered a large one,', 'but', 'this is a small.', ['so','and']),
+   h('rq3-3', "I'd like a refund, please.", '환불받고 싶어요.', T("I'd like a refund, please."), 'refunds', "I'd like a", 'refund', ', please.', ['return','pay']),
+   h('rq3-4', 'We apologize for the inconvenience.', '불편을 드려 죄송합니다.', T('We apologize for the inconvenience.'), 'about', 'We apologize', 'for', 'the inconvenience.', ['about','to']),
+   h('rq3-5', "I'm sorry for being late.", '늦어서 죄송해요.', T("I'm sorry for being late."), 'be', "I'm sorry for", 'being', 'late.', ['be','been']),
+   h('rq3-6', "It won't happen again.", '다시는 이런 일 없을 거예요.', T("It won't happen again."), "doesn't", 'It', "won't", 'happen again.', ["doesn't","didn't"]) ],
+  scene: '온라인으로 산 물건이 잘못 와서 가게에 이야기하는 대화예요.',
+  dialog: D('직원', [[0,'Hello, how can I help you?','안녕하세요, 무엇을 도와드릴까요?'],[1,"I'm afraid this isn't what I ordered.",'죄송한데 이건 제가 주문한 게 아니에요.'],[0,"I'm sorry. What's the problem?",'죄송합니다. 어떤 문제인가요?'],[1,'I ordered a large one, but this is a small.','큰 걸 주문했는데 이건 작은 거예요.'],[0,'We apologize for the inconvenience. Would you like an exchange?','불편을 드려 죄송합니다. 교환해 드릴까요?'],[1,"No, thank you. I'd like a refund, please.",'아니요, 괜찮아요. 환불받고 싶어요.'],[0,"Of course. It won't happen again.",'물론이죠. 다시는 이런 일 없을 거예요.']]),
+  pattern: P("I'm afraid ___.", '죄송하지만 ~예요', 'rq3-1', "I'm afraid는 \"무서워요\"가 아니라 안 좋은 말을 부드럽게 꺼내는 말이에요.", [["I'm afraid there's a mistake on the bill.",'죄송한데 계산서에 실수가 있어요.'],["I'm afraid I can't come tomorrow.",'유감이지만 내일은 못 가요.'],["I'm afraid the room is too noisy.",'죄송한데 방이 너무 시끄러워요.']]),
+  grammar: g("I'm afraid · sorry for -ing · apologize for", "I'm afraid ~는 안 좋은 소식을 부드럽게 전할 때 써요.\nsorry for와 apologize for 뒤에 동작이 오면 -ing예요. sorry for being late.\nwhat I ordered는 \"내가 주문한 것\"이에요.", [["I'm afraid we're fully booked.",'죄송하지만 예약이 다 찼어요.'],["I'm sorry for interrupting.",'끼어들어서 죄송해요.']],
+   [["I'm sorry for ___ you wait.",'making',['make','made'],'for 뒤에는 -ing예요.'],['We apologize ___ the delay.','for',['about','to'],'apologize for가 짝이에요.'],["This isn't ___ I asked for.",'what',['that','which'],'"내가 부탁한 것"은 what I asked for예요.']]) },
+  { title: '해결책 정하기', words: W("How about=~는 어때요|Why don't we=우리 ~하는 게 어때요|instead=대신|works for me=저는 괜찮아요|solution=해결책"), items: [
+   h('rq4-1', 'How about moving the meeting to Thursday?', '회의를 목요일로 옮기는 건 어때요?', T('How about moving the meeting to Thursday?'), 'move', 'How about', 'moving', 'the meeting to Thursday?', ['move','to move']),
+   h('rq4-2', "Why don't we order lunch instead?", '대신 점심을 시켜 먹는 게 어때요?', T("Why don't we order lunch instead?"), 'ordering', "Why don't we", 'order', 'lunch instead?', ['ordering','to order']),
+   h('rq4-3', 'Thursday works for me.', '저는 목요일 괜찮아요.', T('Thursday works for me.'), 'work', 'Thursday', 'works', 'for me.', ['work','working']),
+   h('rq4-4', "That's a good solution, but it might be too expensive.", '좋은 해결책인데 너무 비쌀 수도 있어요.', T("That's a good solution, but it might be too expensive."), 'must', "That's a good solution, but it", 'might', 'be too expensive.', ['must','should']),
+   h('rq4-5', "Let's split the work between the two of us.", '둘이서 일을 나눠서 해요.', T("Let's split the work between the two of us."), 'among', "Let's split the work", 'between', 'the two of us.', ['among','with']),
+   h('rq4-6', "I'll check with the team and get back to you.", '팀과 확인하고 다시 연락드릴게요.', T("I'll check with the team and get back to you."), 'come', "I'll check with the team and", 'get', 'back to you.', ['come','give']) ],
+  scene: '일정이 겹친 문제를 동료와 함께 해결하는 대화예요.',
+  dialog: D('동료', [[0,"We have a problem. The client meeting and the training are both on Tuesday.",'문제가 생겼어요. 거래처 회의와 교육이 둘 다 화요일이에요.'],[1,'How about moving the meeting to Thursday?','회의를 목요일로 옮기는 건 어때요?'],[0,'Thursday works for me. But the report is due on Wednesday.','저는 목요일 괜찮아요. 그런데 보고서가 수요일까지예요.'],[1,"Let's split the work between the two of us.",'둘이서 일을 나눠서 해요.'],[0,"Good idea. We'll be busy, so why don't we order lunch instead of going out?",'좋아요. 바쁠 테니 나가지 말고 점심을 시켜 먹는 게 어때요?'],[1,"Sounds good. I'll check with the team and get back to you.",'좋아요. 팀과 확인하고 다시 연락드릴게요.']]),
+  pattern: P('How about ___?', '~하는 건 어때요?', 'rq4-1', '제안할 때 How about 뒤에는 -ing나 명사가 와요. Why don\'t we 뒤에는 동사원형이에요.', [['How about meeting at the cafe?','카페에서 만나는 건 어때요?'],['How about taking a short break?','잠깐 쉬는 건 어때요?'],['How about Friday afternoon?','금요일 오후는 어때요?']]),
+  grammar: g("How about -ing · Why don't we + 동사원형 · Let's", "제안하는 말은 모양이 달라요. How about + -ing, Why don't we + 동사원형, Let's + 동사원형.\n\"나에게 괜찮다\"는 ~ works for me, \"다시 연락하다\"는 get back to you예요.", [['How about going by train?','기차로 가는 건 어때요?'],["Why don't we take a taxi?",'택시 타는 게 어때요?']],
+   [['How about ___ a break?','taking',['take','to take'],'How about 뒤에는 -ing예요.'],["Why don't we ___ early tomorrow?",'start',['starting','to start'],"Why don't we 뒤에는 동사원형이에요."],["Monday ___ for me.",'works',['work','working'],'Monday는 하나라서 works예요.']]) } ],
+  play: { title: '상황극: 호텔 방 문제 해결', who: '직원', lines: [
+   { t:'Front desk. How may I help you?', k:'프런트입니다. 무엇을 도와드릴까요?', o:[["I'm afraid the air conditioner stopped working.",1],['How about moving the meeting?',0,'방의 문제를 말할 차례예요.']] },
+   { t:"I'm sorry. Have you tried the remote control?", k:'죄송합니다. 리모컨은 눌러 보셨어요?', o:[["Yes, I've already tried it twice.",1],["I'd recommend going early.",0,'해 봤는지 물었어요.']] },
+   { t:'We apologize for the inconvenience. Would you mind waiting ten minutes?', k:'불편을 드려 죄송합니다. 10분만 기다려 주시겠어요?', o:[['No, not at all.',1],['Yes, I would mind.',0,'Would you mind에 들어줄 때는 No, not at all이에요.']] },
+   { t:'Or how about moving to another room?', k:'아니면 다른 방으로 옮기시는 건 어때요?', o:[['That works for me. Thank you.',1],["I've never tried skydiving.",0,'방을 옮기자는 제안이에요.']] },
+   { t:"I'll send someone with a new key right away.", k:'바로 새 열쇠를 갖고 사람을 보내 드릴게요.', o:[['Thank you in advance for your help.',1],["I'm sorry for being late.",0,'도와준다는 말에 답할 차례예요.']] } ] },
+  story: { title: '꼬인 택배', lines: [[N,"Minji ordered a blue jacket online for her mother's birthday.",'민지는 어머니 생신 선물로 파란 재킷을 온라인으로 주문했어요.'],[N,'When the box arrived, the jacket was red, and it was two sizes too big.','상자가 도착했는데 재킷은 빨간색이었고 두 치수나 컸어요.'],[N,'She called the store right away.','민지는 바로 가게에 전화했어요.'],['민지',"I'm afraid this isn't what I ordered. Would you mind sending the right one by Friday?",'죄송한데 제가 주문한 게 아니에요. 금요일까지 맞는 걸 보내 주실 수 있을까요?'],['직원','We apologize for the inconvenience. How about sending it by express delivery for free?','불편을 드려 죄송합니다. 빠른 배송으로 무료로 보내 드리는 건 어떨까요?'],['민지','That works for me. Thank you.','그거면 괜찮아요. 고마워요.'],[N,'The new jacket arrived on Thursday, one day before the birthday.','새 재킷은 생신 하루 전인 목요일에 도착했어요.']],
+   qs: [{ q: '민지는 어떤 재킷을 주문했나요?', a: '파란 재킷', o: ['빨간 재킷','검은 재킷'] }, { q: '가게가 내놓은 해결책은?', a: '무료 빠른 배송', o: ['전액 환불','할인 쿠폰'] }, { q: '새 재킷은 언제 도착했나요?', a: '목요일', o: ['금요일','수요일'] }] } } ];
+ units.forEach(u => { u.group = '2단계'; C.units.push(u); });
 })();
