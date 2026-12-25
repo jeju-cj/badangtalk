@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.9.1', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.10.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -866,4 +866,74 @@ window.COURSE = {
   story: { title: '꼬인 택배', lines: [[N,"Minji ordered a blue jacket online for her mother's birthday.",'민지는 어머니 생신 선물로 파란 재킷을 온라인으로 주문했어요.'],[N,'When the box arrived, the jacket was red, and it was two sizes too big.','상자가 도착했는데 재킷은 빨간색이었고 두 치수나 컸어요.'],[N,'She called the store right away.','민지는 바로 가게에 전화했어요.'],['민지',"I'm afraid this isn't what I ordered. Would you mind sending the right one by Friday?",'죄송한데 제가 주문한 게 아니에요. 금요일까지 맞는 걸 보내 주실 수 있을까요?'],['직원','We apologize for the inconvenience. How about sending it by express delivery for free?','불편을 드려 죄송합니다. 빠른 배송으로 무료로 보내 드리는 건 어떨까요?'],['민지','That works for me. Thank you.','그거면 괜찮아요. 고마워요.'],[N,'The new jacket arrived on Thursday, one day before the birthday.','새 재킷은 생신 하루 전인 목요일에 도착했어요.']],
    qs: [{ q: '민지는 어떤 재킷을 주문했나요?', a: '파란 재킷', o: ['빨간 재킷','검은 재킷'] }, { q: '가게가 내놓은 해결책은?', a: '무료 빠른 배송', o: ['전액 환불','할인 쿠폰'] }, { q: '새 재킷은 언제 도착했나요?', a: '목요일', o: ['금요일','수요일'] }] } } ];
  units.forEach(u => { u.group = '2단계'; C.units.push(u); });
+})();
+
+// ---------- 보완 2: 숫자·시간·날짜·가격 (기초) ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o, alt) => ({ id, t, k, tiles, x, b: { pre, a, post, o }, ...(alt ? { alt } : {}) });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const W = s => s.split('|').map(x => x.split('='));
+ const T = t => t.split(' ');
+ const g = (t, d, ex, q) => ({ t, d, ex, q: q.map(([s, a, o, why, k]) => ({ s, a, o, why, k })) });
+ const N = '이야기';
+ const unit = { no: 0, label: '0코스', title: '숫자와 시간', sub: '가격, 시각, 날짜, 나이와 전화번호', stamp: '숫자', group: '기초', lessons: [
+  { title: '숫자와 가격', words: W('fifteen=15|fifty=50|hundred=100|thousand=1,000|change=거스름돈·잔돈'), items: [
+   h('nb1-1', 'How much is this jacket?', '이 재킷 얼마예요?', T('How much is this jacket?'), 'many', 'How', 'much', 'is this jacket?', ['many','long']),
+   h('nb1-2', "It's fifteen dollars.", '15달러예요.', T("It's fifteen dollars."), 'fifty', "It's", 'fifteen', 'dollars.', ['fifty','five']),
+   h('nb1-3', 'That comes to fifty-two dollars in total.', '다 합쳐서 52달러예요.', T('That comes to fifty-two dollars in total.'), 'twenty', 'That comes to fifty-two dollars in', 'total', '.', ['all','sum']),
+   h('nb1-4', 'Can I get two of these, please?', '이거 두 개 주실래요?', T('Can I get two of these, please?'), 'second', 'Can I get', 'two', 'of these, please?', ['second','twice']),
+   h('nb1-5', "It's one hundred and twenty thousand won.", '12만 원이에요.', T("It's one hundred and twenty thousand won."), 'million', "It's one hundred and twenty", 'thousand', 'won.', ['hundreds','thousands']),
+   h('nb1-6', 'Do you have change for a fifty?', '50달러짜리 잔돈 있어요?', T('Do you have change for a fifty?'), 'chance', 'Do you have', 'change', 'for a fifty?', ['chance','money']) ],
+  scene: '시장에서 물건값을 묻고 계산하는 대화예요.',
+  dialog: D('상인', [[1,'How much is this jacket?','이 재킷 얼마예요?'],[0,"It's fifteen dollars.",'15달러예요.'],[1,'Can I get two of these, please?','이거 두 개 주실래요?'],[0,'Sure. And the hat? That comes to fifty-two dollars in total.','그럼요. 모자도요? 다 합쳐서 52달러예요.'],[1,'Here you are. Do you have change for a fifty?','여기요. 50달러짜리 잔돈 있어요?'],[0,'No problem.','문제없어요.']]),
+  pattern: P("It's ___ dollars.", '~달러예요', 'nb1-2', '-teen(13~19)과 -ty(30, 40…)는 소리가 비슷해요. -teen은 뒤를 길고 세게, -ty는 앞을 세게 말해요.', [["It's thirteen dollars.",'13달러예요.'],["It's thirty dollars.",'30달러예요.'],["It's ninety-nine dollars.",'99달러예요.']]),
+  grammar: g('숫자 읽기: teen과 ty, hundred와 thousand', '13~19는 -teen, 30·40·50…은 -ty예요. 40은 u 없이 forty로 써요.\n숫자 뒤의 hundred, thousand에는 s를 붙이지 않아요. three hundred dollars.\n한국어 "만"은 ten thousand, "십만"은 one hundred thousand예요.', [['It costs three hundred dollars.','300달러예요.'],['Forty people came.','40명이 왔어요.']],
+   [['It costs three ___ dollars.','hundred',['hundreds','hundredth'],'숫자 뒤의 hundred에는 s를 붙이지 않아요.'],['The number 40 is written ___.','forty',['fourty','fourteen'],'40은 u 없이 forty예요.'],["I'd like ___ tickets, please.",'two',['second','twice'],'개수는 기수 two예요. second는 "두 번째"예요.','표 두 장 주세요']]) },
+  { title: '시각과 일정', words: W("o'clock=정각|half past=~시 반|quarter=15분|from ~ to=~부터 ~까지|in=~ 뒤에"), items: [
+   h('nt2-1', 'What time is it now?', '지금 몇 시예요?', T('What time is it now?'), 'hour', 'What', 'time', 'is it now?', ['hour','clock']),
+   h('nt2-2', "It's half past three.", '3시 반이에요.', T("It's half past three."), 'quarter', "It's", 'half', 'past three.', ['quarter','third']),
+   h('nt2-3', 'The meeting starts at ten in the morning.', '회의는 오전 10시에 시작해요.', T('The meeting starts at ten in the morning.'), 'on', 'The meeting starts', 'at', 'ten in the morning.', ['on','in']),
+   h('nt2-4', 'The store is open from nine to six.', '가게는 9시부터 6시까지 열어요.', T('The store is open from nine to six.'), 'until', 'The store is open from nine', 'to', 'six.', ['at','on']),
+   h('nt2-5', "I'll be there at a quarter to eight.", '8시 15분 전에 갈게요.', T("I'll be there at a quarter to eight."), 'past', "I'll be there at a quarter", 'to', 'eight.', ['past','of']),
+   h('nt2-6', 'The train leaves in twenty minutes.', '기차는 20분 뒤에 떠나요.', T('The train leaves in twenty minutes.'), 'after', 'The train leaves', 'in', 'twenty minutes.', ['after','at']) ],
+  scene: '동료와 하루 일정과 시간을 확인하는 대화예요.',
+  dialog: D('동료', [[0,'What time is it now?','지금 몇 시예요?'],[1,"It's half past three.",'3시 반이에요.'],[0,'When is the client meeting tomorrow?','내일 거래처 회의는 언제예요?'],[1,'The meeting starts at ten in the morning.','회의는 오전 10시에 시작해요.'],[0,"Okay. I'll be there at a quarter to ten.",'알겠어요. 10시 15분 전에 갈게요.'],[1,"Great. Oh, I have to go. My train leaves in twenty minutes.",'좋아요. 아, 저 가야 해요. 기차가 20분 뒤에 떠나요.']]),
+  pattern: P('It starts at ___.', '~에 시작해요', 'nt2-3', '시각 앞에는 at을 써요. 7:30은 seven thirty나 half past seven 둘 다 써요.', [['It starts at seven thirty.','7시 30분에 시작해요.'],['It starts at noon.','정오에 시작해요.'],['It starts at a quarter past nine.','9시 15분에 시작해요.']]),
+  grammar: g('at · in · from ~ to, half past와 quarter to', '시각 앞에는 at이에요. at 10 a.m.\n지금부터 "~ 뒤에"는 in이에요. in twenty minutes.\nhalf past three는 3시 반, a quarter to eight는 8시 15분 전(7시 45분), a quarter past nine은 9시 15분이에요.', [['The class starts at nine.','수업은 9시에 시작해요.'],["I'll call you in ten minutes.",'10분 뒤에 전화할게요.']],
+   [['The class starts ___ 9 a.m.','at',['on','in'],'시각 앞에는 at이에요.'],["I'll call you ___ ten minutes.",'in',['after','at'],'지금부터 "~ 뒤에"는 in이에요.'],["It's a quarter ___ five.",'to',['past','of'],'4시 45분은 5시 15분 전이라 a quarter to five예요.','4시 45분이에요']]) },
+  { title: '날짜와 요일', words: W('Monday=월요일|weekend=주말|first=첫째·1일|birthday=생일|next week=다음 주'), items: [
+   h('nd3-1', 'What day is it today?', '오늘 무슨 요일이에요?', T('What day is it today?'), 'date', 'What', 'day', 'is it today?', ['date','time']),
+   h('nd3-2', 'Today is Friday, December twenty-sixth.', '오늘은 12월 26일 금요일이에요.', T('Today is Friday, December twenty-sixth.'), 'twenty-six', 'Today is Friday, December', 'twenty-sixth', '.', ['twenty-six','twentieth']),
+   h('nd3-3', 'My birthday is on March third.', '제 생일은 3월 3일이에요.', T('My birthday is on March third.'), 'in', 'My birthday is', 'on', 'March third.', ['in','at']),
+   h('nd3-4', "I'm free next Tuesday afternoon.", '다음 주 화요일 오후에 시간 있어요.', T("I'm free next Tuesday afternoon."), 'last', "I'm free", 'next', 'Tuesday afternoon.', ['last','ago']),
+   h('nd3-5', 'The deadline is the end of this month.', '마감은 이번 달 말이에요.', T('The deadline is the end of this month.'), 'last', 'The deadline is the', 'end', 'of this month.', ['last','finish']),
+   h('nd3-6', "We'll leave on the first of April.", '4월 1일에 떠나요.', T("We'll leave on the first of April."), 'one', "We'll leave on the", 'first', 'of April.', ['one','once']) ],
+  scene: '친구와 날짜를 맞춰 약속을 정하는 대화예요.',
+  dialog: D('친구', [[0,'What day is it today?','오늘 무슨 요일이야?'],[1,'Today is Friday, December twenty-sixth.','오늘은 12월 26일 금요일이야.'],[0,"Let's have dinner next week. When are you free?",'다음 주에 저녁 먹자. 언제 시간 돼?'],[1,"I'm free next Tuesday afternoon.",'다음 주 화요일 오후에 시간 있어.'],[0,'Perfect. By the way, when is your birthday?','좋아. 그런데 네 생일은 언제야?'],[1,'My birthday is on March third.','내 생일은 3월 3일이야.']]),
+  pattern: P('My birthday is on ___.', '제 생일은 ~이에요', 'nd3-3', '날짜는 first, second, third, fourth…처럼 서수로 읽어요. 앞에는 on을 써요.', [['My birthday is on May fifth.','제 생일은 5월 5일이에요.'],['My birthday is on July twenty-second.','제 생일은 7월 22일이에요.'],['My birthday is on October first.','제 생일은 10월 1일이에요.']]),
+  grammar: g('서수와 on · in', '날짜는 서수(first, second, third, fourth, twenty-first)로 읽어요.\n요일과 날짜 앞에는 on, 달과 연도 앞에는 in이에요. on Monday, on May 5th, in May, in 2027.', [['See you on Monday.','월요일에 봐요.'],['I was born in 1990.','저는 1990년에 태어났어요.']],
+   [['I was born ___ 1990.','in',['on','at'],'연도 앞에는 in이에요.'],['See you ___ Monday.','on',['in','at'],'요일 앞에는 on이에요.'],['Today is June ___.','second',['two','twice'],'날짜는 서수로 읽어서 second예요.','오늘은 6월 2일이에요']]) },
+  { title: '나이·전화번호·횟수', words: W('years old=~살|phone number=전화번호|twice=두 번|times=~번|How many=몇 개·몇 명'), items: [
+   h('na4-1', 'How old is your daughter?', '따님은 몇 살이에요?', T('How old is your daughter?'), 'much', 'How', 'old', 'is your daughter?', ['much','many']),
+   h('na4-2', "She's seven years old.", '일곱 살이에요.', T("She's seven years old."), 'year', "She's seven", 'years', 'old.', ['year','ages']),
+   h('na4-3', 'My phone number is zero one zero, two three four five.', '제 전화번호는 010-2345예요.', T('My phone number is zero one zero, two three four five.'), 'zeros', 'My phone number is', 'zero', 'one zero, two three four five.', ['zeros','none']),
+   h('na4-4', 'I go to the gym twice a week.', '일주일에 두 번 헬스장에 가요.', T('I go to the gym twice a week.'), 'two', 'I go to the gym', 'twice', 'a week.', ['two','second']),
+   h('na4-5', 'How many people are in your family?', '가족이 몇 명이에요?', T('How many people are in your family?'), 'much', 'How', 'many', 'people are in your family?', ['much','long']),
+   h('na4-6', 'There are four of us, including me.', '저를 포함해서 네 명이에요.', T('There are four of us, including me.'), 'fourth', 'There are', 'four', 'of us, including me.', ['fourth','for']) ],
+  scene: '새로 만난 이웃과 가족과 연락처를 이야기하는 대화예요.',
+  dialog: D('이웃', [[0,'How many people are in your family?','가족이 몇 명이에요?'],[1,'There are four of us, including me.','저를 포함해서 네 명이에요.'],[0,'How old is your daughter?','따님은 몇 살이에요?'],[1,"She's seven years old. She goes swimming twice a week.",'일곱 살이에요. 일주일에 두 번 수영하러 가요.'],[0,"Let's keep in touch. What's your number?",'연락하고 지내요. 번호가 어떻게 돼요?'],[1,'My phone number is zero one zero, two three four five.','제 전화번호는 010-2345예요.']]),
+  pattern: P('I ___ twice a week.', '일주일에 두 번 ~해요', 'na4-4', '한 번은 once, 두 번은 twice, 세 번부터는 three times처럼 말해요.', [['I swim twice a week.','일주일에 두 번 수영해요.'],['I call my mom twice a week.','일주일에 두 번 엄마에게 전화해요.'],['I eat out twice a week.','일주일에 두 번 외식해요.']]),
+  grammar: g('How old · How many · How much, once · twice · times', '나이는 How old, 셀 수 있는 것은 How many, 셀 수 없는 것과 값은 How much로 물어요.\n횟수는 once, twice, three times예요.\n전화번호의 0은 zero나 oh로 읽어요.', [['How many brothers do you have?','형제가 몇 명이에요?'],['I visited Seoul three times.','서울에 세 번 가 봤어요.']],
+   [['How ___ water do you drink a day?','much',['many','old'],'물은 셀 수 없어서 much예요.'],['I have visited Busan three ___.','times',['twice','time'],'세 번부터는 숫자 + times예요.'],['How ___ brothers do you have?','many',['much','old'],'형제는 셀 수 있어서 many예요.']]) } ],
+  play: { title: '상황극: 시장에서 장보기', who: '상인', lines: [
+   { t:'Good morning! What can I get you?', k:'좋은 아침이에요! 뭘 드릴까요?', o:[['How much are these apples?',1],["I'm free next Tuesday.",0,'물건을 사려는 장면이에요.']] },
+   { t:"They're three dollars each, or five for ten dollars.", k:'하나에 3달러, 다섯 개에 10달러예요.', o:[["I'll take five, please.",1],["She's seven years old.",0,'몇 개를 살지 말할 차례예요.']] },
+   { t:'Anything else?', k:'또 필요한 거 있어요?', o:[['How much is that cheese?',1],['The meeting starts at ten.',0,'다른 물건을 물어볼 차례예요.']] },
+   { t:"It's fifteen dollars. That comes to twenty-five dollars in total.", k:'15달러예요. 다 합쳐서 25달러예요.', o:[['Here you are. Do you have change for a fifty?',1],['What day is it today?',0,'돈을 낼 차례예요.']] },
+   { t:"Sure. Here's your change.", k:'그럼요. 거스름돈 여기 있어요.', o:[['Thank you. Have a nice day!',1],['I go to the gym twice a week.',0,'인사하고 끝낼 차례예요.']] } ] },
+  story: { title: '바쁜 금요일 일정표', lines: [[N,'On Friday, December twenty-sixth, Minji had a very busy day.','12월 26일 금요일, 민지는 아주 바쁜 하루를 보냈어요.'],[N,'Her first meeting started at nine thirty in the morning.','첫 회의는 오전 9시 30분에 시작했어요.'],[N,'At noon, she bought lunch for her team. It came to forty-eight dollars.','정오에 팀 점심을 샀는데, 48달러가 나왔어요.'],[N,'Her train to Busan left at a quarter to four.','부산행 기차는 4시 15분 전에 떠났어요.'],['민지',"I'll arrive in two hours and forty minutes.",'2시간 40분 뒤에 도착할 거야.'],[N,'She called her mom, who turns sixty on Sunday.','민지는 일요일에 예순이 되시는 엄마에게 전화했어요.']],
+   qs: [{ q: '첫 회의는 몇 시에 시작했나요?', a: '오전 9시 30분', o: ['오전 10시','오후 3시 30분'] }, { q: '점심값은 얼마였나요?', a: '48달러', o: ['84달러','14달러'] }, { q: '기차는 몇 시에 떠났나요?', a: '3시 45분', o: ['4시 15분','4시 45분'] }] } };
+ C.units.unshift(unit);
 })();
