@@ -1,7 +1,7 @@
 // 바당톡 · 여행 영어 코스 데이터
 // 문장: t 영어, k 뜻, tiles 단어 배열 정답 순서, x 배열 함정 단어, b 빈칸 문제, alt 듣기 함정 문장
 window.COURSE = {
- id: 'badangtalk', name: '바당톡', version: '웹 0.10.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
+ id: 'badangtalk', name: '바당톡', version: '웹 0.11.0', langName: '영어', tts: 'en-US', join: ' ', cls: '', furigana: false, typing: true,
  itemWord: '문장', sample: 'Could I get a window seat?',
  theme: { stamp: '#12355b' },
  logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="26" height="20" rx="8" fill="#12355b"/><path d="M8 28l3-5h-3z" fill="#12355b"/><path d="M6 16c2.5-3 5-3 7.5 0s5 3 7.5 0 4-2 5 0" fill="none" stroke="#7fc6ee" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="8" r="4" fill="#f28c28"/></svg>',
@@ -936,4 +936,141 @@ window.COURSE = {
   story: { title: '바쁜 금요일 일정표', lines: [[N,'On Friday, December twenty-sixth, Minji had a very busy day.','12월 26일 금요일, 민지는 아주 바쁜 하루를 보냈어요.'],[N,'Her first meeting started at nine thirty in the morning.','첫 회의는 오전 9시 30분에 시작했어요.'],[N,'At noon, she bought lunch for her team. It came to forty-eight dollars.','정오에 팀 점심을 샀는데, 48달러가 나왔어요.'],[N,'Her train to Busan left at a quarter to four.','부산행 기차는 4시 15분 전에 떠났어요.'],['민지',"I'll arrive in two hours and forty minutes.",'2시간 40분 뒤에 도착할 거야.'],[N,'She called her mom, who turns sixty on Sunday.','민지는 일요일에 예순이 되시는 엄마에게 전화했어요.']],
    qs: [{ q: '첫 회의는 몇 시에 시작했나요?', a: '오전 9시 30분', o: ['오전 10시','오후 3시 30분'] }, { q: '점심값은 얼마였나요?', a: '48달러', o: ['84달러','14달러'] }, { q: '기차는 몇 시에 떠났나요?', a: '3시 45분', o: ['4시 15분','4시 45분'] }] } };
  C.units.unshift(unit);
+})();
+
+// ---------- 보완 4: 수준표 ----------
+(() => {
+ const C = window.COURSE;
+ C.levels = [
+  { id: 'A1', name: '입문', can: '숫자·시간과 여행에서 꼭 쓰는 짧은 문장으로 묻고 답할 수 있어요.' },
+  { id: 'A2', name: '기초', can: '일상과 회사에서 자기 이야기, 지난 일과 계획, 의견과 부탁을 말할 수 있어요.' },
+  { id: 'B1', name: '중급', can: '가정과 조건, 전해 들은 말, 수동 표현으로 더 길고 자연스럽게 말할 수 있어요.' } ];
+ C.levelNote = '유럽 언어 기준(CEFR)에 맞춰 코스를 나눈 대략적인 단계예요.';
+ C.units.forEach(u => { u.level = u.level || (u.no <= 5 ? 'A1' : u.no <= 13 ? 'A2' : 'B1'); });
+})();
+
+// ---------- 보완 5: 3단계 중급 (B1) ----------
+(() => {
+ const C = window.COURSE, 나 = '나';
+ const h = (id, t, k, tiles, x, pre, a, post, o) => ({ id, t, k, tiles, x, b: { pre, a, post, o } });
+ const D = (who, arr) => arr.map(([me, t, k]) => me ? { w: 나, me: 1, t, k } : { w: who, t, k });
+ const P = (p, k, from, tip, subs) => ({ p, k, from, tip, subs: subs.map(([t, k]) => ({ t, k })) });
+ const W = s => s.split('|').map(x => x.split('='));
+ const T = t => t.split(' ');
+ const g = (t, d, ex, q) => ({ t, d, ex, q: q.map(([s, a, o, why, k]) => ({ s, a, o, why, k })) });
+ const N = '이야기';
+ const units = [
+ { no: 14, title: '가정과 조건', sub: '조건, 가정, 바람과 아쉬움, 과거의 가정', stamp: '가정', level: 'B1', lessons: [
+  { title: '~하면 (현실 조건)', words: W('unless=~하지 않으면|as long as=~하기만 하면|in case=~할 경우에 대비해|cancel=취소하다|miss=놓치다'), items: [
+   h('cd1-1', "If it rains tomorrow, we'll cancel the picnic.", '내일 비가 오면 소풍은 취소할 거예요.', T("If it rains tomorrow, we'll cancel the picnic."), 'rained', 'If it', 'rains', "tomorrow, we'll cancel the picnic.", ['will rain','rained']),
+   h('cd1-2', "Unless you hurry, you'll miss the bus.", '서두르지 않으면 버스를 놓칠 거예요.', T("Unless you hurry, you'll miss the bus."), 'Until', '', 'Unless', "you hurry, you'll miss the bus.", ['If','Until']),
+   h('cd1-3', 'You can borrow my car as long as you drive carefully.', '조심히 운전하기만 하면 제 차를 빌려 가도 돼요.', T('You can borrow my car as long as you drive carefully.'), 'soon', 'You can borrow my car as', 'long', 'as you drive carefully.', ['soon','far']),
+   h('cd1-4', 'If you heat ice, it melts.', '얼음을 데우면 녹아요.', T('If you heat ice, it melts.'), 'melting', 'If you heat ice, it', 'melts', '.', ['melting','melt']),
+   h('cd1-5', 'In case it gets cold, bring a jacket.', '추워질 수도 있으니 겉옷을 챙기세요.', T('In case it gets cold, bring a jacket.'), 'fact', 'In', 'case', 'it gets cold, bring a jacket.', ['fact','time']),
+   h('cd1-6', "What will you do if you don't get the job?", '그 일자리를 못 얻으면 어떻게 할 거예요?', T("What will you do if you don't get the job?"), "won't", 'What will you do if you', "don't", 'get the job?', ["won't","didn't"]) ],
+  scene: '주말 소풍 계획을 세우며 날씨를 걱정하는 대화예요.',
+  dialog: D('친구', [[0,"What's the plan for Saturday?",'토요일 계획이 뭐야?'],[1,"If it rains tomorrow, we'll cancel the picnic.",'내일 비가 오면 소풍은 취소할 거야.'],[0,'And if it doesn\'t?','안 오면?'],[1,"We'll meet at ten. Unless you hurry, you'll miss the bus.",'10시에 만나. 서두르지 않으면 버스를 놓칠 거야.'],[0,"Okay. Should I bring anything?",'알았어. 뭐 챙길까?'],[1,'In case it gets cold, bring a jacket.','추워질 수도 있으니 겉옷 챙겨.']]),
+  pattern: P("If ___, I'll ___.", '~하면 ~할 거예요', 'cd1-1', '앞으로 일어날 수 있는 일을 조건으로 말할 때 if 쪽은 현재형, 결과 쪽은 will이에요.', [["If I finish early, I'll call you.",'일찍 끝나면 전화할게요.'],["If the price goes down, I'll buy it.",'값이 내려가면 살 거예요.'],["If you're tired, I'll drive.",'피곤하면 제가 운전할게요.']]),
+  grammar: g('if · unless · as long as · in case', '현실적인 조건은 if + 현재형, 결과는 will이에요. If it rains, we\'ll stay home.\nunless는 if ... not(~하지 않으면), as long as는 "~하기만 하면", in case는 "~할 경우에 대비해"예요.\n항상 그런 사실은 if + 현재형, 결과도 현재형이에요. If you heat ice, it melts.', [["Unless you study, you'll fail.",'공부하지 않으면 떨어질 거예요.'],["Take an umbrella in case it rains.",'비가 올 경우에 대비해 우산을 챙기세요.']],
+   [["If she ___ late, we'll start without her.",'is',['will be','was'],'if 쪽은 앞일이라도 현재형이에요.'],["___ you leave now, you'll be late.",'Unless',['If','As'],'"지금 출발하지 않으면"은 Unless예요.','지금 출발하지 않으면 늦을 거예요'],['Bring snacks ___ case we get hungry.','in',['on','at'],'"~할 경우에 대비해"는 in case예요.']]) },
+  { title: '내가 만약 ~라면 (가정)', words: W('would=~할 텐데|could=~할 수 있을 텐데|lottery=복권|rich=부자인|closer=더 가까이'), items: [
+   h('cd2-1', 'If I had more time, I would learn to surf.', '시간이 더 있다면 서핑을 배울 텐데요.', T('If I had more time, I would learn to surf.'), 'have', 'If I', 'had', 'more time, I would learn to surf.', ['have','will have']),
+   h('cd2-2', "If I were rich, I'd buy a house by the sea.", '제가 부자라면 바닷가에 집을 살 거예요.', T("If I were rich, I'd buy a house by the sea."), 'am', 'If I', 'were', "rich, I'd buy a house by the sea.", ['am','will be']),
+   h('cd2-3', 'What would you do if you won the lottery?', '복권에 당첨되면 뭘 하시겠어요?', T('What would you do if you won the lottery?'), 'will', 'What', 'would', 'you do if you won the lottery?', ['will','do']),
+   h('cd2-4', "I wouldn't say that if I were you.", '저라면 그렇게 말하지 않을 거예요.', T("I wouldn't say that if I were you."), "won't", 'I', "wouldn't", 'say that if I were you.', ["won't","don't"]),
+   h('cd2-5', 'If we lived closer, we could meet more often.', '더 가까이 산다면 더 자주 만날 수 있을 텐데요.', T('If we lived closer, we could meet more often.'), 'can', 'If we lived closer, we', 'could', 'meet more often.', ['can','will']),
+   h('cd2-6', 'It would be great if you could join us.', '함께해 주시면 정말 좋겠어요.', T('It would be great if you could join us.'), 'will', 'It', 'would', 'be great if you could join us.', ['will','is']) ],
+  scene: '친구와 "만약 ~라면" 하고 상상하며 이야기하는 대화예요.',
+  dialog: D('친구', [[0,'What would you do if you won the lottery?','복권에 당첨되면 뭘 할 거야?'],[1,"If I were rich, I'd buy a house by the sea.",'내가 부자라면 바닷가에 집을 살 거야.'],[0,'Nice. And your job?','좋다. 일은?'],[1,'If I had more time, I would learn to surf.','시간이 더 있다면 서핑을 배울 텐데.'],[0,"We should do that together. If we lived closer, we could meet more often.",'같이 하자. 더 가까이 살면 더 자주 만날 수 있을 텐데.'],[1,"Come to Jeju this summer! It would be great if you could join us.",'이번 여름에 제주 와! 같이하면 정말 좋겠다.']]),
+  pattern: P('If I ___, I would ___.', '내가 ~라면 ~할 텐데요', 'cd2-1', '지금 사실과 다른 상상은 if + 과거형, 결과는 would + 동사원형이에요. 모양은 과거지만 뜻은 지금이에요.', [['If I knew her number, I would call her.','그녀 번호를 안다면 전화할 텐데요.'],['If I had a car, I would drive to work.','차가 있다면 차로 출근할 텐데요.'],['If I lived in Seoul, I would visit you every week.','서울에 산다면 매주 찾아갈 텐데요.']]),
+  grammar: g('가정법 과거: If + 과거형, would + 동사원형', '지금 사실이 아닌 일을 상상할 때 if 쪽은 과거형, 결과 쪽은 would/could + 동사원형이에요.\n이때 be동사는 주어와 상관없이 were를 쓰는 게 기본이에요. If I were you.\nIt would be great if ~는 아주 정중한 부탁이 되기도 해요.', [['If I had wings, I would fly.','날개가 있다면 날아갈 텐데요.'],["If she were here, she'd help us.",'그녀가 여기 있다면 도와줄 텐데요.']],
+   [['If I ___ his address, I would send a card.','knew',['know','will know'],'지금과 다른 상상은 if + 과거형이에요.'],["If I ___ you, I'd take the job.",'were',['am','will be'],'If I were you가 기본 모양이에요.'],['If we had a bigger car, we ___ take everyone.','could',['can','will'],'결과 쪽은 could/would예요.']]) },
+  { title: '바람과 아쉬움', words: W('wish=~라면 좋을 텐데|should have=~했어야 했다|regret=후회하다|if only=~하기만 했더라면|fluently=유창하게'), items: [
+   h('cd3-1', 'I wish I could speak English fluently.', '영어를 유창하게 할 수 있으면 좋겠어요.', T('I wish I could speak English fluently.'), 'can', 'I wish I', 'could', 'speak English fluently.', ['can','will']),
+   h('cd3-2', "I wish it weren't so cold today.", '오늘 이렇게 춥지 않으면 좋겠어요.', T("I wish it weren't so cold today."), "isn't", 'I wish it', "weren't", 'so cold today.', ["isn't","won't"]),
+   h('cd3-3', 'I should have left earlier.', '더 일찍 출발했어야 했어요.', T('I should have left earlier.'), 'had', 'I should', 'have', 'left earlier.', ['had','has']),
+   h('cd3-4', "You shouldn't have paid for me.", '저 대신 안 내셔도 됐는데요.', T("You shouldn't have paid for me."), "didn't", 'You', "shouldn't", 'have paid for me.', ["didn't","don't"]),
+   h('cd3-5', 'If only I had brought an umbrella.', '우산만 챙겨 왔더라면.', T('If only I had brought an umbrella.'), 'just', 'If', 'only', 'I had brought an umbrella.', ['just','ever']),
+   h('cd3-6', 'I regret not studying harder in school.', '학교 다닐 때 더 열심히 공부하지 않은 게 후회돼요.', T('I regret not studying harder in school.'), 'studied', 'I regret not', 'studying', 'harder in school.', ['study','studied']) ],
+  scene: '비 오는 날 지각한 동료와 아쉬움을 이야기하는 대화예요.',
+  dialog: D('동료', [[0,"You're soaking wet!",'흠뻑 젖었네요!'],[1,'If only I had brought an umbrella.','우산만 챙겨 왔더라면.'],[0,"And you're a bit late.",'그리고 조금 늦었어요.'],[1,'I know. I should have left earlier.','알아요. 더 일찍 출발했어야 했어요.'],[0,'Here, I bought you a coffee.','여기, 커피 사 왔어요.'],[1,"Thank you! You shouldn't have paid for me. I wish it weren't so cold today.",'고마워요! 안 사 주셔도 됐는데요. 오늘 이렇게 춥지 않으면 좋겠어요.']]),
+  pattern: P('I wish I ___.', '~라면 좋을 텐데요', 'cd3-1', '지금 이루어지지 않는 바람은 I wish + 과거형이에요. 지난 일의 아쉬움은 should have + 과거분사예요.', [['I wish I had more free time.','자유 시간이 더 있으면 좋을 텐데요.'],['I wish I lived near the beach.','해변 가까이 살면 좋을 텐데요.'],['I wish I knew the answer.','답을 알면 좋을 텐데요.']]),
+  grammar: g('I wish · should have · regret -ing', '지금에 대한 바람은 I wish + 과거형(be는 were)이에요. I wish I could ~.\n과거에 하지 않은 일에 대한 아쉬움은 should have + 과거분사, 한 일에 대한 아쉬움은 shouldn\'t have + 과거분사예요.\nregret 뒤의 동작은 -ing예요.', [['I wish I were taller.','키가 더 크면 좋을 텐데요.'],['We should have booked a table.','자리를 예약했어야 했어요.']],
+   [['I wish I ___ drive.','could',['can','will'],'지금에 대한 바람은 과거형 could예요.'],['You should have ___ me.','told',['tell','telling'],'should have 뒤에는 과거분사예요.'],["I regret ___ that.",'saying',['say','said'],'regret 뒤의 동작은 -ing예요.','그 말을 한 게 후회돼요']]) },
+  { title: '그랬더라면 (과거 가정)', words: W("had known=알았더라면|would have=~했을 텐데|without=~이 없었다면|might have=~했을지도 모른다|in my place=내 입장이라면"), items: [
+   h('cd4-1', 'If I had known, I would have called you.', '알았더라면 전화했을 거예요.', T('If I had known, I would have called you.'), 'knew', 'If I had', 'known', ', I would have called you.', ['knew','know']),
+   h('cd4-2', 'We would have missed the flight if we had left later.', '더 늦게 출발했더라면 비행기를 놓쳤을 거예요.', T('We would have missed the flight if we had left later.'), 'has', 'We would', 'have', 'missed the flight if we had left later.', ['had','has']),
+   h('cd4-3', 'If you had told me earlier, I could have helped.', '더 일찍 말해 줬더라면 도와줄 수 있었을 텐데요.', T('If you had told me earlier, I could have helped.'), 'tell', 'If you had', 'told', 'me earlier, I could have helped.', ['tell','telling']),
+   h('cd4-4', "I wouldn't have found the cafe without your map.", '당신 지도가 없었다면 그 카페를 못 찾았을 거예요.', T("I wouldn't have found the cafe without your map."), 'with', "I wouldn't have found the cafe", 'without', 'your map.', ['with','unless']),
+   h('cd4-5', 'Things might have been different.', '상황이 달라졌을 수도 있어요.', T('Things might have been different.'), 'must', 'Things', 'might', 'have been different.', ['must','will']),
+   h('cd4-6', 'What would you have done in my place?', '제 입장이었다면 어떻게 했을 거예요?', T('What would you have done in my place?'), 'side', 'What would you have done in my', 'place', '?', ['side','seat']) ],
+  scene: '친구의 이사 소식을 늦게 듣고 아쉬워하는 대화예요.',
+  dialog: D('친구', [[0,'I moved last weekend. It was so hard!','지난 주말에 이사했어. 정말 힘들었어!'],[1,'If I had known, I would have called you.','알았더라면 전화했을 텐데.'],[0,'I know, I should have asked.','그러게, 부탁할 걸 그랬어.'],[1,'If you had told me earlier, I could have helped.','더 일찍 말해 줬더라면 도와줄 수 있었을 텐데.'],[0,'Next time! What would you have done in my place?','다음엔 꼭! 너라면 어떻게 했을 것 같아?'],[1,'I would have hired movers. Things might have been different.','이삿짐센터를 불렀을 거야. 상황이 달라졌을 수도 있지.']]),
+  pattern: P('If I had ___, I would have ___.', '~했더라면 ~했을 거예요', 'cd4-1', '이미 지난 일을 반대로 상상할 때 if + had + 과거분사, 결과는 would have + 과거분사예요.', [['If I had studied, I would have passed.','공부했더라면 합격했을 거예요.'],['If I had seen you, I would have said hello.','당신을 봤더라면 인사했을 거예요.'],['If it had been sunny, we would have gone hiking.','날이 맑았더라면 등산 갔을 거예요.']]),
+  grammar: g('가정법 과거완료: If + had p.p., would have p.p.', '이미 지난 일을 반대로 상상할 때 if 쪽은 had + 과거분사, 결과 쪽은 would/could/might have + 과거분사예요.\nwithout ~(~이 없었다면)도 같은 뜻으로 써요.', [['If I had left earlier, I would have caught the train.','더 일찍 나왔더라면 기차를 탔을 거예요.'],["Without your help, I couldn't have finished.",'당신 도움이 없었다면 끝내지 못했을 거예요.']],
+   [['If I had ___ about the party, I would have come.','known',['knew','know'],'if 쪽은 had + 과거분사예요.'],['If we had taken a taxi, we would have ___ on time.','arrived',['arrive','arriving'],'결과 쪽은 would have + 과거분사예요.'],['___ your advice, I would have made a mistake.','Without',['With','Unless'],'"~이 없었다면"은 without이에요.']]) } ],
+  play: { title: '상황극: 여행 계획 다시 짜기', who: '친구', lines: [
+   { t:'The ferry might be cancelled tomorrow because of the wind.', k:'바람 때문에 내일 배가 취소될 수도 있대.', o:[["If it's cancelled, we'll go to the museum instead.",1],['I regret not studying harder.',0,'배가 취소될 경우의 계획을 말할 차례예요.']] },
+   { t:'Good idea. I wish we had more days here.', k:'좋은 생각이야. 여기서 며칠 더 있으면 좋을 텐데.', o:[['Me too. If I had more time, I would stay a week.',1],['The package will be delivered tomorrow.',0,'더 머물고 싶다는 말에 답할 차례예요.']] },
+   { t:'We should have booked the hotel earlier. It was so expensive.', k:'호텔을 더 일찍 예약했어야 했어. 너무 비쌌어.', o:[['If we had booked in May, it would have been cheaper.',1],["I'll call you back in ten minutes.",0,'지난 일을 반대로 상상해 말할 차례예요.']] },
+   { t:'Next time, let\'s plan earlier.', k:'다음엔 일찍 계획하자.', o:[["Sure, as long as you remind me!",1],['If you heat ice, it melts.',0,'다음 계획에 대한 대답이에요.']] } ] },
+  story: { title: '놓친 배', lines: [[N,'Minji and Alex planned to visit Udo island on Sunday.','민지와 알렉스는 일요일에 우도에 가기로 했어요.'],[N,'They overslept and arrived at the port ten minutes late.','둘은 늦잠을 자서 항구에 10분 늦게 도착했어요.'],['알렉스','If we had left earlier, we would have caught the ferry.','더 일찍 나왔더라면 배를 탔을 텐데.'],['민지','I wish the next ferry weren\'t two hours later.','다음 배가 두 시간 뒤가 아니면 좋을 텐데.'],[N,'While they were waiting, they found a small cafe near the port.','기다리는 동안 둘은 항구 근처 작은 카페를 발견했어요.'],['민지','If we hadn\'t missed the ferry, we wouldn\'t have found this place!','배를 놓치지 않았더라면 여기를 못 찾았을 거야!']],
+   qs: [{ q: '둘은 왜 배를 놓쳤나요?', a: '늦잠을 자서', o: ['길을 잃어서','배가 취소돼서'] }, { q: '다음 배는 언제였나요?', a: '두 시간 뒤', o: ['30분 뒤','다음 날'] }, { q: '배를 놓친 덕분에 무엇을 찾았나요?', a: '항구 근처 작은 카페', o: ['새 호텔','숨은 해변'] }] } },
+ { no: 15, title: '전하는 말과 수동태', sub: '들은 말 전하기, 수동태, 안내문, 맡겨서 하기', stamp: '전달', level: 'B1', lessons: [
+  { title: '들은 말 전하기', words: W('said=말했다|told=~에게 말했다|asked if=~인지 물었다|would=~할 거라고|not to=~하지 말라고'), items: [
+   h('rp1-1', 'She said that she was tired.', '그녀가 피곤하다고 했어요.', T('She said that she was tired.'), 'is', 'She said that she', 'was', 'tired.', ['is','will be']),
+   h('rp1-2', 'He told me he would be late.', '그가 늦을 거라고 저에게 말했어요.', T('He told me he would be late.'), 'said', 'He', 'told', 'me he would be late.', ['said','spoke']),
+   h('rp1-3', 'The manager asked if I could work on Saturday.', '팀장님이 토요일에 일할 수 있는지 물었어요.', T('The manager asked if I could work on Saturday.'), 'that', 'The manager asked', 'if', 'I could work on Saturday.', ['that','what']),
+   h('rp1-4', 'They said the store had closed.', '가게가 문을 닫았다고 하더라고요.', T('They said the store had closed.'), 'has', 'They said the store', 'had', 'closed.', ['has','have']),
+   h('rp1-5', 'She asked me where I lived.', '그녀가 저에게 어디 사는지 물었어요.', T('She asked me where I lived.'), 'live', 'She asked me where I', 'lived', '.', ['live','living']),
+   h('rp1-6', 'He told us not to worry.', '그가 우리에게 걱정하지 말라고 했어요.', T('He told us not to worry.'), "don't", 'He told us', 'not', 'to worry.', ["don't",'no']) ],
+  scene: '회의에 빠진 동료에게 들은 말을 전해 주는 대화예요.',
+  dialog: D('동료', [[0,'I missed the meeting. What did the manager say?','회의에 못 갔어요. 팀장님이 뭐라고 했어요?'],[1,'The manager asked if I could work on Saturday.','팀장님이 제가 토요일에 일할 수 있는지 물었어요.'],[0,'And Jisu?','지수 씨는요?'],[1,'She said that she was tired. She told me she would leave early.','피곤하다고 했어요. 일찍 갈 거라고 저한테 말했어요.'],[0,'Is the project okay?','프로젝트는 괜찮아요?'],[1,'He told us not to worry.','걱정하지 말라고 했어요.']]),
+  pattern: P('She said that ___.', '그녀가 ~라고 했어요', 'rp1-1', '들은 말을 전할 때는 시제를 한 칸 과거로 옮겨요. "I am tired." → She said she was tired.', [['She said that she was busy.','그녀가 바쁘다고 했어요.'],['She said that she had a cold.','그녀가 감기에 걸렸다고 했어요.'],['She said that the train was late.','그녀가 기차가 늦는다고 했어요.']]),
+  grammar: g('간접화법: said · told · asked if', '들은 말을 전할 때는 시제를 한 칸 과거로 옮겨요. is → was, will → would, did → had done.\nsay 뒤에는 바로 that, tell 뒤에는 사람이 와요. He told me ~.\n질문은 asked if ~, 의문사 질문은 asked where/what + 주어 + 동사예요. 명령은 told + 사람 + (not) to ~예요.', [['He said he was hungry.','그가 배고프다고 했어요.'],['She asked me what I wanted.','그녀가 저에게 뭘 원하는지 물었어요.']],
+   [['He ___ me that he was busy.','told',['said','spoke'],'뒤에 사람(me)이 오면 told예요.'],['She said she ___ come tomorrow.','would',['will','can'],'will은 전할 때 would로 바뀌어요.'],['The doctor told me ___ smoke.','not to',["don't",'no'],'"~하지 말라고"는 told + 사람 + not to예요.']]) },
+  { title: '수동태 기본', words: W('built=지어진|spoken=말해지는|stolen=도둑맞은|cancelled=취소된|delivered=배달된'), items: [
+   h('rp2-1', 'This bridge was built in 1990.', '이 다리는 1990년에 지어졌어요.', T('This bridge was built in 1990.'), 'build', 'This bridge was', 'built', 'in 1990.', ['build','building']),
+   h('rp2-2', 'English is spoken in many countries.', '영어는 많은 나라에서 쓰여요.', T('English is spoken in many countries.'), 'spoke', 'English is', 'spoken', 'in many countries.', ['speaking','spoke']),
+   h('rp2-3', 'My bag was stolen at the station.', '역에서 가방을 도둑맞았어요.', T('My bag was stolen at the station.'), 'stole', 'My bag was', 'stolen', 'at the station.', ['stole','steal']),
+   h('rp2-4', 'The meeting has been cancelled.', '회의가 취소됐어요.', T('The meeting has been cancelled.'), 'being', 'The meeting has', 'been', 'cancelled.', ['be','being']),
+   h('rp2-5', 'The package will be delivered tomorrow.', '소포는 내일 배달될 거예요.', T('The package will be delivered tomorrow.'), 'been', 'The package will', 'be', 'delivered tomorrow.', ['been','is']),
+   h('rp2-6', 'Breakfast is served from seven to ten.', '아침 식사는 7시부터 10시까지 제공돼요.', T('Breakfast is served from seven to ten.'), 'serve', 'Breakfast is', 'served', 'from seven to ten.', ['serving','serve']) ],
+  scene: '여행 중 가방을 잃어버리고 경찰서에서 이야기하는 대화예요.',
+  dialog: D('경찰', [[0,'How can I help you?','무엇을 도와드릴까요?'],[1,'My bag was stolen at the station.','역에서 가방을 도둑맞았어요.'],[0,"I'm sorry. What was in it?",'저런. 안에 뭐가 있었나요?'],[1,'My wallet and my passport. And my flight has been cancelled, too!','지갑이랑 여권이요. 게다가 비행기도 취소됐어요!'],[0,"Don't worry. If we find it, it will be delivered to your hotel.",'걱정 마세요. 찾으면 호텔로 보내 드릴게요.'],[1,'Thank you so much.','정말 감사합니다.']]),
+  pattern: P('___ was built in ___.', '~는 ~에 지어졌어요', 'rp2-1', '누가 했는지보다 무엇이 되었는지가 중요할 때 be + 과거분사(수동태)를 써요.', [['This temple was built in 1650.','이 절은 1650년에 지어졌어요.'],['The museum was built in 2005.','그 박물관은 2005년에 지어졌어요.'],['Our office was built in the 1980s.','우리 사무실은 1980년대에 지어졌어요.']]),
+  grammar: g('수동태 be + 과거분사', '"~되다, ~받다"는 be + 과거분사예요. 시제는 be로 나타내요. is built(현재), was built(과거), will be built(미래), has been built(완료).\n불규칙 동사의 과거분사는 따로 외워요. speak - spoke - spoken, steal - stole - stolen.', [['The room is cleaned every day.','방은 매일 청소돼요.'],['The concert has been postponed.','콘서트가 연기됐어요.']],
+   [['This book was ___ in 1950.','written',['wrote','write'],'수동태는 be + 과거분사예요.'],['The results will ___ announced next week.','be',['been','is'],'미래 수동태는 will be + 과거분사예요.'],['My order has ___ shipped.','been',['be','being'],'완료 수동태는 has been + 과거분사예요.']]) },
+  { title: '안내문과 뉴스 이해하기', words: W('allowed=허용된|due to=~ 때문에|being repaired=수리 중인|by=~에 의해|It is said=~라고들 한다'), items: [
+   h('rp3-1', 'Photos are not allowed inside the museum.', '박물관 안에서는 사진 촬영이 안 돼요.', T('Photos are not allowed inside the museum.'), 'allow', 'Photos are not', 'allowed', 'inside the museum.', ['allow','allowing']),
+   h('rp3-2', 'The flight has been delayed due to bad weather.', '악천후로 비행편이 지연됐어요.', T('The flight has been delayed due to bad weather.'), 'because', 'The flight has been delayed', 'due', 'to bad weather.', ['because','since']),
+   h('rp3-3', 'The road is being repaired this week.', '이번 주에 도로가 수리 중이에요.', T('The road is being repaired this week.'), 'been', 'The road is', 'being', 'repaired this week.', ['been','be']),
+   h('rp3-4', 'This song was written by a famous singer.', '이 노래는 유명한 가수가 썼어요.', T('This song was written by a famous singer.'), 'from', 'This song was written', 'by', 'a famous singer.', ['from','with']),
+   h('rp3-5', 'Passengers are asked to keep their seatbelts on.', '승객 여러분은 안전벨트를 계속 매 주시기 바랍니다.', T('Passengers are asked to keep their seatbelts on.'), 'ask', 'Passengers are', 'asked', 'to keep their seatbelts on.', ['asking','ask']),
+   h('rp3-6', 'It is said that Jeju has the best tangerines.', '제주 귤이 최고라고들 해요.', T('It is said that Jeju has the best tangerines.'), 'say', 'It is', 'said', 'that Jeju has the best tangerines.', ['say','saying']) ],
+  scene: '공항에서 안내 방송과 안내문을 함께 읽는 대화예요.',
+  dialog: D('친구', [[0,'Did you hear the announcement?','안내 방송 들었어?'],[1,'Yes. The flight has been delayed due to bad weather.','응. 악천후로 비행편이 지연됐대.'],[0,"Let's look around the shops then.",'그럼 가게들 구경하자.'],[1,'Okay. It is said that Jeju has the best tangerines. Let\'s buy some.','좋아. 제주 귤이 최고라고들 하잖아. 좀 사자.'],[0,'Look, that sign says photos are not allowed in the duty-free area.','봐, 저 안내문에 면세 구역에서는 사진 촬영 금지래.'],[1,'Good to know.','알아 둬야겠다.']]),
+  pattern: P('___ are not allowed ___.', '~는 ~에서 안 돼요', 'rp3-1', '안내문과 방송은 수동태를 많이 써요. are not allowed(금지), are asked to(~해 주세요)를 알아 두면 잘 들려요.', [['Pets are not allowed in the restaurant.','식당에 반려동물은 들어올 수 없어요.'],['Drinks are not allowed in the library.','도서관에서는 음료를 마실 수 없어요.'],['Phones are not allowed during the exam.','시험 중에는 휴대폰을 쓸 수 없어요.']]),
+  grammar: g('진행 수동태 · by · It is said that', '"~되는 중"은 be being + 과거분사예요. is being repaired.\n누가 했는지 밝힐 때는 by + 사람이에요. written by a singer.\n"~라고들 한다"는 It is said that ~이에요. due to는 "~ 때문에"로, 뒤에 명사가 와요.', [['The bridge is being painted.','다리를 칠하는 중이에요.'],['The class was cancelled due to snow.','눈 때문에 수업이 취소됐어요.']],
+   [['The house is ___ cleaned right now.','being',['been','be'],'"지금 ~되는 중"은 is being + 과거분사예요.'],['This picture was painted ___ my grandfather.','by',['from','with'],'누가 했는지는 by예요.'],['The game was cancelled ___ to the rain.','due',['because','since'],'뒤에 명사가 오는 "~ 때문에"는 due to예요.']]) },
+  { title: '맡겨서 하기 (have something done)', words: W('had ~ cut=~을 잘랐다(맡겨서)|get ~ repaired=~을 수리 맡기다|painted=칠해진|translated=번역된|checked=검사받은'), items: [
+   h('rp4-1', 'I had my hair cut yesterday.', '어제 미용실에서 머리를 잘랐어요.', T('I had my hair cut yesterday.'), 'cutting', 'I had my hair', 'cut', 'yesterday.', ['cutting','to cut']),
+   h('rp4-2', 'I need to get my car repaired.', '차를 수리 맡겨야 해요.', T('I need to get my car repaired.'), 'repair', 'I need to get my car', 'repaired', '.', ['repair','repairing']),
+   h('rp4-3', "We're having our kitchen painted next week.", '다음 주에 부엌 페인트칠을 맡겼어요.', T("We're having our kitchen painted next week."), 'paint', "We're having our kitchen", 'painted', 'next week.', ['paint','painting']),
+   h('rp4-4', 'Where can I get this document translated?', '이 서류는 어디서 번역을 맡길 수 있어요?', T('Where can I get this document translated?'), 'translate', 'Where can I get this document', 'translated', '?', ['translate','translating']),
+   h('rp4-5', 'She got her phone fixed for free.', '그녀는 휴대폰을 무료로 고쳤어요.', T('She got her phone fixed for free.'), 'fix', 'She got her phone', 'fixed', 'for free.', ['fix','fixing']),
+   h('rp4-6', 'You should have your eyes checked.', '눈 검사를 받아 보는 게 좋겠어요.', T('You should have your eyes checked.'), 'check', 'You should have your eyes', 'checked', '.', ['check','checking']) ],
+  scene: '동료와 주말에 맡길 일들을 이야기하는 대화예요.',
+  dialog: D('동료', [[0,'Your hair looks great!','머리 멋있네요!'],[1,'Thanks. I had my hair cut yesterday.','고마워요. 어제 미용실에서 잘랐어요.'],[0,'Any plans this weekend?','주말에 계획 있어요?'],[1,'I need to get my car repaired. And we\'re having our kitchen painted next week.','차를 수리 맡겨야 해요. 다음 주엔 부엌 페인트칠도 맡겼고요.'],[0,'Busy! By the way, you look tired. Your eyes are red.','바쁘네요! 그런데 피곤해 보여요. 눈이 빨개요.'],[1,'I know. Maybe I should have my eyes checked.','그러게요. 눈 검사를 받아 봐야겠어요.']]),
+  pattern: P('I need to get my ___ ___.', '~을 ~ 맡겨야 해요', 'rp4-2', '내가 직접 하지 않고 다른 사람에게 맡겨서 할 때 have/get + 물건 + 과거분사예요.', [['I need to get my phone fixed.','휴대폰을 고치러 맡겨야 해요.'],['I need to get my suit cleaned.','정장을 세탁 맡겨야 해요.'],['I need to get my passport renewed.','여권을 갱신해야 해요.']]),
+  grammar: g('have / get + 물건 + 과거분사', '다른 사람에게 맡겨서 하는 일은 have 또는 get + 물건 + 과거분사예요.\nI cut my hair.는 내가 직접 잘랐다는 뜻, I had my hair cut.은 미용실에서 잘랐다는 뜻이에요.', [['I had my car washed.','세차를 맡겼어요.'],['She got her nails done.','그녀는 네일을 받았어요.']],
+   [['I had my watch ___.','repaired',['repair','repairing'],'have + 물건 + 과거분사예요.'],["We're getting the roof ___ next month.",'fixed',['fix','to fix'],'get + 물건 + 과거분사예요.'],['You should ___ your teeth checked.','have',['make','take'],'"~을 받다"는 have + 물건 + 과거분사예요.']]) } ],
+  play: { title: '상황극: 휴대폰 수리 맡기기', who: '직원', lines: [
+   { t:'Hello, what can I do for you?', k:'안녕하세요, 무엇을 도와드릴까요?', o:[['I need to get my phone repaired. The screen is broken.',1],['This bridge was built in 1990.',0,'수리를 맡기러 온 장면이에요.']] },
+   { t:'When did it happen?', k:'언제 그랬나요?', o:[['It was dropped yesterday. My friend said it couldn\'t be fixed.',1],["I'll cancel the picnic.",0,'언제 그랬는지 물었어요.']] },
+   { t:"Don't worry. It can be fixed in about an hour.", k:'걱정 마세요. 한 시간쯤이면 고칠 수 있어요.', o:[["Great. If I had known, I would have come earlier.",1],['Photos are not allowed.',0,'고칠 수 있다는 말에 답할 차례예요.']] },
+   { t:'Your phone will be ready at three.', k:'휴대폰은 3시에 준비될 거예요.', o:[["Thank you. I'll be back at three.",1],['She asked me where I lived.',0,'다시 오겠다고 말할 차례예요.']] } ] },
+  story: { title: '뉴스 한 토막', lines: [[N,'Here is the evening news from Jeju.','제주 저녁 뉴스입니다.'],[N,'Several flights were cancelled today due to strong winds.','오늘 강풍으로 여러 항공편이 결항됐습니다.'],[N,'Passengers were asked to check the airline website.','승객들은 항공사 홈페이지를 확인해 달라는 안내를 받았습니다.'],[N,'A spokesperson said that most flights would resume tomorrow morning.','대변인은 대부분의 항공편이 내일 아침 다시 운항될 거라고 말했습니다.'],[N,'Meanwhile, the coastal road is being repaired after last week\'s storm.','한편 지난주 폭풍으로 해안 도로는 수리 중입니다.'],[N,'It is expected to reopen on Friday.','도로는 금요일에 다시 열릴 예정입니다.']],
+   qs: [{ q: '항공편이 결항된 이유는?', a: '강풍', o: ['폭설','안개'] }, { q: '대부분의 항공편은 언제 다시 운항하나요?', a: '내일 아침', o: ['오늘 밤','금요일'] }, { q: '해안 도로는 언제 다시 열릴 예정인가요?', a: '금요일', o: ['내일 아침','다음 주'] }] } } ];
+ units.forEach(u => { u.group = '3단계'; C.units.push(u); });
 })();
